@@ -1884,6 +1884,581 @@ tr.det .body{margin:0;padding:0;border:0}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+/* ========== دکمه جابه‌جایی بین تقویم فارکس فکتوری و رادار تخصصی بازار ========== */
+.mode-switch-wrap{
+  margin:12px 0 6px;
+}
+.mode-switch{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:5px;
+  box-shadow:var(--shadow);
+}
+.mode-btn{
+  background:transparent;
+  border:1px solid transparent;
+  color:var(--text-sec);
+  font-family:inherit;
+  font-size:13px;
+  font-weight:800;
+  padding:9px 10px;
+  border-radius:10px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  transition:all .16s ease;
+  white-space:nowrap;
+}
+.mode-btn svg{
+  width:16px;
+  height:16px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:2.1;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex:0 0 auto;
+}
+.mode-btn:hover{
+  color:var(--text);
+  background:var(--surface-2);
+}
+.mode-btn[aria-selected="true"]{
+  background:var(--accent-soft);
+  color:var(--text);
+  border-color:var(--accent-border);
+  box-shadow:0 2px 8px -2px rgba(2,132,199,.25);
+}
+.mode-btn .pro-pill{
+  font-family:var(--mono);
+  font-size:9.5px;
+  font-weight:800;
+  padding:1px 6px;
+  border-radius:99px;
+  background:var(--md-bg);
+  color:var(--md);
+  border:1px solid var(--md-border);
+  letter-spacing:.4px;
+}
+
+/* ========== نمای رادار تخصصی بازار (XAUUSD / US100 / US30) ========== */
+#proRadarView{
+  padding-top:6px;
+}
+.pr-banner{
+  background:var(--md-bg);
+  border:1px solid var(--md-border);
+  border-radius:12px;
+  padding:10px 13px;
+  margin-bottom:12px;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--text);
+  line-height:1.65;
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+}
+.pr-banner.danger{
+  background:var(--hi-bg);
+  border-color:var(--hi-border);
+}
+.pr-banner b{color:var(--hi);font-weight:800}
+.pr-banner.sample b{color:var(--md)}
+
+.pr-sec-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:14px 0 8px;
+}
+.pr-sec-head h3{
+  margin:0;
+  font-size:13.5px;
+  font-weight:800;
+  color:var(--text);
+}
+.pr-sec-head span{
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--text-muted);
+}
+
+/* نوار شاخص‌های کلان (Macro Strip) */
+.macro-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+  margin-bottom:12px;
+}
+.macro-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:9px 10px;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  box-shadow:var(--shadow);
+}
+.macro-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+}
+.macro-lbl{
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:800;
+  color:var(--text-muted);
+  direction:ltr;
+}
+.macro-val{
+  font-family:var(--num-font);
+  font-size:16px;
+  font-weight:800;
+  color:var(--text);
+  font-variant-numeric:tabular-nums;
+  direction:ltr;
+  text-align:start;
+}
+.macro-sub{
+  font-family:var(--num-font);
+  font-size:11px;
+  font-weight:700;
+  direction:ltr;
+  text-align:start;
+}
+.macro-sub.up{color:var(--up)}
+.macro-sub.down{color:var(--down)}
+.macro-sub.flat{color:var(--text-muted)}
+.macro-hint{
+  font-size:10.5px;
+  font-weight:600;
+  color:var(--text-sec);
+  margin-top:1px;
+}
+
+/* کارت‌های انتخاب ۳ نماد اصلی */
+.asset-tabs{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-bottom:12px;
+}
+.asset-card{
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:14px;
+  padding:11px 11px;
+  text-align:start;
+  cursor:pointer;
+  font-family:inherit;
+  color:inherit;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  transition:all .15s ease;
+  box-shadow:var(--shadow);
+}
+.asset-card:hover{
+  border-color:var(--border-strong);
+  transform:translateY(-1px);
+}
+.asset-card[aria-selected="true"]{
+  border-color:var(--accent);
+  background:linear-gradient(155deg,var(--accent-soft) 0%,var(--surface) 80%);
+  box-shadow:0 0 0 1.5px var(--accent-border),var(--shadow);
+}
+.ac-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+}
+.ac-sym{
+  font-family:var(--mono);
+  font-size:13px;
+  font-weight:800;
+  color:var(--text);
+  direction:ltr;
+}
+.ac-name{
+  font-size:11px;
+  font-weight:600;
+  color:var(--text-muted);
+}
+.ac-prc{
+  font-family:var(--num-font);
+  font-size:16.5px;
+  font-weight:800;
+  color:var(--text);
+  font-variant-numeric:tabular-nums;
+  direction:ltr;
+  text-align:start;
+}
+.ac-chg{
+  font-family:var(--num-font);
+  font-size:11.5px;
+  font-weight:700;
+  direction:ltr;
+  text-align:start;
+}
+.ac-chg.up{color:var(--up)}
+.ac-chg.down{color:var(--down)}
+.bias-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  font-size:11px;
+  font-weight:800;
+  padding:3px 8px;
+  border-radius:7px;
+  margin-top:2px;
+  width:100%;
+}
+.bias-pill.bull{background:var(--up-bg);color:var(--up);border:1px solid rgba(52,211,153,.35)}
+.bias-pill.bear{background:var(--down-bg);color:var(--down);border:1px solid rgba(251,113,133,.35)}
+.bias-pill.neut{background:var(--md-bg);color:var(--md);border:1px solid var(--md-border)}
+
+/* کارت اصلی تحلیل نماد */
+.pr-panel{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:15px 16px;
+  margin-bottom:12px;
+  box-shadow:var(--shadow);
+}
+.verdict-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.verdict-title{
+  font-size:17px;
+  font-weight:800;
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.verdict-score{
+  font-family:var(--num-font);
+  font-size:20px;
+  font-weight:800;
+  padding:4px 12px;
+  border-radius:10px;
+  direction:ltr;
+}
+.verdict-score.bull{background:var(--up-bg);color:var(--up);border:1px solid rgba(52,211,153,.4)}
+.verdict-score.bear{background:var(--down-bg);color:var(--down);border:1px solid rgba(251,113,133,.4)}
+.verdict-score.neut{background:var(--md-bg);color:var(--md);border:1px solid var(--md-border)}
+
+.gauge-track{
+  position:relative;
+  height:11px;
+  border-radius:99px;
+  background:linear-gradient(to right,var(--down) 0%,var(--md) 50%,var(--up) 100%);
+  margin:10px 0 6px;
+  direction:ltr;
+}
+.gauge-thumb{
+  position:absolute;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:var(--text);
+  border:3px solid var(--surface);
+  box-shadow:0 2px 8px rgba(0,0,0,.45);
+}
+.gauge-labels{
+  display:flex;
+  justify-content:space-between;
+  font-size:10.5px;
+  font-weight:700;
+  color:var(--text-muted);
+  direction:ltr;
+  margin-bottom:10px;
+}
+.verdict-rule{
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:10px 12px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--body-text);
+  line-height:1.7;
+}
+.verdict-rule.bull{border-inline-start:4px solid var(--up)}
+.verdict-rule.bear{border-inline-start:4px solid var(--down)}
+.verdict-rule.neut{border-inline-start:4px solid var(--md)}
+
+/* ساختار تایم‌فریم‌ها و ADR */
+.mtf-row{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+  margin-bottom:12px;
+}
+.mtf-box{
+  background:var(--surface-2);
+  border:1px solid var(--border-soft);
+  border-radius:10px;
+  padding:8px 8px;
+  text-align:center;
+}
+.mtf-tf{
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:800;
+  color:var(--text-muted);
+}
+.mtf-dir{
+  font-size:12.5px;
+  font-weight:800;
+  margin-top:3px;
+}
+.mtf-dir.bull{color:var(--up)}
+.mtf-dir.bear{color:var(--down)}
+.mtf-dir.neut{color:var(--md)}
+
+.adr-box{
+  background:var(--surface-2);
+  border:1px solid var(--border-soft);
+  border-radius:11px;
+  padding:10px 12px;
+  margin-bottom:12px;
+}
+.adr-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:12px;
+  font-weight:700;
+  color:var(--text);
+  margin-bottom:6px;
+}
+.adr-bar{
+  height:9px;
+  background:var(--surface-3);
+  border-radius:99px;
+  overflow:hidden;
+}
+.adr-fill{
+  height:100%;
+  border-radius:99px;
+  transition:width .3s ease;
+}
+.adr-sub{
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--text-muted);
+  margin-top:6px;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+/* سطوح کلیدی نقدینگی */
+.lvl-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+}
+.lvl-card{
+  background:var(--surface-2);
+  border:1px solid var(--border-soft);
+  border-radius:10px;
+  padding:8px 10px;
+}
+.lvl-lbl{
+  font-size:10.5px;
+  font-weight:700;
+  color:var(--text-muted);
+}
+.lvl-val{
+  font-family:var(--num-font);
+  font-size:14px;
+  font-weight:800;
+  color:var(--text);
+  margin-top:2px;
+  direction:ltr;
+  text-align:start;
+  font-variant-numeric:tabular-nums;
+}
+
+/* کارت CFTC COT */
+.cot-split{
+  display:flex;
+  height:11px;
+  border-radius:99px;
+  overflow:hidden;
+  background:var(--surface-3);
+  margin:8px 0 6px;
+  direction:ltr;
+}
+.cot-l{background:var(--up)}
+.cot-s{background:var(--down)}
+.cot-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+  margin-top:8px;
+}
+.cot-stat{
+  background:var(--surface-2);
+  border:1px solid var(--border-soft);
+  border-radius:9px;
+  padding:7px 9px;
+  text-align:center;
+}
+.cot-stat small{
+  display:block;
+  font-size:10.5px;
+  font-weight:600;
+  color:var(--text-muted);
+}
+.cot-stat b{
+  font-family:var(--num-font);
+  font-size:13px;
+  font-weight:800;
+  color:var(--text);
+  direction:ltr;
+  display:inline-block;
+  margin-top:2px;
+}
+
+/* تفکیک امتیازدهی */
+.factor-list{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.factor-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:var(--surface-2);
+  border:1px solid var(--border-soft);
+  border-radius:9px;
+  padding:8px 11px;
+  font-size:12.5px;
+}
+.factor-left{
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+}
+.factor-name{font-weight:800;color:var(--text)}
+.factor-val{font-size:11.5px;font-weight:600;color:var(--text-muted);direction:ltr;text-align:start}
+.factor-pts{
+  font-family:var(--num-font);
+  font-size:12.5px;
+  font-weight:800;
+  padding:2px 9px;
+  border-radius:7px;
+  direction:ltr;
+  flex:0 0 auto;
+}
+.factor-pts.pos{background:var(--up-bg);color:var(--up)}
+.factor-pts.neg{background:var(--down-bg);color:var(--down)}
+.factor-pts.zero{background:var(--surface-3);color:var(--text-muted)}
+
+/* چک‌لیست تعاملی قبل از ورود */
+.chk-list{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.chk-item{
+  width:100%;
+  text-align:start;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:9px 11px;
+  font-family:inherit;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--text-sec);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  transition:.14s;
+}
+.chk-item[aria-checked="true"]{
+  background:var(--up-bg);
+  border-color:rgba(52,211,153,.4);
+  color:var(--text);
+}
+.chk-box{
+  width:18px;
+  height:18px;
+  border-radius:5px;
+  border:1.5px solid var(--border-strong);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  font-size:12px;
+  font-weight:800;
+  color:#fff;
+}
+.chk-item[aria-checked="true"] .chk-box{
+  background:var(--up);
+  border-color:var(--up);
+}
+.chk-foot{
+  margin-top:9px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:12px;
+  font-weight:800;
+  color:var(--text-sec);
+}
+.chk-reset{
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  color:var(--text-sec);
+  font-family:inherit;
+  font-size:11px;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:7px;
+  cursor:pointer;
+}
+
+@media (max-width:480px){
+  .macro-grid{grid-template-columns:repeat(2,1fr)}
+  .asset-tabs{gap:6px}
+  .asset-card{padding:9px 8px}
+  .ac-prc{font-size:14.5px}
+  .mtf-row{grid-template-columns:repeat(2,1fr)}
+  .lvl-grid{grid-template-columns:repeat(2,1fr)}
+  .cot-stats{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -1960,6 +2535,23 @@ tr.det .body{margin:0;padding:0;border:0}
 </header>
 
 <div class="wrap">
+  <div class="mode-switch-wrap">
+    <div class="mode-switch" role="tablist" id="appModeSwitch">
+      <button class="mode-btn" data-mode="calendar" aria-selected="true">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span id="modeCalTxt">تقویم فارکس فکتوری</span>
+      </button>
+      <button class="mode-btn" data-mode="radar" aria-selected="false">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span id="modeRadarTxt">رادار تخصصی بازار</span>
+        <span class="pro-pill">PRO</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="proRadarView" hidden></div>
+
+  <div id="calView">
   <div id="nextBox"></div>
 
   <div class="mradar-wrap">
@@ -1989,8 +2581,9 @@ tr.det .body{margin:0;padding:0;border:0}
   </div>
 
   <div id="list"><div class="state">در حال گرفتن تقویم هفته…</div></div>
+  </div>
   <p class="note"><span id="noteBase">داده از فید هفتگی Forex Factory · توضیح‌ها آموزشی‌اند، نه سیگنال</span><span id="upd"></span></p>
-  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۳.۰</span></p>
+  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۴.۰</span></p>
 </div>
 
 <div class="alert-toast" id="alertToast" hidden>
@@ -2342,7 +2935,7 @@ const UI = {
     noteBase: 'داده از فید هفتگی Forex Factory · توضیح‌ها آموزشی‌اند، نه سیگنال',
     creditLbl: 'طراحی و توسعه:',
     creditName: 'علی نظری',
-    verTag: 'نسخه ۳.۷',
+    verTag: 'نسخه ۴.۰',
     alertTitle: 'هشدار خبر مهم (High)',
     alertOn: 'فعال',
     alertOff: 'خاموش',
@@ -2435,7 +3028,7 @@ const UI = {
     noteBase: 'Data from weekly Forex Factory feed · Educational insights, not financial advice',
     creditLbl: 'Designed & Developed by',
     creditName: 'Ali Nazari',
-    verTag: 'v3.7',
+    verTag: 'v4.0',
     alertTitle: 'High-Impact News Alert',
     alertOn: 'Active',
     alertOff: 'Off',
@@ -3702,6 +4295,484 @@ if('serviceWorker' in navigator){
 
 loadPrefs(); applyLang(); boot(false); fetchLiveFX();
 setInterval(() => { if(!document.hidden) boot(false); }, 15*60*1000);
+
+/* ===================== رادار تخصصی بازار (XAUUSD / US100 / US30) ===================== */
+const FALLBACK_RADAR = {
+  isFallback: true,
+  updated: "",
+  macro: {
+    dxy: {value: 100.42, change: -0.28, changePct: -0.28, trend: "BEAR", rsi: 44.2},
+    us10y: {value: 4.18, change: -0.04, changePct: -0.95, trend: "BEAR", rsi: 46.1},
+    vix: {value: 16.4, change: -0.6, changePct: -3.53, trend: "BEAR", rsi: 43.0, regime: "NORMAL"},
+    realYield10y: {id: "DFII10", date: "Sample", value: 1.84, change5d: -0.06},
+    yieldCurve: {id: "T10Y2Y", date: "Sample", value: 0.24, change5d: 0.03},
+    fedFunds: {id: "FEDFUNDS", date: "Sample", value: 4.33, change5d: 0.0}
+  },
+  assets: {
+    XAUUSD: {
+      symbol: "XAUUSD", feedSymbol: "GC=F",
+      tech: {price: 3912.40, change: 24.80, changePct: 0.64, d1: "BULL", h4: "BULL", h1: "BULL", rsi14: 58.6,
+             pdh: 3901.50, pdl: 3864.20, pdc: 3887.60, todayHigh: 3918.90, todayLow: 3884.10, todayRange: 34.80,
+             adr14: 54.20, adrUsedPct: 64.2, asiaHigh: 3899.40, asiaLow: 3884.10, vwap: 3903.75},
+      cot: {group: "Managed Money", date: "Sample", long: 218400, short: 42150, net: 176250, wow: 8420, netPctOi: 34.8, bias: "BULL"},
+      bias: {score: 8, verdict: "STRONG_BULL", factors: [
+        {key:"dxy", pts:1, val:"100.42 (-0.28%)"},
+        {key:"realYield", pts:1, val:"1.84% (-0.06)"},
+        {key:"vix", pts:0, val:"16.4 (NORMAL)"},
+        {key:"cot", pts:2, val:"Net +176,250 (WoW +8,420)"},
+        {key:"mtf", pts:4, val:"D1:BULL · H4:BULL · H1:BULL"},
+        {key:"vwap", pts:1, val:"3903.75"}
+      ]}
+    },
+    US100: {
+      symbol: "US100", feedSymbol: "NQ=F",
+      tech: {price: 21485.50, change: 142.25, changePct: 0.67, d1: "BULL", h4: "BULL", h1: "NEUTRAL", rsi14: 55.1,
+             pdh: 21410.00, pdl: 21180.50, pdc: 21343.25, todayHigh: 21520.00, todayLow: 21325.00, todayRange: 195.00,
+             adr14: 310.50, adrUsedPct: 62.8, asiaHigh: 21398.00, asiaLow: 21325.00, vwap: 21432.40},
+      cot: {group: "Funds & Asset Mgrs", date: "Sample", long: 164200, short: 118900, net: 45300, wow: 3250, netPctOi: 16.2, bias: "BULL"},
+      bias: {score: 7, verdict: "STRONG_BULL", factors: [
+        {key:"vix", pts:1, val:"16.4 (NORMAL)"},
+        {key:"us10y", pts:1, val:"4.18% (-0.04)"},
+        {key:"dxy", pts:1, val:"100.42 (-0.28%)"},
+        {key:"cot", pts:2, val:"Net +45,300 (WoW +3,250)"},
+        {key:"mtf", pts:3, val:"D1:BULL · H4:BULL · H1:NEUTRAL"},
+        {key:"vwap", pts:1, val:"21432.40"}
+      ]}
+    },
+    US30: {
+      symbol: "US30", feedSymbol: "YM=F",
+      tech: {price: 44120.00, change: 95.00, changePct: 0.22, d1: "BULL", h4: "NEUTRAL", h1: "BEAR", rsi14: 47.8,
+             pdh: 44245.00, pdl: 43910.00, pdc: 44025.00, todayHigh: 44190.00, todayLow: 43980.00, todayRange: 210.00,
+             adr14: 385.00, adrUsedPct: 54.5, asiaHigh: 44110.00, asiaLow: 43980.00, vwap: 44135.00},
+      cot: {group: "Funds & Asset Mgrs", date: "Sample", long: 54800, short: 49200, net: 5600, wow: -1150, netPctOi: 6.4, bias: "BULL"},
+      bias: {score: 2, verdict: "BULL", factors: [
+        {key:"vix", pts:1, val:"16.4 (NORMAL)"},
+        {key:"us10y", pts:0, val:"4.18% (-0.04)"},
+        {key:"dxy", pts:1, val:"100.42 (-0.28%)"},
+        {key:"cot", pts:1, val:"Net +5,600 (WoW -1,150)"},
+        {key:"mtf", pts:1, val:"D1:BULL · H4:NEUTRAL · H1:BEAR"},
+        {key:"vwap", pts:-1, val:"44135.00"}
+      ]}
+    }
+  }
+};
+
+const PR_STATE = {
+  mode: 'calendar',
+  asset: 'XAUUSD',
+  data: FALLBACK_RADAR,
+  live: false,
+  checks: {}
+};
+
+const PR_UI = {
+  fa: {
+    modeCal: 'تقویم فارکس فکتوری',
+    modeRadar: 'رادار تخصصی بازار',
+    sampleWarn: 'نمایش داده نمونه — به‌محض اجرای اولین نوبت GitHub Actions و ساخت فایل radar.json، داده‌های زنده CFTC، FRED و چارت به‌طور خودکار جایگزین می‌شوند.',
+    newsDanger: 'هشدار ریسک خبر (News Danger Zone): ',
+    newsHoliday: 'تعطیلی بانک‌های آمریکا امروز فعال است — نقدشوندگی طلا، نزدک و داوجونز کاهش می‌یابد و نوسان فریبنده محتمل است.',
+    macroTitle: 'نبض کلان و روابط بین‌بازاری (Macro & Intermarket)',
+    assetsTitle: 'انتخاب نماد برای تحلیل جامع',
+    verdictTitle: 'حکم نهایی جهت بازار (Bias)',
+    mtfTitle: 'ساختار تایم‌فریم‌ها و سوخت روزانه (ADR-14)',
+    levelsTitle: 'نقشه سطوح کلیدی نقدینگی',
+    cotTitle: 'ردپای پول هوشمند (گزارش هفتگی CFTC COT)',
+    factorsTitle: 'شفافیت امتیازدهی (چرا این امتیاز ثبت شد؟)',
+    chkTitle: 'چک‌لیست قبل از ورود به معامله',
+    chkReset: 'پاک کردن تیک‌ها',
+    chkReady: 'همه شروط تایید شد — آماده اجرا با مدیریت ریسک',
+    chkItems: [
+      'جهت معامله دقیقاً هم‌سو با Bias روزانه و تایم‌فریم بالا (D1/H4) است',
+      'تا ۳۰ دقیقه آینده خبر قرمز (High USD) یا تعطیلی بانکی وجود ندارد',
+      'میزان مصرف نوسان روزانه (ADR) زیر ۸۵٪ است و بازار هنوز جا دارد',
+      'نقدینگی سشن آسیا یا سقف/کف دیروز (PDH/PDL) شکار یا تایید شده است',
+      'حجم معامله و حد ضرر دقیق قبل از کلیک محاسبه شده است'
+    ],
+    assetNames: {XAUUSD:'انس طلا', US100:'نزدک ۱۰۰', US30:'داوجونز ۳۰'},
+    verdicts: {
+      STRONG_BULL: {lbl:'صعودی قوی', cls:'bull', rule:'فاندامنتال، پول هوشمند و تایم‌فریم بالا هم‌جهت‌اند. امروز در تایم‌فریم پایین (۱م/۱۵م) فقط دنبال ستاپ‌های خرید (Long) در پولبک‌ها یا بعد از جمع‌آوری نقدینگی کف‌ها باش.'},
+      BULL:        {lbl:'تمایل صعودی', cls:'bull', rule:'کفه ترازو به سمت خریداران است اما هم‌جهتی کامل نیست. اولویت با خرید در سطوح حمایتی (VWAP یا کف آسیا) و پرهیز از تعقیب قیمت در سقف‌ها.'},
+      NEUTRAL:     {lbl:'خنثی / رنج', cls:'neut', rule:'تضاد بین فاندامنتال و تکنیکال یا بازار بدون روند مشخص. بهترین تصمیم: کاهش حجم به نصف، ترید فقط از لبه‌های PDH/PDL، یا دست نگه داشتن تا شفاف شدن روند.'},
+      BEAR:        {lbl:'تمایل نزولی', cls:'bear', rule:'فشار فروش غالب است اما هنوز یکدست نیست. اولویت با ستاپ‌های فروش (Short) در برخورد به مقاومت‌ها (VWAP یا سقف آسیا) با حد ضرر منضبط.'},
+      STRONG_BEAR: {lbl:'نزولی قوی', cls:'bear', rule:'جریان پول کلان و ساختار تکنیکال هر دو نزولی‌اند. امروز در تایم‌فریم پایین فقط دنبال ستاپ‌های فروش (Short) باش و خلاف روند خرید نزن.'}
+    },
+    dirTxt: {BULL:'صعودی ▲', BEAR:'نزولی ▼', NEUTRAL:'خنثی ●'},
+    adrFuel: 'مصرف رنج امروز نسبت به میانگین ۱۴ روز',
+    adrHot: '⚠️ بیش از ۸۵٪ سوخت روزانه مصرف شده — ریسک بازگشت یا رنج بالاست',
+    adrOk: '✅ فضای کافی برای حرکت در سشن فعال باقی مانده است',
+    lvl: {pdh:'سقف دیروز (PDH)', pdl:'کف دیروز (PDL)', ah:'سقف سشن آسیا', al:'کف سشن آسیا', vwap:'میانگین حجمی (VWAP)', rng:'رنج امروز / ADR'},
+    cotLong: 'خریداران نهادی (Long)',
+    cotShort: 'فروشندگان نهادی (Short)',
+    cotNet: 'خالص پوزیشن (Net)',
+    cotWow: 'تغییر هفتگی (WoW)',
+    cotOi: 'درصد از کل بازار (OI)',
+    factorNames: {
+      dxy:'شاخص دلار آمریکا (DXY)',
+      realYield:'بازده واقعی ۱۰ ساله (FRED TIPS)',
+      us10y:'بازده اوراق ۱۰ ساله (US10Y)',
+      vix:'شاخص ترس بازار (VIX)',
+      cot:'گزارش پول هوشمند (CFTC COT)',
+      mtf:'هم‌جهتی تایم‌فریم‌ها (D1 / H4 / H1)',
+      vwap:'موقعیت قیمت نسبت به VWAP'
+    },
+    macroHints: {
+      dxy: v => v < 0 ? 'تضعیف دلار ← مثبت برای طلا' : (v > 0 ? 'تقویت دلار ← فشار روی طلا' : 'ثابت'),
+      us10y: v => v < 0 ? 'افت بازده ← مثبت طلا و نزدک' : (v > 0 ? 'رشد بازده ← فشار طلا و نزدک' : 'ثابت'),
+      ry: v => v < 0 ? 'نزولی ← محرک اصلی صعود طلا' : (v > 0 ? 'صعودی ← فشار فاندامنتال طلا' : 'بدون تغییر'),
+      vix: r => ({LOW:'ریسک‌پذیری بالا', NORMAL:'عادی (مناسب ترید)', ELEVATED:'نوسان بالا / احتیاط', FEAR:'ترس شدید / پناه امن طلا'}[r] || 'عادی')
+    }
+  },
+  en: {
+    modeCal: 'Forex Factory',
+    modeRadar: 'Pro Market Radar',
+    sampleWarn: 'Showing sample snapshot — once GitHub Actions runs and generates radar.json, live CFTC, FRED, and Yahoo Finance market data will load automatically.',
+    newsDanger: 'News Danger Zone: ',
+    newsHoliday: 'US Bank Holiday active today — expect thin liquidity and choppy price action on Gold, Nasdaq, and Dow.',
+    macroTitle: 'Macro & Intermarket Pulse',
+    assetsTitle: 'Select Asset for Deep-Dive',
+    verdictTitle: 'Directional Market Bias',
+    mtfTitle: 'Multi-Timeframe Structure & ADR-14 Fuel',
+    levelsTitle: 'Key Liquidity Levels Map',
+    cotTitle: 'Smart Money Positioning (Weekly CFTC COT)',
+    factorsTitle: 'Bias Score Breakdown (Transparent Weights)',
+    chkTitle: 'Pre-Trade Execution Checklist',
+    chkReset: 'Reset',
+    chkReady: 'All 5 checks confirmed — Ready to execute with discipline',
+    chkItems: [
+      'Trade direction aligns with Daily Bias & HTF (D1/H4) structure',
+      'No High-impact USD news or Bank Holiday within the next 30 minutes',
+      'Daily range consumed (ADR-14) is below 85% (fuel remaining)',
+      'Liquidity sweep confirmed at Asia High/Low or PDH/PDL',
+      'Exact Lot Size and Stop-Loss calculated before entry'
+    ],
+    assetNames: {XAUUSD:'Gold Spot/Fut', US100:'Nasdaq 100', US30:'Dow Jones 30'},
+    verdicts: {
+      STRONG_BULL: {lbl:'Strong Bullish', cls:'bull', rule:'Macro, institutional COT, and higher timeframes are aligned bullish. Focus on Long setups on pullbacks or liquidity sweeps on LTF (1m/15m).'},
+      BULL:        {lbl:'Bullish Lean', cls:'bull', rule:'Buyers hold the edge, though alignment is partial. Favor Long entries near support (VWAP / Asia Low) and avoid chasing highs.'},
+      NEUTRAL:     {lbl:'Neutral / Chop', cls:'neut', rule:'Conflicting macro and technical signals. Cut size in half, trade only extreme PDH/PDL edges, or stay flat until direction clarifies.'},
+      BEAR:        {lbl:'Bearish Lean', cls:'bear', rule:'Sellers hold the edge with partial alignment. Favor Short entries into resistance (VWAP / Asia High) with tight risk control.'},
+      STRONG_BEAR: {lbl:'Strong Bearish', cls:'bear', rule:'Macro headwinds and HTF structure are aligned bearish. Focus strictly on Short setups on LTF and avoid catching falling knives.'}
+    },
+    dirTxt: {BULL:'Bullish ▲', BEAR:'Bearish ▼', NEUTRAL:'Neutral ●'},
+    adrFuel: 'Today Range vs 14-Day ADR',
+    adrHot: '⚠️ Over 85% of daily ADR spent — high risk of exhaustion/chop',
+    adrOk: '✅ Healthy daily range room remaining for active session moves',
+    lvl: {pdh:'Prev Day High (PDH)', pdl:'Prev Day Low (PDL)', ah:'Asia High', al:'Asia Low', vwap:'Intraday VWAP', rng:'Today / ADR-14'},
+    cotLong: 'Institutional Longs',
+    cotShort: 'Institutional Shorts',
+    cotNet: 'Net Positioning',
+    cotWow: 'Weekly Change (WoW)',
+    cotOi: 'Net % of Open Int.',
+    factorNames: {
+      dxy:'US Dollar Index (DXY)',
+      realYield:'10Y Real Yield (FRED TIPS)',
+      us10y:'10Y Treasury Yield (US10Y)',
+      vix:'CBOE Volatility Index (VIX)',
+      cot:'Smart Money (CFTC COT)',
+      mtf:'MTF Alignment (D1 / H4 / H1)',
+      vwap:'Price vs Intraday VWAP'
+    },
+    macroHints: {
+      dxy: v => v < 0 ? 'Weaker USD → Bullish Gold' : (v > 0 ? 'Stronger USD → Gold Headwind' : 'Flat'),
+      us10y: v => v < 0 ? 'Falling Yields → Bullish Gold/NQ' : (v > 0 ? 'Rising Yields → Pressure' : 'Flat'),
+      ry: v => v < 0 ? 'Falling → Primary Gold Tailwind' : (v > 0 ? 'Rising → Gold Headwind' : 'Flat'),
+      vix: r => ({LOW:'Risk-On / Calm', NORMAL:'Normal Regime', ELEVATED:'Elevated Volatility', FEAR:'Risk-Off / Gold Haven Bid'}[r] || 'Normal')
+    }
+  }
+};
+
+function fmtSigned(n, dec){
+  if(n === null || n === undefined || isNaN(n)) return '–';
+  const s = (n > 0 ? '+' : '') + Number(n).toFixed(dec === undefined ? 2 : dec);
+  return locNum(s);
+}
+function fmtIntSigned(n){
+  if(n === null || n === undefined || isNaN(n)) return '–';
+  const s = (n > 0 ? '+' : '') + Math.round(n).toLocaleString('en-US');
+  return locNum(s);
+}
+function fmtPrice(n){
+  if(n === null || n === undefined || isNaN(n)) return '–';
+  return locNum(Number(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}));
+}
+
+async function loadRadar(){
+  try{
+    const r = await fetch('./radar.json?t=' + Math.floor(Date.now()/3e5), {cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    if(d && d.assets && (d.assets.XAUUSD || d.assets.US100 || d.assets.US30)){
+      PR_STATE.data = d;
+      PR_STATE.live = true;
+      try{ localStorage.setItem('ffradar', JSON.stringify(d)); }catch(e){}
+      if(PR_STATE.mode === 'radar') renderProRadar();
+      return;
+    }
+  }catch(e){}
+  try{
+    const cached = JSON.parse(localStorage.getItem('ffradar') || 'null');
+    if(cached && cached.assets){
+      PR_STATE.data = cached;
+      PR_STATE.live = true;
+    }
+  }catch(e){}
+  if(PR_STATE.mode === 'radar') renderProRadar();
+}
+
+function getUsdNewsRisk(){
+  if(!S.events || !S.events.length) return null;
+  const now = Date.now(), today = dayKey(new Date());
+  const usHol = S.events.find(e => e.country === 'USD' && isHoliday(e.impact) && dayKey(new Date(e.date)) === today);
+  if(usHol) return {type:'holiday', ev:usHol};
+  const soonHigh = S.events.filter(e => e.country === 'USD' && rank(e.impact) === 3 && !isHoliday(e.impact))
+    .map(e => ({ev:e, diff: new Date(e.date).getTime() - now}))
+    .filter(x => x.diff > -15*60000 && x.diff < 3*3600000)
+    .sort((a,b) => a.diff - b.diff)[0];
+  if(soonHigh) return {type:'high', ev:soonHigh.ev, diff:soonHigh.diff};
+  return null;
+}
+
+function setAppMode(mode){
+  PR_STATE.mode = (mode === 'radar') ? 'radar' : 'calendar';
+  try{ localStorage.setItem('ffmode', PR_STATE.mode); }catch(e){}
+  document.querySelectorAll('#appModeSwitch .mode-btn').forEach(b => {
+    b.setAttribute('aria-selected', String(b.dataset.mode === PR_STATE.mode));
+  });
+  const calEl = document.getElementById('calView');
+  const radEl = document.getElementById('proRadarView');
+  const viewBtn = document.getElementById('viewBtn');
+  if(PR_STATE.mode === 'radar'){
+    calEl.hidden = true;
+    radEl.hidden = false;
+    if(viewBtn) viewBtn.style.display = 'none';
+    renderProRadar();
+  }else{
+    radEl.hidden = true;
+    calEl.hidden = false;
+    if(viewBtn) viewBtn.style.display = '';
+  }
+}
+
+function renderProRadar(){
+  const root = document.getElementById('proRadarView');
+  if(!root) return;
+  const P = PR_UI[S.lang];
+  const data = PR_STATE.data || FALLBACK_RADAR;
+  const macro = data.macro || {};
+  const assets = data.assets || {};
+  const keys = ['XAUUSD', 'US100', 'US30'].filter(k => assets[k]);
+  if(!keys.includes(PR_STATE.asset) && keys.length) PR_STATE.asset = keys[0];
+  const cur = assets[PR_STATE.asset] || assets[keys[0]];
+  if(!cur){ root.innerHTML = ''; return; }
+
+  let html = '';
+
+  // ۱) هشدار داده نمونه یا هشدار ریسک خبر USD از calendar.json
+  if(data.isFallback){
+    html += '<div class="pr-banner sample"><span>⚡</span><div><b>'+(S.lang==='fa'?'حالت پیش‌نمایش: ':'Preview Mode: ')+'</b>'+esc(P.sampleWarn)+'</div></div>';
+  }
+  const risk = getUsdNewsRisk();
+  if(risk){
+    if(risk.type === 'holiday'){
+      html += '<div class="pr-banner danger"><span>🚨</span><div><b>'+esc(P.newsDanger)+'</b>'+esc(P.newsHoliday)+'</div></div>';
+    }else{
+      const info = lookup(risk.ev.title, risk.ev.country, risk.ev.impact);
+      const evName = S.lang === 'fa' ? (info ? info.fa : risk.ev.title) : eventTitleEn(risk.ev);
+      const dt = new Date(risk.ev.date);
+      html += '<div class="pr-banner danger"><span>🚨</span><div><b>'+esc(P.newsDanger)+'</b>'+esc(evName)+' ('+fmtTime(dt)+' · '+relTime(risk.diff)+')</div></div>';
+    }
+  }
+
+  // ۲) نوار شاخص‌های کلان (Macro Strip)
+  const updTxt = data.updated
+    ? (S.lang==='fa' ? 'آپدیت: ' + fmtTime(new Date(data.updated)) : 'Updated: ' + fmtTime(new Date(data.updated)))
+    : (S.lang==='fa' ? 'نمونه' : 'Sample');
+
+  const dxy = macro.dxy || {value:0, changePct:0};
+  const us10y = macro.us10y || {value:0, change:0};
+  const ry = macro.realYield10y || {value:0, change5d:0};
+  const vix = macro.vix || {value:0, changePct:0, regime:'NORMAL'};
+
+  html += '<div class="pr-sec-head"><h3>'+esc(P.macroTitle)+'</h3><span>'+esc(updTxt)+'</span></div>';
+  html += '<div class="macro-grid">'+
+    '<div class="macro-card"><div class="macro-top"><span class="macro-lbl">DXY</span></div>'+
+      '<div class="macro-val">'+locNum(dxy.value)+'</div>'+
+      '<div class="macro-sub '+(dxy.changePct>0?'up':dxy.changePct<0?'down':'flat')+'">'+fmtSigned(dxy.changePct,2)+'%</div>'+
+      '<div class="macro-hint">'+esc(P.macroHints.dxy(dxy.changePct))+'</div></div>'+
+    '<div class="macro-card"><div class="macro-top"><span class="macro-lbl">US10Y</span></div>'+
+      '<div class="macro-val">'+locNum(us10y.value)+'%</div>'+
+      '<div class="macro-sub '+(us10y.change>0?'up':us10y.change<0?'down':'flat')+'">'+fmtSigned(us10y.change,2)+'</div>'+
+      '<div class="macro-hint">'+esc(P.macroHints.us10y(us10y.change))+'</div></div>'+
+    '<div class="macro-card"><div class="macro-top"><span class="macro-lbl">REAL 10Y</span></div>'+
+      '<div class="macro-val">'+locNum(ry.value)+'%</div>'+
+      '<div class="macro-sub '+(ry.change5d>0?'up':ry.change5d<0?'down':'flat')+'">'+fmtSigned(ry.change5d,2)+' (5D)</div>'+
+      '<div class="macro-hint">'+esc(P.macroHints.ry(ry.change5d))+'</div></div>'+
+    '<div class="macro-card"><div class="macro-top"><span class="macro-lbl">VIX</span></div>'+
+      '<div class="macro-val">'+locNum(vix.value)+'</div>'+
+      '<div class="macro-sub '+(vix.changePct>0?'down':vix.changePct<0?'up':'flat')+'">'+fmtSigned(vix.changePct,2)+'%</div>'+
+      '<div class="macro-hint">'+esc(P.macroHints.vix(vix.regime))+'</div></div>'+
+  '</div>';
+
+  // ۳) انتخاب ۳ نماد (XAUUSD / US100 / US30)
+  html += '<div class="pr-sec-head"><h3>'+esc(P.assetsTitle)+'</h3><span>XAUUSD · US100 · US30</span></div>';
+  html += '<div class="asset-tabs" id="prAssetTabs">';
+  for(const k of keys){
+    const a = assets[k], t = a.tech, b = a.bias;
+    const vd = P.verdicts[b.verdict] || P.verdicts.NEUTRAL;
+    const sel = k === PR_STATE.asset;
+    html += '<button class="asset-card" data-asset="'+k+'" aria-selected="'+sel+'">'+
+      '<div class="ac-head"><span class="ac-sym">'+k+'</span></div>'+
+      '<div class="ac-name">'+esc(P.assetNames[k] || k)+'</div>'+
+      '<div class="ac-prc">'+fmtPrice(t.price)+'</div>'+
+      '<div class="ac-chg '+(t.changePct>=0?'up':'down')+'">'+fmtSigned(t.changePct,2)+'%</div>'+
+      '<span class="bias-pill '+vd.cls+'">'+fmtSigned(b.score,0)+' · '+esc(vd.lbl)+'</span>'+
+    '</button>';
+  }
+  html += '</div>';
+
+  // ۴) پنل حکم نهایی و گیج Bias
+  const t = cur.tech, b = cur.bias;
+  const vd = P.verdicts[b.verdict] || P.verdicts.NEUTRAL;
+  const pctGauge = Math.min(97, Math.max(3, ((b.score + 10) / 20) * 100));
+
+  html += '<div class="pr-panel">'+
+    '<div class="verdict-top">'+
+      '<div class="verdict-title"><span>'+cur.symbol+'</span><span style="font-size:13px;font-weight:600;color:var(--text-muted)">('+esc(P.assetNames[cur.symbol]||cur.symbol)+')</span></div>'+
+      '<div class="verdict-score '+vd.cls+'">'+fmtSigned(b.score,0)+' / '+locNum(10)+' · '+esc(vd.lbl)+'</div>'+
+    '</div>'+
+    '<div class="gauge-track"><div class="gauge-thumb" style="left:'+pctGauge.toFixed(1)+'%"></div></div>'+
+    '<div class="gauge-labels"><span>-10 BEAR</span><span>0 NEUTRAL</span><span>+10 BULL</span></div>'+
+    '<div class="verdict-rule '+vd.cls+'">'+esc(vd.rule)+'</div>'+
+  '</div>';
+
+  // ۵) ساختار تایم‌فریم‌ها، ADR-14 و سطوح کلیدی نقدینگی
+  const dirCls = d => d === 'BULL' ? 'bull' : (d === 'BEAR' ? 'bear' : 'neut');
+  const adrPct = Math.min(100, Math.max(0, t.adrUsedPct || 0));
+  const adrCol = adrPct >= 85 ? 'var(--hi)' : (adrPct >= 65 ? 'var(--md)' : 'var(--up)');
+
+  html += '<div class="pr-panel">'+
+    '<div class="pr-sec-head" style="margin-top:0"><h3>'+esc(P.mtfTitle)+'</h3><span>RSI(14): '+locNum(t.rsi14)+'</span></div>'+
+    '<div class="mtf-row">'+
+      '<div class="mtf-box"><div class="mtf-tf">D1 (روزانه)</div><div class="mtf-dir '+dirCls(t.d1)+'">'+esc(P.dirTxt[t.d1]||t.d1)+'</div></div>'+
+      '<div class="mtf-box"><div class="mtf-tf">H4 (۴ ساعته)</div><div class="mtf-dir '+dirCls(t.h4)+'">'+esc(P.dirTxt[t.h4]||t.h4)+'</div></div>'+
+      '<div class="mtf-box"><div class="mtf-tf">H1 (۱ ساعته)</div><div class="mtf-dir '+dirCls(t.h1)+'">'+esc(P.dirTxt[t.h1]||t.h1)+'</div></div>'+
+      '<div class="mtf-box"><div class="mtf-tf">VWAP</div><div class="mtf-dir '+(t.vwap && t.price>=t.vwap?'bull':'bear')+'">'+(t.vwap ? (t.price>=t.vwap ? (S.lang==='fa'?'بالای VWAP ▲':'Above ▲') : (S.lang==='fa'?'زیر VWAP ▼':'Below ▼')) : '–')+'</div></div>'+
+    '</div>'+
+    '<div class="adr-box">'+
+      '<div class="adr-head"><span>'+esc(P.adrFuel)+'</span><span style="font-family:var(--num-font);color:'+adrCol+'">'+locNum(t.adrUsedPct)+'%</span></div>'+
+      '<div class="adr-bar"><div class="adr-fill" style="width:'+adrPct+'%;background:'+adrCol+'"></div></div>'+
+      '<div class="adr-sub"><span>'+esc(adrPct>=85 ? P.adrHot : P.adrOk)+'</span><span>'+fmtPrice(t.todayRange)+' / '+fmtPrice(t.adr14)+'</span></div>'+
+    '</div>'+
+    '<div class="pr-sec-head"><h3>'+esc(P.levelsTitle)+'</h3><span>'+esc(cur.feedSymbol || '')+'</span></div>'+
+    '<div class="lvl-grid">'+
+      '<div class="lvl-card"><div class="lvl-lbl">'+esc(P.lvl.pdh)+'</div><div class="lvl-val">'+fmtPrice(t.pdh)+'</div></div>'+
+      '<div class="lvl-card"><div class="lvl-lbl">'+esc(P.lvl.pdl)+'</div><div class="lvl-val">'+fmtPrice(t.pdl)+'</div></div>'+
+      '<div class="lvl-card"><div class="lvl-lbl">'+esc(P.lvl.vwap)+'</div><div class="lvl-val">'+fmtPrice(t.vwap)+'</div></div>'+
+      '<div class="lvl-card"><div class="lvl-lbl">'+esc(P.lvl.ah)+'</div><div class="lvl-val">'+fmtPrice(t.asiaHigh)+'</div></div>'+
+      '<div class="lvl-card"><div class="lvl-lbl">'+esc(P.lvl.al)+'</div><div class="lvl-val">'+fmtPrice(t.asiaLow)+'</div></div>'+
+      '<div class="lvl-card"><div class="lvl-lbl">'+esc(P.lvl.rng)+'</div><div class="lvl-val">'+fmtPrice(t.todayRange)+' / '+fmtPrice(t.adr14)+'</div></div>'+
+    '</div>'+
+  '</div>';
+
+  // ۶) گزارش هفتگی CFTC COT (پول هوشمند)
+  if(cur.cot){
+    const c = cur.cot;
+    const tot = Math.max(1, (c.long || 0) + (c.short || 0));
+    const lPct = Math.round(((c.long || 0) / tot) * 100);
+    const sPct = 100 - lPct;
+    html += '<div class="pr-panel">'+
+      '<div class="pr-sec-head" style="margin-top:0"><h3>'+esc(P.cotTitle)+'</h3><span>'+esc(c.group)+' · '+esc(c.date)+'</span></div>'+
+      '<div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700">'+
+        '<span style="color:var(--up)">'+esc(P.cotLong)+': '+locNum(lPct)+'%</span>'+
+        '<span style="color:var(--down)">'+esc(P.cotShort)+': '+locNum(sPct)+'%</span>'+
+      '</div>'+
+      '<div class="cot-split"><div class="cot-l" style="width:'+lPct+'%"></div><div class="cot-s" style="width:'+sPct+'%"></div></div>'+
+      '<div class="cot-stats">'+
+        '<div class="cot-stat"><small>'+esc(P.cotNet)+'</small><b style="color:'+(c.net>=0?'var(--up)':'var(--down)')+'">'+fmtIntSigned(c.net)+'</b></div>'+
+        '<div class="cot-stat"><small>'+esc(P.cotWow)+'</small><b style="color:'+(c.wow>=0?'var(--up)':'var(--down)')+'">'+fmtIntSigned(c.wow)+'</b></div>'+
+        '<div class="cot-stat"><small>'+esc(P.cotOi)+'</small><b>'+fmtSigned(c.netPctOi,1)+'%</b></div>'+
+      '</div>'+
+    '</div>';
+  }
+
+  // ۷) تفکیک شفاف امتیازدهی
+  html += '<div class="pr-panel">'+
+    '<div class="pr-sec-head" style="margin-top:0"><h3>'+esc(P.factorsTitle)+'</h3><span>'+fmtSigned(b.score,0)+'</span></div>'+
+    '<div class="factor-list">';
+  for(const f of (b.factors || [])){
+    const fCls = f.pts > 0 ? 'pos' : (f.pts < 0 ? 'neg' : 'zero');
+    html += '<div class="factor-row">'+
+      '<div class="factor-left"><span class="factor-name">'+esc(P.factorNames[f.key] || f.key)+'</span><span class="factor-val">'+esc(f.val)+'</span></div>'+
+      '<span class="factor-pts '+fCls+'">'+fmtSigned(f.pts,0)+'</span>'+
+    '</div>';
+  }
+  html += '</div></div>';
+
+  // ۸) چک‌لیست تعاملی قبل از ورود
+  const doneCnt = P.chkItems.filter((_, i) => PR_STATE.checks[PR_STATE.asset + '_' + i]).length;
+  html += '<div class="pr-panel">'+
+    '<div class="pr-sec-head" style="margin-top:0"><h3>'+esc(P.chkTitle)+'</h3><span>'+locNum(doneCnt)+' / '+locNum(P.chkItems.length)+'</span></div>'+
+    '<div class="chk-list">';
+  P.chkItems.forEach((txt, i) => {
+    const ck = !!PR_STATE.checks[PR_STATE.asset + '_' + i];
+    html += '<button class="chk-item" data-chk="'+i+'" aria-checked="'+ck+'">'+
+      '<span class="chk-box">'+(ck ? '✓' : '')+'</span><span>'+esc(txt)+'</span></button>';
+  });
+  html += '</div>'+
+    '<div class="chk-foot">'+
+      '<span style="color:'+(doneCnt===P.chkItems.length?'var(--up)':'var(--text-muted)')+'">'+(doneCnt===P.chkItems.length ? esc(P.chkReady) : (S.lang==='fa'?'قبل از زدن دکمه معامله هر ۵ مورد را بررسی کن':'Verify all 5 items before entering'))+'</span>'+
+      '<button class="chk-reset" id="prChkReset">'+esc(P.chkReset)+'</button>'+
+    '</div>'+
+  '</div>';
+
+  root.innerHTML = html;
+}
+
+document.getElementById('appModeSwitch').addEventListener('click', ev => {
+  const b = ev.target.closest('.mode-btn'); if(!b) return;
+  setAppMode(b.dataset.mode);
+});
+document.getElementById('proRadarView').addEventListener('click', ev => {
+  const ac = ev.target.closest('.asset-card');
+  if(ac){ PR_STATE.asset = ac.dataset.asset; renderProRadar(); return; }
+  const chk = ev.target.closest('.chk-item');
+  if(chk){
+    const k = PR_STATE.asset + '_' + chk.dataset.chk;
+    PR_STATE.checks[k] = !PR_STATE.checks[k];
+    renderProRadar();
+    return;
+  }
+  if(ev.target.closest('#prChkReset')){
+    for(let i=0;i<5;i++) delete PR_STATE.checks[PR_STATE.asset + '_' + i];
+    renderProRadar();
+  }
+});
+
+// همگام‌سازی زبان و دکمه تازه‌سازی با رادار تخصصی
+const _origApplyLang = applyLang;
+applyLang = function(){
+  _origApplyLang();
+  const P = PR_UI[S.lang];
+  const mc = document.getElementById('modeCalTxt');
+  const mr = document.getElementById('modeRadarTxt');
+  if(mc) mc.textContent = P.modeCal;
+  if(mr) mr.textContent = P.modeRadar;
+  if(PR_STATE.mode === 'radar') renderProRadar();
+};
+const _origBoot = boot;
+boot = async function(manual){
+  await _origBoot(manual);
+  loadRadar();
+};
+
+try{
+  const savedMode = localStorage.getItem('ffmode');
+  if(savedMode === 'radar') setAppMode('radar');
+}catch(e){}
+applyLang();
+loadRadar();
+
 </script>
 </body>
 </html>

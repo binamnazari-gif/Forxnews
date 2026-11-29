@@ -1,5 +1,5 @@
-/* رادار خبر — سرویس‌ورکر */
-const V = 'radar-v18';
+/* رادار خبر و بازار — سرویس‌ورکر */
+const V = 'radar-v19';
 const SHELL = ['./', './index.html', './manifest.webmanifest',
                './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
@@ -23,7 +23,9 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  const isData = url.pathname.endsWith('calendar.json') || url.pathname.endsWith('updated.json');
+  const isData = url.pathname.endsWith('calendar.json')
+              || url.pathname.endsWith('updated.json')
+              || url.pathname.endsWith('radar.json');
 
   if (isData || req.mode === 'navigate') {
     e.respondWith(
