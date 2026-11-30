@@ -1,5 +1,5 @@
-/* رادار خبر و بازار — سرویس‌ورکر */
-const V = 'radar-v19';
+/* مانیتور بازار و تقویم فارکس — سرویس‌ورکر */
+const V = 'radar-v20';
 const SHELL = ['./', './index.html', './manifest.webmanifest',
                './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
@@ -15,8 +15,6 @@ self.addEventListener('activate', e => {
   );
 });
 
-/* داده: اول شبکه، اگر نبود آخرین نسخه‌ی ذخیره‌شده
-   صفحه و آیکن‌ها: اول کش، ولی در پس‌زمینه تازه می‌شود */
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
