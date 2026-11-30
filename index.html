@@ -2753,7 +2753,7 @@ tr.det .body{margin:0;padding:0;border:0}
   <div id="list"><div class="state">در حال گرفتن تقویم هفته…</div></div>
   </div>
   <p class="note"><span id="noteBase"></span><span id="upd"></span></p>
-  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۵.۰</span></p>
+  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۵.۱</span></p>
 </div>
 
 <div class="alert-toast" id="alertToast" hidden>
@@ -3105,7 +3105,7 @@ const UI = {
     noteBase: '',
     creditLbl: 'طراحی و توسعه:',
     creditName: 'علی نظری',
-    verTag: 'نسخه ۵.۰',
+    verTag: 'نسخه ۵.۱',
     alertTitle: 'هشدار خبر مهم (High)',
     alertOn: 'فعال',
     alertOff: 'خاموش',
@@ -3198,7 +3198,7 @@ const UI = {
     noteBase: '',
     creditLbl: 'Designed & Developed by',
     creditName: 'Ali Nazari',
-    verTag: 'v5.0',
+    verTag: 'v5.1',
     alertTitle: 'High-Impact News Alert',
     alertOn: 'Active',
     alertOff: 'Off',
@@ -4717,7 +4717,7 @@ async function fetchYahooLive(sym, interval, range){
 
   for(const idx of order){
     const ctl = new AbortController();
-    const tid = setTimeout(() => ctl.abort(), 9000);
+    const tid = setTimeout(() => ctl.abort(), 4500);
     try{
       const r = await fetch(LIVE_PROXIES[idx](target), {cache:'no-store', signal: ctl.signal});
       clearTimeout(tid);
@@ -4914,7 +4914,7 @@ function jsScoreAsset(assetKey, tech, macro, cot){
 }
 
 let _liveBusy = false;
-async function refreshRadarLive(){
+async function refreshRadarLive(forceAsset){
   if(_liveBusy) return;
   _liveBusy = true;
   PR_STATE.fetchingLive = true;
@@ -4923,77 +4923,50 @@ async function refreshRadarLive(){
     const base = PR_STATE.data || FALLBACK_RADAR;
     const prevAssets = base.assets || {};
     const prevMacro = base.macro || {};
+    const key = forceAsset || PR_STATE.asset || 'XAUUSD';
+    const curObj = prevAssets[key];
+    const symMap = {XAUUSD:['GC=F',2], EURUSD:['EURUSD=X',4], US100:['NQ=F',2], US30:['YM=F',2]};
+    const [sym, dec] = symMap[key] || ['GC=F', 2];
 
-    // دریافت موازی ۴ شاخص کلان
-    const [dxyC, tnxC, vixC, tipC] = await Promise.all([
-      fetchYahooLive('DX-Y.NYB', '1d', '3mo'),
-      fetchYahooLive('^TNX', '1d', '3mo'),
-      fetchYahooLive('^VIX', '1d', '3mo'),
-      fetchYahooLive('TIP', '1d', '3mo')
-    ]);
-    const macro = Object.assign({}, prevMacro);
-    const dxy = jsSummarizeIdx(dxyC); if(dxy) macro.dxy = dxy;
-    const us10y = jsSummarizeIdx(tnxC); if(us10y) macro.us10y = us10y;
-    const tips = jsSummarizeIdx(tipC); if(tips) macro.tips = tips;
-    const vix = jsSummarizeIdx(vixC);
-    if(vix){
-      vix.regime = vix.value < 15 ? 'LOW' : (vix.value < 20 ? 'NORMAL' : (vix.value < 25 ? 'ELEVATED' : 'FEAR'));
-      macro.vix = vix;
-    }
+    // فقط ۱ درخواست سبک ۱۵ دقیقه‌ای برای نماد انتخاب‌شده (بدون فشار به پراکسی و بدون گیر کردن)
+    const m15 = await fetchYahooLive(sym, '15m', '5d');
+    if(m15 && m15.candles && m15.candles.length >= 4 && curObj){
+      const cs = m15.candles;
+      const lastC = cs[cs.length - 1];
+      const lastDt = new Date(lastC.t * 1000);
+      const dKey = d => d.getUTCFullYear() + '-' + d.getUTCMonth() + '-' + d.getUTCDate();
+      const todayKey = dKey(lastDt);
+      const todayCs = cs.filter(c => dKey(new Date(c.t * 1000)) === todayKey);
+      const activeCs = todayCs.length ? todayCs : cs.slice(-16);
 
-    // دریافت موازی ۴ نماد اصلی (روزانه + ساعتی)
-    const defs = [
-      ['XAUUSD', 'GC=F', 2],
-      ['EURUSD', 'EURUSD=X', 4],
-      ['US100', 'NQ=F', 2],
-      ['US30', 'YM=F', 2]
-    ];
-    const fetched = await Promise.all(defs.map(async ([key, sym, dec]) => {
-      const [dC, hC] = await Promise.all([
-        fetchYahooLive(sym, '1d', '6mo'),
-        fetchYahooLive(sym, '1h', '1mo')
-      ]);
-      if(!dC) return null;
-      const dc = dC.candles, hc = hC ? hC.candles : [];
-      const c4h = jsResample4h(hc);
-      const cur = dc[dc.length - 1], prev = dc.length >= 2 ? dc[dc.length - 2] : cur;
-      const price = jsRound(hc.length ? hc[hc.length - 1].c : cur.c, dec);
-      const chg = jsRound(price - prev.c, dec);
-      const chgPct = prev.c ? jsRound((chg / prev.c) * 100, 2) : 0;
-      const adrWin = dc.length >= 15 ? dc.slice(-15, -1) : dc.slice(0, -1);
-      const adr14 = jsRound(adrWin.reduce((s, x) => s + (x.h - x.l), 0) / Math.max(adrWin.length, 1), dec);
-      const todayRange = jsRound(cur.h - cur.l, dec);
+      const price = jsRound(lastC.c, dec);
+      const pdc = curObj.tech.pdc || price;
+      const chg = jsRound(price - pdc, dec);
+      const chgPct = pdc ? jsRound((chg / pdc) * 100, 2) : 0;
+      const todayHigh = jsRound(Math.max(...activeCs.map(x => x.h)), dec);
+      const todayLow = jsRound(Math.min(...activeCs.map(x => x.l)), dec);
+      const todayRange = jsRound(todayHigh - todayLow, dec);
+      const adr14 = curObj.tech.adr14 || todayRange || 1;
       const adrUsedPct = adr14 > 0 ? jsRound((todayRange / adr14) * 100, 1) : 0;
-      const lvls = jsIntradayLevels(hc, dec);
+      const lvls = jsIntradayLevels(cs, dec);
 
-      const tech = {
+      const tech = Object.assign({}, curObj.tech, {
         price, change: chg, changePct: chgPct,
-        d1: jsTrend(dc),
-        h4: c4h.length >= 15 ? jsTrend(c4h) : jsTrend(dc),
-        h1: hc.length >= 15 ? jsTrend(hc) : jsTrend(dc),
-        rsi14: jsRsi((hc.length >= 20 ? hc : dc).map(x => x.c), 14),
-        pdh: jsRound(prev.h, dec), pdl: jsRound(prev.l, dec), pdc: jsRound(prev.c, dec),
-        todayHigh: jsRound(cur.h, dec), todayLow: jsRound(cur.l, dec),
-        todayRange, adr14, adrUsedPct,
-        asiaHigh: lvls.asiaHigh, asiaLow: lvls.asiaLow, vwap: lvls.vwap
-      };
-      const cot = (prevAssets[key] && prevAssets[key].cot) || null;
-      const bias = jsScoreAsset(key, tech, macro, cot);
-      return [key, {symbol: key, feedSymbol: sym, decimals: dec, tech, cot, bias}];
-    }));
+        todayHigh, todayLow, todayRange, adrUsedPct,
+        asiaHigh: lvls.asiaHigh !== null ? lvls.asiaHigh : curObj.tech.asiaHigh,
+        asiaLow: lvls.asiaLow !== null ? lvls.asiaLow : curObj.tech.asiaLow,
+        vwap: lvls.vwap !== null ? lvls.vwap : curObj.tech.vwap
+      });
 
-    const newAssets = Object.assign({}, prevAssets);
-    let okCount = 0;
-    for(const item of fetched){
-      if(item){ newAssets[item[0]] = item[1]; okCount++; }
-    }
-    if(okCount > 0){
-      const merged = {
+      const bias = jsScoreAsset(key, tech, prevMacro, curObj.cot || null);
+      const newAssets = Object.assign({}, prevAssets);
+      newAssets[key] = Object.assign({}, curObj, {tech, bias});
+
+      const merged = Object.assign({}, base, {
         updated: new Date().toISOString(),
         isLiveBrowser: true,
-        macro,
         assets: newAssets
-      };
+      });
       PR_STATE.data = merged;
       PR_STATE.live = true;
       PR_STATE.liveAt = Date.now();
@@ -5003,7 +4976,7 @@ async function refreshRadarLive(){
   }catch(e){}
   _liveBusy = false;
   PR_STATE.fetchingLive = false;
-  if(PR_STATE.mode === 'radar'){ renderProRadar(); refreshRadarLive(); }
+  if(PR_STATE.mode === 'radar') renderProRadar();
 }
 
 async function loadRadar(){
@@ -5240,7 +5213,7 @@ function evaluateTradeAdvisor(cur, macro, risk){
         : ('Bias on ' + sym + ' leans bullish (Score ' + fmtSigned(score,0) + '), but ' + (adrPct >= 85 ? 'most of daily ADR is spent' : 'alignment is partial / H1 pulling back') + '. Avoid chasing highs; wait for support with reduced size.');
     }
     zoneTxt = fa
-      ? ('🎯 بهترین نواحی شکار برای خرید: پولبک به VWAP (<b>' + vwapS + '</b>) یا جمع‌آوری نقدینگی کف آسیا (<b>' + alS + '</b>) / کف دیروز PDL (<b>' + pdlS + '</b>).')
+      ? ('🎯 بهترین نواحی شکار برای خرید: پولبک به VWAP (<b>' + vwapS + '</b>' + (t.vwap ? (' · فاصله ' + fmtSigned(t.price - t.vwap, dec)) : '') + ') یا جمع‌آوری نقدینگی کف آسیا (<b>' + alS + '</b>) / کف دیروز PDL (<b>' + pdlS + '</b>).')
       : ('🎯 Ideal Long Zones: Pullback to VWAP (<b>' + vwapS + '</b>) or liquidity sweep of Asia Low (<b>' + alS + '</b>) / PDL (<b>' + pdlS + '</b>).');
   }else{
     if(isStrong && adrPct < 85){
@@ -5257,7 +5230,7 @@ function evaluateTradeAdvisor(cur, macro, risk){
         : ('Bias on ' + sym + ' leans bearish (Score ' + fmtSigned(score,0) + '), but ' + (adrPct >= 85 ? 'daily ADR is nearly spent' : 'alignment is partial / H1 bouncing') + '. Avoid selling lows; wait for resistance with reduced size.');
     }
     zoneTxt = fa
-      ? ('🎯 بهترین نواحی شکار برای فروش: پولبک به VWAP (<b>' + vwapS + '</b>) یا جمع‌آوری نقدینگی سقف آسیا (<b>' + ahS + '</b>) / سقف دیروز PDH (<b>' + pdhS + '</b>).')
+      ? ('🎯 بهترین نواحی شکار برای فروش: پولبک به VWAP (<b>' + vwapS + '</b>' + (t.vwap ? (' · فاصله ' + fmtSigned(t.price - t.vwap, dec)) : '') + ') یا جمع‌آوری نقدینگی سقف آسیا (<b>' + ahS + '</b>) / سقف دیروز PDH (<b>' + pdhS + '</b>).')
       : ('🎯 Ideal Short Zones: Pullback to VWAP (<b>' + vwapS + '</b>) or liquidity sweep of Asia High (<b>' + ahS + '</b>) / PDH (<b>' + pdhS + '</b>).');
   }
 
@@ -5454,7 +5427,7 @@ document.getElementById('appModeSwitch').addEventListener('click', ev => {
 });
 document.getElementById('proRadarView').addEventListener('click', ev => {
   const ac = ev.target.closest('.asset-card');
-  if(ac){ PR_STATE.asset = ac.dataset.asset; renderProRadar(); return; }
+  if(ac){ PR_STATE.asset = ac.dataset.asset; renderProRadar(); refreshRadarLive(PR_STATE.asset); return; }
   const chk = ev.target.closest('.chk-item');
   if(chk){
     const k = PR_STATE.asset + '_' + chk.dataset.chk;
@@ -5488,7 +5461,7 @@ boot = async function(manual){
 };
 setInterval(() => {
   if(!document.hidden && PR_STATE.mode === 'radar') refreshRadarLive();
-}, 60*1000);
+}, 45*1000);
 
 try{
   const savedMode = localStorage.getItem('ffmode');
