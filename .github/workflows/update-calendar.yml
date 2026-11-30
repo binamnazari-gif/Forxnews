@@ -2,7 +2,7 @@ name: Update calendar
 
 on:
   schedule:
-    - cron: "*/20 * * * 1-5"   # هر ۲۰ دقیقه در روزهای بازار
+    - cron: "*/5 * * * 1-5"    # هر ۵ دقیقه در روزهای بازار برای مانیتور زنده
     - cron: "17 * * * 0,6"     # هر ساعت در آخر هفته
   workflow_dispatch:
   push:
@@ -26,6 +26,12 @@ jobs:
       - name: Fetch calendar
         id: fetch
         run: |
+          MIN=$(date -u +%M)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f calendar.json ] && [ "$((10#$MIN))" -ge 10 ]; then
+            echo "تقویم در همین ساعت آپدیت شده؛ فقط مانیتور بازار را سریع آپدیت می‌کنیم."
+            echo "ok=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           FEED="https://nfs.faireconomy.media/ff_calendar_thisweek.json"
           # چند مسیر مستقل؛ اگر یکی ۴۲۹ داد، بعدی از IP دیگری می‌خواند
           URLS="
@@ -542,16 +548,18 @@ jobs:
           def build_asset(asset_key, symbols, macro, cot_map, dec=2):
               daily = fetch_yahoo_chart(symbols, "1d", "6mo")
               hourly = fetch_yahoo_chart(symbols, "1h", "1mo")
+              m15 = fetch_yahoo_chart(symbols, "15m", "5d")
               if not daily:
                   return None
 
               dc = daily["candles"]
               hc = hourly["candles"] if hourly else []
+              mc = m15["candles"] if m15 else hc
               c4h = resample_4h(hc)
 
               cur = dc[-1]
               prev = dc[-2] if len(dc) >= 2 else cur
-              price = round(hc[-1]["c"] if hc else cur["c"], dec)
+              price = round(mc[-1]["c"] if mc else cur["c"], dec)
               chg = round(price - prev["c"], dec)
               chg_pct = round((chg / prev["c"]) * 100.0, 2) if prev["c"] else 0.0
 
@@ -560,7 +568,7 @@ jobs:
               today_range = round(cur["h"] - cur["l"], dec)
               adr_used_pct = round((today_range / adr14) * 100.0, 1) if adr14 > 0 else 0.0
 
-              levels = calc_intraday_levels(hc, dec=dec)
+              levels = calc_intraday_levels(mc, dec=dec)
               tech = {
                   "price": price,
                   "change": chg,
