@@ -383,6 +383,7 @@ jobs:
               dxy_d = fetch_yahoo_chart(["DX-Y.NYB"], "1d", "3mo")
               tnx_d = fetch_yahoo_chart(["^TNX"], "1d", "3mo")
               vix_d = fetch_yahoo_chart(["^VIX"], "1d", "3mo")
+              tip_d = fetch_yahoo_chart(["TIP"], "1d", "3mo")
 
               fred_real = fetch_fred_series("DFII10")
               fred_10y = fetch_fred_series("DGS10")
@@ -420,10 +421,12 @@ jobs:
                   v = vix["value"]
                   vix["regime"] = "LOW" if v < 15 else ("NORMAL" if v < 20 else ("ELEVATED" if v < 25 else "FEAR"))
 
+              tips = summarize_index(tip_d)
               return {
                   "dxy": dxy,
                   "us10y": us10y,
                   "vix": vix,
+                  "tips": tips,
                   "realYield10y": fred_real,
                   "yieldCurve": fred_curve,
                   "fedFunds": fred_ff,
@@ -437,6 +440,7 @@ jobs:
               dxy = macro.get("dxy")
               us10y = macro.get("us10y")
               ry = macro.get("realYield10y")
+              tips = macro.get("tips")
               vix = macro.get("vix")
 
               if asset_key == "XAUUSD":
@@ -444,7 +448,11 @@ jobs:
                       pts = 1 if dxy["changePct"] < -0.15 or dxy["trend"] == "BEAR" else (-1 if dxy["changePct"] > 0.15 or dxy["trend"] == "BULL" else 0)
                       score += pts
                       factors.append({"key": "dxy", "pts": pts, "val": f"{dxy['value']} ({dxy['changePct']:+.2f}%)"})
-                  if ry:
+                  if tips:
+                      pts = 1 if tips["changePct"] > 0.10 or tips["trend"] == "BULL" else (-1 if tips["changePct"] < -0.10 or tips["trend"] == "BEAR" else 0)
+                      score += pts
+                      factors.append({"key": "tips", "pts": pts, "val": f"{tips['value']} ({tips['changePct']:+.2f}%)"})
+                  elif ry:
                       pts = 1 if ry["change5d"] < -0.03 else (-1 if ry["change5d"] > 0.03 else 0)
                       score += pts
                       factors.append({"key": "realYield", "pts": pts, "val": f"{ry['value']}% ({ry['change5d']:+.2f})"})
