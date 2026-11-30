@@ -2588,6 +2588,38 @@ tr.det .body{margin:0;padding:0;border:0}
 .adv-row.st-warn .adv-tag{background:var(--md-bg);color:var(--md)}
 .adv-row.st-bad .adv-tag{background:var(--hi-bg);color:var(--hi)}
 
+
+.live-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-family:var(--num-font);
+  font-size:11px;
+  font-weight:700;
+  padding:2px 9px;
+  border-radius:99px;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  color:var(--text-sec);
+}
+.live-pill.is-live{
+  background:var(--up-bg);
+  border-color:rgba(52,211,153,.4);
+  color:var(--up);
+}
+.live-pill.is-busy{
+  background:var(--accent-soft);
+  border-color:var(--accent-border);
+  color:var(--accent);
+}
+.live-pill i{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:currentColor;
+  display:inline-block;
+}
+
 @media (max-width:560px){
   .macro-grid{grid-template-columns:repeat(2,1fr)}
   .mtf-row{grid-template-columns:repeat(2,1fr)}
@@ -2721,7 +2753,7 @@ tr.det .body{margin:0;padding:0;border:0}
   <div id="list"><div class="state">در حال گرفتن تقویم هفته…</div></div>
   </div>
   <p class="note"><span id="noteBase"></span><span id="upd"></span></p>
-  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۴.۵</span></p>
+  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۵.۰</span></p>
 </div>
 
 <div class="alert-toast" id="alertToast" hidden>
@@ -3073,7 +3105,7 @@ const UI = {
     noteBase: '',
     creditLbl: 'طراحی و توسعه:',
     creditName: 'علی نظری',
-    verTag: 'نسخه ۴.۵',
+    verTag: 'نسخه ۵.۰',
     alertTitle: 'هشدار خبر مهم (High)',
     alertOn: 'فعال',
     alertOff: 'خاموش',
@@ -3166,7 +3198,7 @@ const UI = {
     noteBase: '',
     creditLbl: 'Designed & Developed by',
     creditName: 'Ali Nazari',
-    verTag: 'v4.5',
+    verTag: 'v5.0',
     alertTitle: 'High-Impact News Alert',
     alertOn: 'Active',
     alertOff: 'Off',
@@ -4322,6 +4354,19 @@ async function boot(manual){
 function showSource(){
   const el = document.getElementById('upd');
   if(!el) return;
+  if(typeof PR_STATE !== 'undefined' && PR_STATE.mode === 'radar' && PR_STATE.data && PR_STATE.data.updated){
+    const m = Math.max(0, Math.round((Date.now() - new Date(PR_STATE.data.updated))/6e4));
+    if(S.lang === 'fa'){
+      el.textContent = PR_STATE.data.isLiveBrowser && m < 2
+        ? 'آخرین به‌روزرسانی مانیتور بازار: زنده (همین الان)'
+        : 'آخرین به‌روزرسانی مانیتور بازار: ' + (m < 1 ? 'همین الان' : (m < 60 ? toFaNum(m) + ' دقیقه پیش' : toFaNum(Math.round(m/60)) + ' ساعت پیش'));
+    }else{
+      el.textContent = PR_STATE.data.isLiveBrowser && m < 2
+        ? 'Market Monitor: Live (Just now)'
+        : 'Market Monitor updated: ' + (m < 1 ? 'Just now' : (m < 60 ? m + 'm ago' : Math.round(m/60) + 'h ago'));
+    }
+    return;
+  }
   if(S.src === 'live'){
     el.textContent = S.lang === 'fa' ? 'آخرین به‌روزرسانی: زنده' : 'Last updated: Live';
     return;
@@ -4655,6 +4700,312 @@ function fmtPrice(n, dec){
   return locNum(Number(n).toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d}));
 }
 
+
+/* ===================== موتور دریافت زنده لحظه‌ای در مرورگر (Real-Time) ===================== */
+const LIVE_PROXIES = [
+  u => 'https://corsproxy.io/?url=' + encodeURIComponent(u),
+  u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+  u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u)
+];
+let _goodProxyIdx = 0;
+
+async function fetchYahooLive(sym, interval, range){
+  const target = 'https://query1.finance.yahoo.com/v8/finance/chart/' +
+    encodeURIComponent(sym) + '?interval=' + interval + '&range=' + range + '&_=' + Math.floor(Date.now()/15000);
+  const order = [];
+  for(let i = 0; i < LIVE_PROXIES.length; i++) order.push((_goodProxyIdx + i) % LIVE_PROXIES.length);
+
+  for(const idx of order){
+    const ctl = new AbortController();
+    const tid = setTimeout(() => ctl.abort(), 9000);
+    try{
+      const r = await fetch(LIVE_PROXIES[idx](target), {cache:'no-store', signal: ctl.signal});
+      clearTimeout(tid);
+      if(!r.ok) continue;
+      const raw = await r.json();
+      const res = raw && raw.chart && raw.chart.result && raw.chart.result[0];
+      if(!res || !res.timestamp || !res.indicators || !res.indicators.quote) continue;
+      const ts = res.timestamp, q = res.indicators.quote[0];
+      const cs = [];
+      for(let i = 0; i < ts.length; i++){
+        const o = q.open && q.open[i], h = q.high && q.high[i], l = q.low && q.low[i], c = q.close && q.close[i];
+        const v = (q.volume && q.volume[i]) || 0;
+        if(o == null || h == null || l == null || c == null) continue;
+        cs.push({t: ts[i], o: +o, h: +h, l: +l, c: +c, v: +v});
+      }
+      if(cs.length >= 5){
+        _goodProxyIdx = idx;
+        return {symbol: sym, candles: cs};
+      }
+    }catch(e){
+      clearTimeout(tid);
+    }
+  }
+  return null;
+}
+
+function jsEma(vals, period){
+  if(!vals.length) return [];
+  const k = 2 / (period + 1), out = [vals[0]];
+  for(let i = 1; i < vals.length; i++) out.push(vals[i] * k + out[i - 1] * (1 - k));
+  return out;
+}
+function jsRsi(closes, period){
+  if(closes.length < period + 1) return 50;
+  let ag = 0, al = 0;
+  for(let i = 1; i <= period; i++){
+    const d = closes[i] - closes[i - 1];
+    ag += Math.max(d, 0); al += Math.max(-d, 0);
+  }
+  ag /= period; al /= period;
+  for(let i = period + 1; i < closes.length; i++){
+    const d = closes[i] - closes[i - 1];
+    ag = (ag * (period - 1) + Math.max(d, 0)) / period;
+    al = (al * (period - 1) + Math.max(-d, 0)) / period;
+  }
+  if(al === 0) return 100;
+  return Math.round((100 - 100 / (1 + ag / al)) * 10) / 10;
+}
+function jsTrend(cs){
+  if(!cs || cs.length < 15) return 'NEUTRAL';
+  const cl = cs.map(x => x.c);
+  const e20 = jsEma(cl, 20).slice(-1)[0];
+  const e50 = jsEma(cl, Math.min(50, cl.length)).slice(-1)[0];
+  const last = cl[cl.length - 1];
+  if(last > e20 && e20 > e50) return 'BULL';
+  if(last < e20 && e20 < e50) return 'BEAR';
+  if(last > e20 && last > e50) return 'BULL';
+  if(last < e20 && last < e50) return 'BEAR';
+  return 'NEUTRAL';
+}
+function jsResample4h(cs1h){
+  if(!cs1h || !cs1h.length) return [];
+  const map = new Map();
+  for(const c of cs1h){
+    const b = Math.floor(c.t / 14400) * 14400;
+    if(!map.has(b)) map.set(b, {t:b, o:c.o, h:c.h, l:c.l, c:c.c, v:c.v});
+    else{
+      const x = map.get(b);
+      x.h = Math.max(x.h, c.h); x.l = Math.min(x.l, c.l); x.c = c.c; x.v += c.v;
+    }
+  }
+  return [...map.keys()].sort((a,b)=>a-b).map(k => map.get(k));
+}
+function jsRound(n, dec){
+  const m = Math.pow(10, dec);
+  return Math.round(n * m) / m;
+}
+function jsSummarizeIdx(chart){
+  if(!chart || chart.candles.length < 2) return null;
+  const cs = chart.candles;
+  const cur = cs[cs.length - 1].c, prev = cs[cs.length - 2].c;
+  const chg = cur - prev, pct = prev ? (chg / prev) * 100 : 0;
+  return {
+    value: jsRound(cur, 2),
+    change: jsRound(chg, 2),
+    changePct: jsRound(pct, 2),
+    trend: jsTrend(cs),
+    rsi: jsRsi(cs.map(x => x.c), 14)
+  };
+}
+function jsIntradayLevels(cs1h, dec){
+  if(!cs1h || !cs1h.length) return {asiaHigh:null, asiaLow:null, vwap:null};
+  const lastDt = new Date(cs1h[cs1h.length - 1].t * 1000);
+  const dKey = d => d.getUTCFullYear() + '-' + d.getUTCMonth() + '-' + d.getUTCDate();
+  const todayKey = dKey(lastDt);
+  let todayC = cs1h.filter(c => dKey(new Date(c.t * 1000)) === todayKey);
+  if(!todayC.length) todayC = cs1h.slice(-8);
+
+  let asia = todayC.filter(c => { const h = new Date(c.t * 1000).getUTCHours(); return h >= 0 && h < 7; });
+  if(!asia.length){
+    const prevKey = dKey(new Date((cs1h[cs1h.length - 1].t - 86400) * 1000));
+    asia = cs1h.filter(c => {
+      const d = new Date(c.t * 1000);
+      return dKey(d) === prevKey && d.getUTCHours() >= 0 && d.getUTCHours() < 7;
+    });
+  }
+  const asiaHigh = asia.length ? jsRound(Math.max(...asia.map(x => x.h)), dec) : null;
+  const asiaLow = asia.length ? jsRound(Math.min(...asia.map(x => x.l)), dec) : null;
+  let numV = 0, denV = 0;
+  for(const c of todayC){
+    const tp = (c.h + c.l + c.c) / 3, w = c.v > 0 ? c.v : 1;
+    numV += tp * w; denV += w;
+  }
+  return {asiaHigh, asiaLow, vwap: denV > 0 ? jsRound(numV / denV, dec) : null};
+}
+function jsScoreAsset(assetKey, tech, macro, cot){
+  const factors = [];
+  let score = 0;
+  const dxy = macro.dxy, us10y = macro.us10y, tips = macro.tips, ry = macro.realYield10y, vix = macro.vix;
+
+  if(assetKey === 'XAUUSD'){
+    if(dxy){
+      const pts = (dxy.changePct < -0.15 || dxy.trend === 'BEAR') ? 1 : ((dxy.changePct > 0.15 || dxy.trend === 'BULL') ? -1 : 0);
+      score += pts; factors.push({key:'dxy', pts, val: dxy.value + ' (' + (dxy.changePct>=0?'+':'') + dxy.changePct.toFixed(2) + '%)'});
+    }
+    if(tips){
+      const pts = (tips.changePct > 0.10 || tips.trend === 'BULL') ? 1 : ((tips.changePct < -0.10 || tips.trend === 'BEAR') ? -1 : 0);
+      score += pts; factors.push({key:'tips', pts, val: tips.value + ' (' + (tips.changePct>=0?'+':'') + tips.changePct.toFixed(2) + '%)'});
+    }else if(ry){
+      const pts = ry.change5d < -0.03 ? 1 : (ry.change5d > 0.03 ? -1 : 0);
+      score += pts; factors.push({key:'realYield', pts, val: ry.value + '% (' + (ry.change5d>=0?'+':'') + ry.change5d.toFixed(2) + ')'});
+    }else if(us10y){
+      const pts = us10y.change < -0.02 ? 1 : (us10y.change > 0.02 ? -1 : 0);
+      score += pts; factors.push({key:'us10y', pts, val: us10y.value + '%'});
+    }
+    if(vix){
+      const pts = vix.value >= 20 ? 1 : 0;
+      score += pts; factors.push({key:'vix', pts, val: vix.value + ' (' + (vix.regime||'') + ')'});
+    }
+  }else if(assetKey === 'EURUSD'){
+    if(dxy){
+      let pts = 0;
+      if(dxy.changePct < -0.20 && dxy.trend === 'BEAR') pts = 2;
+      else if(dxy.changePct < -0.10 || dxy.trend === 'BEAR') pts = 1;
+      else if(dxy.changePct > 0.20 && dxy.trend === 'BULL') pts = -2;
+      else if(dxy.changePct > 0.10 || dxy.trend === 'BULL') pts = -1;
+      score += pts; factors.push({key:'dxy', pts, val: dxy.value + ' (' + (dxy.changePct>=0?'+':'') + dxy.changePct.toFixed(2) + '%)'});
+    }
+    if(us10y){
+      const pts = us10y.change < -0.02 ? 1 : (us10y.change > 0.02 ? -1 : 0);
+      score += pts; factors.push({key:'us10y', pts, val: us10y.value + '% (' + (us10y.change>=0?'+':'') + us10y.change.toFixed(2) + ')'});
+    }
+  }else{
+    if(vix){
+      const pts = (vix.value < 18 && vix.changePct <= 3) ? 1 : ((vix.value >= 22 || vix.changePct > 8) ? -1 : 0);
+      score += pts; factors.push({key:'vix', pts, val: vix.value + ' (' + (vix.regime||'') + ')'});
+    }
+    if(us10y){
+      const th = assetKey === 'US100' ? 0.02 : 0.04;
+      const pts = us10y.change < -th ? 1 : (us10y.change > th ? -1 : 0);
+      score += pts; factors.push({key:'us10y', pts, val: us10y.value + '% (' + (us10y.change>=0?'+':'') + us10y.change.toFixed(2) + ')'});
+    }
+    if(dxy){
+      const pts = dxy.changePct < -0.2 ? 1 : (dxy.changePct > 0.25 ? -1 : 0);
+      score += pts; factors.push({key:'dxy', pts, val: dxy.value + ' (' + (dxy.changePct>=0?'+':'') + dxy.changePct.toFixed(2) + '%)'});
+    }
+  }
+
+  if(cot){
+    let pts = 0;
+    if(cot.net > 0 && cot.wow > 0) pts = 2;
+    else if(cot.net > 0) pts = 1;
+    else if(cot.net < 0 && cot.wow < 0) pts = -2;
+    else if(cot.net < 0) pts = -1;
+    score += pts;
+    factors.push({key:'cot', pts, val:'Net ' + (cot.net>=0?'+':'') + cot.net.toLocaleString('en-US') + ' (WoW ' + (cot.wow>=0?'+':'') + cot.wow.toLocaleString('en-US') + ')'});
+  }
+
+  const d1p = tech.d1 === 'BULL' ? 2 : (tech.d1 === 'BEAR' ? -2 : 0);
+  const h4p = tech.h4 === 'BULL' ? 1 : (tech.h4 === 'BEAR' ? -1 : 0);
+  const h1p = tech.h1 === 'BULL' ? 1 : (tech.h1 === 'BEAR' ? -1 : 0);
+  score += d1p + h4p + h1p;
+  factors.push({key:'mtf', pts: d1p+h4p+h1p, val:'D1:' + tech.d1 + ' · H4:' + tech.h4 + ' · H1:' + tech.h1});
+
+  if(tech.vwap && tech.price){
+    const vp = tech.price > tech.vwap ? 1 : (tech.price < tech.vwap ? -1 : 0);
+    score += vp;
+    factors.push({key:'vwap', pts: vp, val: String(tech.vwap)});
+  }
+
+  score = Math.max(-10, Math.min(10, score));
+  const verdict = score >= 5 ? 'STRONG_BULL' : (score >= 2 ? 'BULL' : (score <= -5 ? 'STRONG_BEAR' : (score <= -2 ? 'BEAR' : 'NEUTRAL')));
+  return {score, verdict, factors};
+}
+
+let _liveBusy = false;
+async function refreshRadarLive(){
+  if(_liveBusy) return;
+  _liveBusy = true;
+  PR_STATE.fetchingLive = true;
+  if(PR_STATE.mode === 'radar') renderProRadar();
+  try{
+    const base = PR_STATE.data || FALLBACK_RADAR;
+    const prevAssets = base.assets || {};
+    const prevMacro = base.macro || {};
+
+    // دریافت موازی ۴ شاخص کلان
+    const [dxyC, tnxC, vixC, tipC] = await Promise.all([
+      fetchYahooLive('DX-Y.NYB', '1d', '3mo'),
+      fetchYahooLive('^TNX', '1d', '3mo'),
+      fetchYahooLive('^VIX', '1d', '3mo'),
+      fetchYahooLive('TIP', '1d', '3mo')
+    ]);
+    const macro = Object.assign({}, prevMacro);
+    const dxy = jsSummarizeIdx(dxyC); if(dxy) macro.dxy = dxy;
+    const us10y = jsSummarizeIdx(tnxC); if(us10y) macro.us10y = us10y;
+    const tips = jsSummarizeIdx(tipC); if(tips) macro.tips = tips;
+    const vix = jsSummarizeIdx(vixC);
+    if(vix){
+      vix.regime = vix.value < 15 ? 'LOW' : (vix.value < 20 ? 'NORMAL' : (vix.value < 25 ? 'ELEVATED' : 'FEAR'));
+      macro.vix = vix;
+    }
+
+    // دریافت موازی ۴ نماد اصلی (روزانه + ساعتی)
+    const defs = [
+      ['XAUUSD', 'GC=F', 2],
+      ['EURUSD', 'EURUSD=X', 4],
+      ['US100', 'NQ=F', 2],
+      ['US30', 'YM=F', 2]
+    ];
+    const fetched = await Promise.all(defs.map(async ([key, sym, dec]) => {
+      const [dC, hC] = await Promise.all([
+        fetchYahooLive(sym, '1d', '6mo'),
+        fetchYahooLive(sym, '1h', '1mo')
+      ]);
+      if(!dC) return null;
+      const dc = dC.candles, hc = hC ? hC.candles : [];
+      const c4h = jsResample4h(hc);
+      const cur = dc[dc.length - 1], prev = dc.length >= 2 ? dc[dc.length - 2] : cur;
+      const price = jsRound(hc.length ? hc[hc.length - 1].c : cur.c, dec);
+      const chg = jsRound(price - prev.c, dec);
+      const chgPct = prev.c ? jsRound((chg / prev.c) * 100, 2) : 0;
+      const adrWin = dc.length >= 15 ? dc.slice(-15, -1) : dc.slice(0, -1);
+      const adr14 = jsRound(adrWin.reduce((s, x) => s + (x.h - x.l), 0) / Math.max(adrWin.length, 1), dec);
+      const todayRange = jsRound(cur.h - cur.l, dec);
+      const adrUsedPct = adr14 > 0 ? jsRound((todayRange / adr14) * 100, 1) : 0;
+      const lvls = jsIntradayLevels(hc, dec);
+
+      const tech = {
+        price, change: chg, changePct: chgPct,
+        d1: jsTrend(dc),
+        h4: c4h.length >= 15 ? jsTrend(c4h) : jsTrend(dc),
+        h1: hc.length >= 15 ? jsTrend(hc) : jsTrend(dc),
+        rsi14: jsRsi((hc.length >= 20 ? hc : dc).map(x => x.c), 14),
+        pdh: jsRound(prev.h, dec), pdl: jsRound(prev.l, dec), pdc: jsRound(prev.c, dec),
+        todayHigh: jsRound(cur.h, dec), todayLow: jsRound(cur.l, dec),
+        todayRange, adr14, adrUsedPct,
+        asiaHigh: lvls.asiaHigh, asiaLow: lvls.asiaLow, vwap: lvls.vwap
+      };
+      const cot = (prevAssets[key] && prevAssets[key].cot) || null;
+      const bias = jsScoreAsset(key, tech, macro, cot);
+      return [key, {symbol: key, feedSymbol: sym, decimals: dec, tech, cot, bias}];
+    }));
+
+    const newAssets = Object.assign({}, prevAssets);
+    let okCount = 0;
+    for(const item of fetched){
+      if(item){ newAssets[item[0]] = item[1]; okCount++; }
+    }
+    if(okCount > 0){
+      const merged = {
+        updated: new Date().toISOString(),
+        isLiveBrowser: true,
+        macro,
+        assets: newAssets
+      };
+      PR_STATE.data = merged;
+      PR_STATE.live = true;
+      PR_STATE.liveAt = Date.now();
+      try{ localStorage.setItem('ffradar', JSON.stringify(merged)); }catch(e){}
+      showSource();
+    }
+  }catch(e){}
+  _liveBusy = false;
+  PR_STATE.fetchingLive = false;
+  if(PR_STATE.mode === 'radar'){ renderProRadar(); refreshRadarLive(); }
+}
+
 async function loadRadar(){
   try{
     const r = await fetch('./radar.json?t=' + Math.floor(Date.now()/3e5), {cache:'no-store'});
@@ -4706,11 +5057,13 @@ function setAppMode(mode){
     radEl.hidden = false;
     if(viewBtn) viewBtn.style.display = 'none';
     renderProRadar();
+    if(!PR_STATE.liveAt || Date.now() - PR_STATE.liveAt > 55000) refreshRadarLive();
   }else{
     radEl.hidden = true;
     calEl.hidden = false;
     if(viewBtn) viewBtn.style.display = '';
   }
+  showSource();
 }
 
 
@@ -4968,9 +5321,12 @@ function renderProRadar(){
     }
   }
 
-  const updTxt = data.updated
-    ? (S.lang==='fa' ? 'آپدیت: ' + fmtTime(new Date(data.updated)) : 'Updated: ' + fmtTime(new Date(data.updated)))
-    : (S.lang==='fa' ? 'نمونه' : 'Sample');
+  const isBrLive = !!data.isLiveBrowser;
+  const updPill = PR_STATE.fetchingLive
+    ? '<span class="live-pill is-busy"><i></i>'+(S.lang==='fa'?'در حال آپدیت زنده…':'Live updating…')+'</span>'
+    : (isBrLive
+      ? '<span class="live-pill is-live"><i></i>'+(S.lang==='fa'?'زنده · ':'Live · ')+fmtTime(new Date(data.updated))+'</span>'
+      : '<span class="live-pill">'+(data.updated ? ((S.lang==='fa'?'آپدیت: ':'Updated: ')+fmtTime(new Date(data.updated))) : (S.lang==='fa'?'نمونه':'Sample'))+'</span>');
 
   const dxy = macro.dxy || {value:0, changePct:0};
   const us10y = macro.us10y || {value:0, change:0};
@@ -4978,7 +5334,7 @@ function renderProRadar(){
   const ry = macro.realYield10y || null;
   const vix = macro.vix || {value:0, changePct:0, regime:'NORMAL'};
 
-  html += '<div class="pr-sec-head"><h3>'+esc(P.macroTitle)+'</h3><span>'+esc(updTxt)+'</span></div>';
+  html += '<div class="pr-sec-head"><h3>'+esc(P.macroTitle)+'</h3>'+updPill+'</div>';
   html += '<div class="macro-grid">'+
     '<div class="macro-card"><div class="macro-top"><span class="macro-lbl">DXY</span></div>'+
       '<div class="macro-val">'+locNum(dxy.value)+'</div>'+
@@ -5124,9 +5480,15 @@ applyLang = function(){
 };
 const _origBoot = boot;
 boot = async function(manual){
+  if(manual && PR_STATE.mode === 'radar'){
+    refreshRadarLive();
+  }
   await _origBoot(manual);
   loadRadar();
 };
+setInterval(() => {
+  if(!document.hidden && PR_STATE.mode === 'radar') refreshRadarLive();
+}, 60*1000);
 
 try{
   const savedMode = localStorage.getItem('ffmode');
