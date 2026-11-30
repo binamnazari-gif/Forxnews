@@ -2,7 +2,8 @@ name: Update calendar
 
 on:
   schedule:
-    - cron: "17 * * * *"       # هر ساعت
+    - cron: "*/20 * * * 1-5"   # هر ۲۰ دقیقه در روزهای بازار
+    - cron: "17 * * * 0,6"     # هر ساعت در آخر هفته
   workflow_dispatch:
   push:
     paths:
@@ -645,6 +646,7 @@ jobs:
             changed=1
           fi
           if [ "${{ steps.radar.outputs.ok }}" = "1" ] && [ -f radar.json ]; then
+            date -u '+{"updated":"%Y-%m-%dT%H:%M:%SZ"}' > updated.json
             changed=1
           fi
           if [ "$changed" != "1" ]; then
