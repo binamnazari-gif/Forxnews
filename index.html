@@ -2721,7 +2721,7 @@ tr.det .body{margin:0;padding:0;border:0}
   <div id="list"><div class="state">در حال گرفتن تقویم هفته…</div></div>
   </div>
   <p class="note"><span id="noteBase"></span><span id="upd"></span></p>
-  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۴.۳</span></p>
+  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۴.۴</span></p>
 </div>
 
 <div class="alert-toast" id="alertToast" hidden>
@@ -3073,7 +3073,7 @@ const UI = {
     noteBase: '',
     creditLbl: 'طراحی و توسعه:',
     creditName: 'علی نظری',
-    verTag: 'نسخه ۴.۳',
+    verTag: 'نسخه ۴.۴',
     alertTitle: 'هشدار خبر مهم (High)',
     alertOn: 'فعال',
     alertOff: 'خاموش',
@@ -3166,7 +3166,7 @@ const UI = {
     noteBase: '',
     creditLbl: 'Designed & Developed by',
     creditName: 'Ali Nazari',
-    verTag: 'v4.3',
+    verTag: 'v4.4',
     alertTitle: 'High-Impact News Alert',
     alertOn: 'Active',
     alertOff: 'Off',
@@ -4442,6 +4442,7 @@ const FALLBACK_RADAR = {
     dxy: {value: 100.42, change: -0.28, changePct: -0.28, trend: "BEAR", rsi: 44.2},
     us10y: {value: 4.18, change: -0.04, changePct: -0.95, trend: "BEAR", rsi: 46.1},
     vix: {value: 16.4, change: -0.6, changePct: -3.53, trend: "BEAR", rsi: 43.0, regime: "NORMAL"},
+    tips: {value: 108.45, change: 0.32, changePct: 0.30, trend: "BULL", rsi: 54.0},
     realYield10y: {id: "DFII10", date: "Sample", value: 1.84, change5d: -0.06},
     yieldCurve: {id: "T10Y2Y", date: "Sample", value: 0.24, change5d: 0.03},
     fedFunds: {id: "FEDFUNDS", date: "Sample", value: 4.33, change5d: 0.0}
@@ -4561,6 +4562,7 @@ const PR_UI = {
     cotOi: 'درصد از کل بازار (OI)',
     factorNames: {
       dxy:'شاخص دلار آمریکا (DXY)',
+      tips:'اوراق ضدتورمی آمریکا (TIPS ETF)',
       realYield:'بازده واقعی ۱۰ ساله (FRED TIPS)',
       us10y:'بازده اوراق ۱۰ ساله (US10Y)',
       vix:'شاخص ترس بازار (VIX)',
@@ -4571,6 +4573,7 @@ const PR_UI = {
     macroHints: {
       dxy: v => v < 0 ? 'تضعیف دلار ← مثبت طلا و یورو' : (v > 0 ? 'تقویت دلار ← فشار طلا و یورو' : 'ثابت'),
       us10y: v => v < 0 ? 'افت بازده ← مثبت طلا و نزدک' : (v > 0 ? 'رشد بازده ← فشار طلا و نزدک' : 'ثابت'),
+      tips: v => v > 0 ? 'رشد TIPS (افت بازده واقعی) ← مثبت طلا' : (v < 0 ? 'افت TIPS (رشد بازده واقعی) ← فشار طلا' : 'ثابت'),
       ry: v => v < 0 ? 'نزولی ← محرک اصلی صعود طلا' : (v > 0 ? 'صعودی ← فشار فاندامنتال طلا' : 'بدون تغییر'),
       vix: r => ({LOW:'ریسک‌پذیری بالا', NORMAL:'عادی (مناسب ترید)', ELEVATED:'نوسان بالا / احتیاط', FEAR:'ترس شدید / پناه امن طلا'}[r] || 'عادی')
     }
@@ -4618,6 +4621,7 @@ const PR_UI = {
     cotOi: 'Net % of Open Int.',
     factorNames: {
       dxy:'US Dollar Index (DXY)',
+      tips:'US TIPS Bond ETF (Real Yield Proxy)',
       realYield:'10Y Real Yield (FRED TIPS)',
       us10y:'10Y Treasury Yield (US10Y)',
       vix:'CBOE Volatility Index (VIX)',
@@ -4628,6 +4632,7 @@ const PR_UI = {
     macroHints: {
       dxy: v => v < 0 ? 'Weaker USD → Bullish Gold/EUR' : (v > 0 ? 'Stronger USD → Headwind' : 'Flat'),
       us10y: v => v < 0 ? 'Falling Yields → Bullish Gold/NQ' : (v > 0 ? 'Rising Yields → Pressure' : 'Flat'),
+      tips: v => v > 0 ? 'TIPS Up (Real Yields Down) → Bullish Gold' : (v < 0 ? 'TIPS Down (Real Yields Up) → Gold Headwind' : 'Flat'),
       ry: v => v < 0 ? 'Falling → Primary Gold Tailwind' : (v > 0 ? 'Rising → Gold Headwind' : 'Flat'),
       vix: r => ({LOW:'Risk-On / Calm', NORMAL:'Normal Regime', ELEVATED:'Elevated Volatility', FEAR:'Risk-Off / Gold Haven Bid'}[r] || 'Normal')
     }
@@ -4760,7 +4765,8 @@ function evaluateTradeAdvisor(cur, macro, risk){
   // ۳) ارزیابی اختصاصی فاندامنتال و بین‌بازاری بر اساس نماد انتخابی
   const dxy = macro.dxy || {changePct:0, trend:'NEUTRAL'};
   const us10y = macro.us10y || {change:0, trend:'NEUTRAL'};
-  const ry = macro.realYield10y || {change5d:0};
+  const tips = macro.tips || null;
+  const ry = macro.realYield10y || {change5d: tips ? -tips.changePct : 0};
   const vix = macro.vix || {value:16, regime:'NORMAL'};
   let macSt = 'warn', macTag = fa ? 'متضاد ⚠' : 'Mixed ⚠', macDesc = '';
 
@@ -4968,6 +4974,7 @@ function renderProRadar(){
 
   const dxy = macro.dxy || {value:0, changePct:0};
   const us10y = macro.us10y || {value:0, change:0};
+  const tips = macro.tips || null;
   const ry = macro.realYield10y || null;
   const vix = macro.vix || {value:0, changePct:0, regime:'NORMAL'};
 
@@ -4981,10 +4988,10 @@ function renderProRadar(){
       '<div class="macro-val">'+locNum(us10y.value)+'%</div>'+
       '<div class="macro-sub '+(us10y.change>0?'up':us10y.change<0?'down':'flat')+'">'+fmtSigned(us10y.change,2)+'</div>'+
       '<div class="macro-hint">'+esc(P.macroHints.us10y(us10y.change))+'</div></div>'+
-    '<div class="macro-card"><div class="macro-top"><span class="macro-lbl">REAL 10Y</span></div>'+
-      '<div class="macro-val">'+(ry ? (locNum(ry.value)+'%') : '—')+'</div>'+
-      '<div class="macro-sub '+(ry ? (ry.change5d>0?'up':ry.change5d<0?'down':'flat') : 'flat')+'">'+(ry ? (fmtSigned(ry.change5d,2)+' (5D)') : '—')+'</div>'+
-      '<div class="macro-hint">'+esc(ry ? P.macroHints.ry(ry.change5d) : (S.lang==='fa'?'در انتظار داده FRED':'Awaiting FRED data'))+'</div></div>'+
+    '<div class="macro-card"><div class="macro-top"><span class="macro-lbl">'+(tips ? 'TIPS' : 'REAL 10Y')+'</span></div>'+
+      '<div class="macro-val">'+(tips ? locNum(tips.value) : (ry ? (locNum(ry.value)+'%') : '—'))+'</div>'+
+      '<div class="macro-sub '+(tips ? (tips.changePct>0?'up':tips.changePct<0?'down':'flat') : (ry ? (ry.change5d>0?'up':ry.change5d<0?'down':'flat') : 'flat'))+'">'+(tips ? (fmtSigned(tips.changePct,2)+'%') : (ry ? (fmtSigned(ry.change5d,2)+' (5D)') : '—'))+'</div>'+
+      '<div class="macro-hint">'+esc(tips ? P.macroHints.tips(tips.changePct) : (ry ? P.macroHints.ry(ry.change5d) : '—'))+'</div></div>'+
     '<div class="macro-card"><div class="macro-top"><span class="macro-lbl">VIX</span></div>'+
       '<div class="macro-val">'+locNum(vix.value)+'</div>'+
       '<div class="macro-sub '+(vix.changePct>0?'down':vix.changePct<0?'up':'flat')+'">'+fmtSigned(vix.changePct,2)+'%</div>'+
