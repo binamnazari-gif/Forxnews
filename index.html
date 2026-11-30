@@ -2620,6 +2620,76 @@ tr.det .body{margin:0;padding:0;border:0}
   display:inline-block;
 }
 
+
+.live-ctl-row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.worker-btn{
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  color:var(--text-sec);
+  font-family:inherit;
+  font-size:11px;
+  font-weight:700;
+  padding:2px 8px;
+  border-radius:99px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.worker-btn:hover{color:var(--text);border-color:var(--border-strong)}
+.worker-box{
+  background:var(--surface);
+  border:1px solid var(--accent-border);
+  border-radius:12px;
+  padding:11px 12px;
+  margin-bottom:12px;
+  box-shadow:var(--shadow);
+}
+.worker-box-head{
+  font-size:12.5px;
+  font-weight:800;
+  color:var(--text);
+  margin-bottom:6px;
+}
+.worker-box-sub{
+  font-size:11.5px;
+  color:var(--text-muted);
+  margin-bottom:8px;
+  line-height:1.55;
+}
+.worker-input-row{
+  display:flex;
+  gap:6px;
+}
+.worker-input{
+  flex:1;
+  min-width:0;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:9px;
+  padding:8px 10px;
+  font-family:var(--mono);
+  font-size:13px;
+  direction:ltr;
+}
+.worker-save{
+  background:var(--accent);
+  border:0;
+  color:#fff;
+  font-family:inherit;
+  font-size:12px;
+  font-weight:800;
+  padding:0 14px;
+  border-radius:9px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+
 @media (max-width:560px){
   .macro-grid{grid-template-columns:repeat(2,1fr)}
   .mtf-row{grid-template-columns:repeat(2,1fr)}
@@ -2753,7 +2823,7 @@ tr.det .body{margin:0;padding:0;border:0}
   <div id="list"><div class="state">در حال گرفتن تقویم هفته…</div></div>
   </div>
   <p class="note"><span id="noteBase"></span><span id="upd"></span></p>
-  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۵.۱</span></p>
+  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۵.۳</span></p>
 </div>
 
 <div class="alert-toast" id="alertToast" hidden>
@@ -3105,7 +3175,7 @@ const UI = {
     noteBase: '',
     creditLbl: 'طراحی و توسعه:',
     creditName: 'علی نظری',
-    verTag: 'نسخه ۵.۱',
+    verTag: 'نسخه ۵.۳',
     alertTitle: 'هشدار خبر مهم (High)',
     alertOn: 'فعال',
     alertOff: 'خاموش',
@@ -3198,7 +3268,7 @@ const UI = {
     noteBase: '',
     creditLbl: 'Designed & Developed by',
     creditName: 'Ali Nazari',
-    verTag: 'v5.1',
+    verTag: 'v5.3',
     alertTitle: 'High-Impact News Alert',
     alertOn: 'Active',
     alertOff: 'Off',
@@ -4385,6 +4455,7 @@ function showSource(){
       .then(r => r.ok ? r.json() : null)
       .then(o => {
         if(!o || !o.updated) return;
+        if(typeof PR_STATE !== 'undefined' && PR_STATE.mode === 'radar') return;
         const m = Math.round((Date.now() - new Date(o.updated))/6e4);
         if(S.lang === 'fa'){
           el.textContent = 'آخرین به‌روزرسانی: ' +
@@ -4701,47 +4772,45 @@ function fmtPrice(n, dec){
 }
 
 
-/* ===================== موتور دریافت زنده لحظه‌ای در مرورگر (Real-Time) ===================== */
-const LIVE_PROXIES = [
-  u => 'https://corsproxy.io/?url=' + encodeURIComponent(u),
-  u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
-  u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u)
-];
-let _goodProxyIdx = 0;
+/* ===================== موتور دریافت زنده با Cloudflare Worker اختصاصی ===================== */
+const DEFAULT_WORKER_URL = 'https://red-mud-07de.atilanazari.workers.dev';
+function getWorkerUrl(){
+  try{
+    const saved = (localStorage.getItem('ffworker') || '').trim();
+    if(saved) return saved.replace(/\/+$/, '');
+  }catch(e){}
+  return DEFAULT_WORKER_URL.replace(/\/+$/, '');
+}
 
 async function fetchYahooLive(sym, interval, range){
-  const target = 'https://query1.finance.yahoo.com/v8/finance/chart/' +
-    encodeURIComponent(sym) + '?interval=' + interval + '&range=' + range + '&_=' + Math.floor(Date.now()/15000);
-  const order = [];
-  for(let i = 0; i < LIVE_PROXIES.length; i++) order.push((_goodProxyIdx + i) % LIVE_PROXIES.length);
-
-  for(const idx of order){
-    const ctl = new AbortController();
-    const tid = setTimeout(() => ctl.abort(), 4500);
-    try{
-      const r = await fetch(LIVE_PROXIES[idx](target), {cache:'no-store', signal: ctl.signal});
-      clearTimeout(tid);
-      if(!r.ok) continue;
-      const raw = await r.json();
-      const res = raw && raw.chart && raw.chart.result && raw.chart.result[0];
-      if(!res || !res.timestamp || !res.indicators || !res.indicators.quote) continue;
-      const ts = res.timestamp, q = res.indicators.quote[0];
-      const cs = [];
-      for(let i = 0; i < ts.length; i++){
-        const o = q.open && q.open[i], h = q.high && q.high[i], l = q.low && q.low[i], c = q.close && q.close[i];
-        const v = (q.volume && q.volume[i]) || 0;
-        if(o == null || h == null || l == null || c == null) continue;
-        cs.push({t: ts[i], o: +o, h: +h, l: +l, c: +c, v: +v});
-      }
-      if(cs.length >= 5){
-        _goodProxyIdx = idx;
-        return {symbol: sym, candles: cs};
-      }
-    }catch(e){
-      clearTimeout(tid);
+  const wUrl = getWorkerUrl();
+  if(!wUrl) return null;
+  const url = wUrl + '/?sym=' + encodeURIComponent(sym) +
+    '&interval=' + encodeURIComponent(interval) +
+    '&range=' + encodeURIComponent(range) +
+    '&_=' + Math.floor(Date.now()/15000);
+  const ctl = new AbortController();
+  const tid = setTimeout(() => ctl.abort(), 7000);
+  try{
+    const r = await fetch(url, {cache:'no-store', signal: ctl.signal});
+    clearTimeout(tid);
+    if(!r.ok) return null;
+    const raw = await r.json();
+    const res = raw && raw.chart && raw.chart.result && raw.chart.result[0];
+    if(!res || !res.timestamp || !res.indicators || !res.indicators.quote) return null;
+    const ts = res.timestamp, q = res.indicators.quote[0];
+    const cs = [];
+    for(let i = 0; i < ts.length; i++){
+      const o = q.open && q.open[i], h = q.high && q.high[i], l = q.low && q.low[i], c = q.close && q.close[i];
+      const v = (q.volume && q.volume[i]) || 0;
+      if(o == null || h == null || l == null || c == null) continue;
+      cs.push({t: ts[i], o: +o, h: +h, l: +l, c: +c, v: +v});
     }
+    return cs.length >= 5 ? {symbol: sym, candles: cs} : null;
+  }catch(e){
+    clearTimeout(tid);
+    return null;
   }
-  return null;
 }
 
 function jsEma(vals, period){
@@ -4916,6 +4985,11 @@ function jsScoreAsset(assetKey, tech, macro, cot){
 let _liveBusy = false;
 async function refreshRadarLive(forceAsset){
   if(_liveBusy) return;
+  if(!getWorkerUrl()){
+    PR_STATE.fetchingLive = false;
+    if(PR_STATE.mode === 'radar') renderProRadar();
+    return;
+  }
   _liveBusy = true;
   PR_STATE.fetchingLive = true;
   if(PR_STATE.mode === 'radar') renderProRadar();
@@ -4923,14 +4997,41 @@ async function refreshRadarLive(forceAsset){
     const base = PR_STATE.data || FALLBACK_RADAR;
     const prevAssets = base.assets || {};
     const prevMacro = base.macro || {};
-    const key = forceAsset || PR_STATE.asset || 'XAUUSD';
-    const curObj = prevAssets[key];
-    const symMap = {XAUUSD:['GC=F',2], EURUSD:['EURUSD=X',4], US100:['NQ=F',2], US30:['YM=F',2]};
-    const [sym, dec] = symMap[key] || ['GC=F', 2];
 
-    // فقط ۱ درخواست سبک ۱۵ دقیقه‌ای برای نماد انتخاب‌شده (بدون فشار به پراکسی و بدون گیر کردن)
-    const m15 = await fetchYahooLive(sym, '15m', '5d');
-    if(m15 && m15.candles && m15.candles.length >= 4 && curObj){
+    // با Cloudflare Worker اختصاصی، هر ۴ شاخص کلان + هر ۴ نماد اصلی زیر ۱ ثانیه موازی آپدیت می‌شوند
+    const [dxyC, tnxC, vixC, tipC, xauM, eurM, nqM, ymM] = await Promise.all([
+      fetchYahooLive('DX-Y.NYB', '1d', '1mo'),
+      fetchYahooLive('^TNX', '1d', '1mo'),
+      fetchYahooLive('^VIX', '1d', '1mo'),
+      fetchYahooLive('TIP', '1d', '1mo'),
+      fetchYahooLive('GC=F', '15m', '5d'),
+      fetchYahooLive('EURUSD=X', '15m', '5d'),
+      fetchYahooLive('NQ=F', '15m', '5d'),
+      fetchYahooLive('YM=F', '15m', '5d')
+    ]);
+
+    const macro = Object.assign({}, prevMacro);
+    const dxy = jsSummarizeIdx(dxyC); if(dxy) macro.dxy = dxy;
+    const us10y = jsSummarizeIdx(tnxC); if(us10y) macro.us10y = us10y;
+    const tips = jsSummarizeIdx(tipC); if(tips) macro.tips = tips;
+    const vix = jsSummarizeIdx(vixC);
+    if(vix){
+      vix.regime = vix.value < 15 ? 'LOW' : (vix.value < 20 ? 'NORMAL' : (vix.value < 25 ? 'ELEVATED' : 'FEAR'));
+      macro.vix = vix;
+    }
+
+    const pairs = [
+      ['XAUUSD', 'GC=F', 2, xauM],
+      ['EURUSD', 'EURUSD=X', 4, eurM],
+      ['US100', 'NQ=F', 2, nqM],
+      ['US30', 'YM=F', 2, ymM]
+    ];
+    const newAssets = Object.assign({}, prevAssets);
+    let okCount = 0;
+
+    for(const [key, sym, dec, m15] of pairs){
+      const curObj = prevAssets[key];
+      if(!m15 || !m15.candles || m15.candles.length < 4 || !curObj) continue;
       const cs = m15.candles;
       const lastC = cs[cs.length - 1];
       const lastDt = new Date(lastC.t * 1000);
@@ -4958,13 +5059,16 @@ async function refreshRadarLive(forceAsset){
         vwap: lvls.vwap !== null ? lvls.vwap : curObj.tech.vwap
       });
 
-      const bias = jsScoreAsset(key, tech, prevMacro, curObj.cot || null);
-      const newAssets = Object.assign({}, prevAssets);
+      const bias = jsScoreAsset(key, tech, macro, curObj.cot || null);
       newAssets[key] = Object.assign({}, curObj, {tech, bias});
+      okCount++;
+    }
 
+    if(okCount > 0){
       const merged = Object.assign({}, base, {
         updated: new Date().toISOString(),
         isLiveBrowser: true,
+        macro,
         assets: newAssets
       });
       PR_STATE.data = merged;
@@ -5307,7 +5411,17 @@ function renderProRadar(){
   const ry = macro.realYield10y || null;
   const vix = macro.vix || {value:0, changePct:0, regime:'NORMAL'};
 
-  html += '<div class="pr-sec-head"><h3>'+esc(P.macroTitle)+'</h3>'+updPill+'</div>';
+  html += '<div class="pr-sec-head"><h3>'+esc(P.macroTitle)+'</h3><div class="live-ctl-row">'+updPill+'</div></div>';
+  if(PR_STATE.showWorkerBox){
+    html += '<div class="worker-box">'+
+      '<div class="worker-box-head">'+(S.lang==='fa'?'اتصال پل زنده Cloudflare Worker (زیر ۱ ثانیه)':'Connect Cloudflare Worker Live Bridge (<1s)')+'</div>'+
+      '<div class="worker-box-sub">'+(S.lang==='fa'?'آدرس Worker اختصاصی خودت را اینجا وارد و ذخیره کن (مثلاً https://forxnews-live.xxx.workers.dev):':'Paste your Cloudflare Worker URL here (e.g. https://forxnews-live.xxx.workers.dev):')+'</div>'+
+      '<div class="worker-input-row">'+
+        '<input class="worker-input" id="prWorkerInput" type="url" placeholder="https://....workers.dev" value="'+esc(getWorkerUrl())+'">'+
+        '<button class="worker-save" id="prWorkerSave">'+(S.lang==='fa'?'ذخیره':'Save')+'</button>'+
+      '</div>'+
+    '</div>';
+  }
   html += '<div class="macro-grid">'+
     '<div class="macro-card"><div class="macro-top"><span class="macro-lbl">DXY</span></div>'+
       '<div class="macro-val">'+locNum(dxy.value)+'</div>'+
@@ -5427,7 +5541,17 @@ document.getElementById('appModeSwitch').addEventListener('click', ev => {
 });
 document.getElementById('proRadarView').addEventListener('click', ev => {
   const ac = ev.target.closest('.asset-card');
-  if(ac){ PR_STATE.asset = ac.dataset.asset; renderProRadar(); refreshRadarLive(PR_STATE.asset); return; }
+  if(ev.target.closest('#prWorkerBtn')){ PR_STATE.showWorkerBox = !PR_STATE.showWorkerBox; renderProRadar(); return; }
+  if(ev.target.closest('#prWorkerSave')){
+    const inp = document.getElementById('prWorkerInput');
+    const val = inp ? inp.value.trim().replace(/\/+$/, '') : '';
+    try{ localStorage.setItem('ffworker', val); }catch(e){}
+    PR_STATE.showWorkerBox = false;
+    renderProRadar();
+    if(val) refreshRadarLive();
+    return;
+  }
+  if(ac){ PR_STATE.asset = ac.dataset.asset; renderProRadar(); return; }
   const chk = ev.target.closest('.chk-item');
   if(chk){
     const k = PR_STATE.asset + '_' + chk.dataset.chk;
@@ -5461,7 +5585,7 @@ boot = async function(manual){
 };
 setInterval(() => {
   if(!document.hidden && PR_STATE.mode === 'radar') refreshRadarLive();
-}, 45*1000);
+}, 30*1000);
 
 try{
   const savedMode = localStorage.getItem('ffmode');
