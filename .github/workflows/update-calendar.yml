@@ -248,7 +248,8 @@ jobs:
 
 
           def fetch_fred_series(series_id):
-              url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
+              since = (dt.date.today() - dt.timedelta(days=60)).isoformat()
+              url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&cosd={since}"
               try:
                   txt = http_get(url, timeout=20)
                   rows = []
