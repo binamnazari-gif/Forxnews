@@ -2468,6 +2468,126 @@ tr.det .body{margin:0;padding:0;border:0}
   flex:0 0 auto;
 }
 
+
+/* دستیار هوشمند تصمیم‌گیری (Auto Execution Advisor) */
+.adv-hero{
+  border-radius:13px;
+  padding:13px 14px;
+  margin-bottom:11px;
+  border:1.5px solid var(--border);
+  background:var(--surface-2);
+}
+.adv-hero.adv-buy{
+  background:linear-gradient(145deg,var(--up-bg) 0%,var(--surface-2) 90%);
+  border-color:rgba(52,211,153,.45);
+}
+.adv-hero.adv-sell{
+  background:linear-gradient(145deg,var(--down-bg) 0%,var(--surface-2) 90%);
+  border-color:rgba(251,113,133,.45);
+}
+.adv-hero.adv-caution{
+  background:linear-gradient(145deg,var(--md-bg) 0%,var(--surface-2) 90%);
+  border-color:var(--md-border);
+}
+.adv-hero.adv-wait{
+  background:linear-gradient(145deg,var(--hi-bg) 0%,var(--surface-2) 90%);
+  border-color:var(--hi-border);
+}
+.adv-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:6px;
+}
+.adv-badge{
+  font-size:14.5px;
+  font-weight:800;
+  color:var(--text);
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.adv-hero.adv-buy .adv-badge{color:var(--up)}
+.adv-hero.adv-sell .adv-badge{color:var(--down)}
+.adv-hero.adv-caution .adv-badge{color:var(--md)}
+.adv-hero.adv-wait .adv-badge{color:var(--hi)}
+.adv-conf{
+  font-family:var(--num-font);
+  font-size:11.5px;
+  font-weight:800;
+  padding:2px 9px;
+  border-radius:99px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--text-sec);
+}
+.adv-summary{
+  font-size:13px;
+  font-weight:600;
+  color:var(--body-text);
+  line-height:1.75;
+  margin:0;
+}
+.adv-zone{
+  margin-top:8px;
+  padding-top:8px;
+  border-top:1px dashed var(--border);
+  font-size:12px;
+  font-weight:700;
+  color:var(--text-sec);
+  line-height:1.65;
+}
+.adv-zone b{color:var(--text);font-family:var(--num-font);direction:ltr;display:inline-block}
+
+.adv-rows{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.adv-row{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  background:var(--surface-2);
+  border:1px solid var(--border-soft);
+  border-radius:10px;
+  padding:8px 11px;
+}
+.adv-row.st-ok{border-inline-start:3.5px solid var(--up)}
+.adv-row.st-warn{border-inline-start:3.5px solid var(--md)}
+.adv-row.st-bad{border-inline-start:3.5px solid var(--hi)}
+.adv-rl{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  min-width:0;
+}
+.adv-rtitle{
+  font-size:12.5px;
+  font-weight:800;
+  color:var(--text);
+}
+.adv-rdesc{
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--text-sec);
+  line-height:1.55;
+}
+.adv-tag{
+  font-size:11px;
+  font-weight:800;
+  padding:2px 8px;
+  border-radius:7px;
+  white-space:nowrap;
+  flex:0 0 auto;
+}
+.adv-row.st-ok .adv-tag{background:var(--up-bg);color:var(--up)}
+.adv-row.st-warn .adv-tag{background:var(--md-bg);color:var(--md)}
+.adv-row.st-bad .adv-tag{background:var(--hi-bg);color:var(--hi)}
+
 @media (max-width:560px){
   .macro-grid{grid-template-columns:repeat(2,1fr)}
   .mtf-row{grid-template-columns:repeat(2,1fr)}
@@ -2601,7 +2721,7 @@ tr.det .body{margin:0;padding:0;border:0}
   <div id="list"><div class="state">در حال گرفتن تقویم هفته…</div></div>
   </div>
   <p class="note"><span id="noteBase">داده از فید هفتگی Forex Factory · توضیح‌ها آموزشی‌اند، نه سیگنال</span><span id="upd"></span></p>
-  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۴.۱</span></p>
+  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۴.۲</span></p>
 </div>
 
 <div class="alert-toast" id="alertToast" hidden>
@@ -2953,7 +3073,7 @@ const UI = {
     noteBase: 'داده از فید هفتگی Forex Factory · توضیح‌ها آموزشی‌اند، نه سیگنال',
     creditLbl: 'طراحی و توسعه:',
     creditName: 'علی نظری',
-    verTag: 'نسخه ۴.۱',
+    verTag: 'نسخه ۴.۲',
     alertTitle: 'هشدار خبر مهم (High)',
     alertOn: 'فعال',
     alertOff: 'خاموش',
@@ -3046,7 +3166,7 @@ const UI = {
     noteBase: 'Data from weekly Forex Factory feed · Educational insights, not financial advice',
     creditLbl: 'Designed & Developed by',
     creditName: 'Ali Nazari',
-    verTag: 'v4.1',
+    verTag: 'v4.2',
     alertTitle: 'High-Impact News Alert',
     alertOn: 'Active',
     alertOff: 'Off',
@@ -4588,6 +4708,228 @@ function setAppMode(mode){
   }
 }
 
+
+function evaluateTradeAdvisor(cur, macro, risk){
+  const fa = S.lang === 'fa';
+  const sym = cur.symbol;
+  const dec = cur.decimals || (sym === 'EURUSD' ? 4 : 2);
+  const t = cur.tech || {};
+  const b = cur.bias || {score:0, verdict:'NEUTRAL'};
+  const cot = cur.cot || null;
+  const score = b.score || 0;
+
+  const isBull = score >= 2;
+  const isBear = score <= -2;
+  const isStrong = Math.abs(score) >= 5;
+
+  // ۱) بررسی ریسک خبر و تعطیلی بانکی
+  let newsSt = 'ok', newsTag = fa ? 'امن ✓' : 'Safe ✓';
+  let newsDesc = fa ? 'تا ۳ ساعت آینده خبر قرمز یا تعطیلی بانکی مرتبطی ثبت نشده است.' : 'No High-impact news or related Bank Holiday in the next 3 hours.';
+  let hardBlockNews = false;
+  if(risk){
+    if(risk.type === 'holiday'){
+      newsSt = 'bad'; newsTag = fa ? 'تعطیلی بانکی ✕' : 'Holiday ✕';
+      newsDesc = fa ? 'بانک‌های مرتبط امروز تعطیل‌اند؛ نقدشوندگی پایین و اسپایک فریبنده محتمل است.' : 'Related banks are closed today; expect thin liquidity and fakeouts.';
+      hardBlockNews = true;
+    }else if(risk.diff <= 45 * 60000){
+      newsSt = 'bad'; newsTag = fa ? 'خطر فوری ✕' : 'Danger ✕';
+      newsDesc = fa ? ('خبر قرمز ' + risk.ev.country + ' (' + relTime(risk.diff) + ') خیلی نزدیک است؛ تا آرام شدن اسپایک وارد نشو.')
+                    : ('High-impact ' + risk.ev.country + ' news (' + relTime(risk.diff) + ') is imminent; wait for whipsaw to settle.');
+      hardBlockNews = true;
+    }else{
+      newsSt = 'warn'; newsTag = fa ? 'خبر در پیش ⚠' : 'Upcoming ⚠';
+      newsDesc = fa ? ('خبر قرمز ' + risk.ev.country + ' تا ' + relTime(risk.diff) + ' منتشر می‌شود؛ قبل از آن ریسک را ببند.')
+                    : ('High-impact ' + risk.ev.country + ' news in ' + relTime(risk.diff) + '; manage open risk beforehand.');
+    }
+  }
+
+  // ۲) بررسی نقدینگی سشن فعلی (لندن / نیویورک / همپوشانی)
+  const hUTC = new Date().getUTCHours();
+  const isOverlap = hUTC >= 13 && hUTC < 17;
+  const isLonOrNy = (hUTC >= 8 && hUTC < 21);
+  let sessSt = isOverlap ? 'ok' : (isLonOrNy ? 'ok' : 'warn');
+  let sessTag = isOverlap ? (fa ? 'همپوشانی طلایی ✓' : 'Peak Overlap ✓')
+              : (isLonOrNy ? (fa ? 'سشن فعال ✓' : 'Active ✓')
+                           : (fa ? 'نقدینگی کم ⚠' : 'Low Liquidity ⚠'));
+  let sessDesc = isOverlap
+    ? (fa ? 'همپوشانی لندن و نیویورک فعال است؛ بهترین حجم و کمترین اسپرد روز برای اجرا.' : 'London–NY overlap active; best daily liquidity and cleanest moves.')
+    : (isLonOrNy
+      ? (fa ? 'سشن اصلی (لندن یا نیویورک) باز است و نقدشوندگی برای معامله مناسب است.' : 'Major session (London or New York) is open with healthy liquidity.')
+      : (fa ? 'خارج از سشن اصلی لندن/نیویورک (سشن آسیا یا پایان شب)؛ مراقب رنج و اسپرد بالا باش.' : 'Outside London/NY core hours (Asia/late session); watch for chop and wider spreads.'));
+
+  // ۳) ارزیابی اختصاصی فاندامنتال و بین‌بازاری بر اساس نماد انتخابی
+  const dxy = macro.dxy || {changePct:0, trend:'NEUTRAL'};
+  const us10y = macro.us10y || {change:0, trend:'NEUTRAL'};
+  const ry = macro.realYield10y || {change5d:0};
+  const vix = macro.vix || {value:16, regime:'NORMAL'};
+  let macSt = 'warn', macTag = fa ? 'متضاد ⚠' : 'Mixed ⚠', macDesc = '';
+
+  if(sym === 'XAUUSD'){
+    const goldMacroBull = (dxy.changePct < 0 || dxy.trend === 'BEAR') && (ry.change5d <= 0 || us10y.change <= 0);
+    const goldMacroBear = (dxy.changePct > 0 || dxy.trend === 'BULL') && (ry.change5d >= 0 || us10y.change >= 0);
+    if(goldMacroBull){
+      macSt = 'ok'; macTag = fa ? 'حامی خرید ✓' : 'Bullish Macro ✓';
+      macDesc = fa ? 'تضعیف دلار (DXY) همراه با افت بازده واقعی ۱۰ ساله، باد موافق اصلی صعود طلاست.' : 'Softer DXY alongside falling 10Y Real Yields creates a strong tailwind for Gold.';
+    }else if(goldMacroBear){
+      macSt = 'ok'; macTag = fa ? 'حامی فروش ✓' : 'Bearish Macro ✓';
+      macDesc = fa ? 'تقویت دلار (DXY) و رشد بازده اوراق، فشار فاندامنتال مستقیم روی طلا وارد می‌کند.' : 'Firmer DXY and rising yields create direct fundamental headwinds for Gold.';
+    }else{
+      macSt = 'warn'; macTag = fa ? 'تضاد بین‌بازاری ⚠' : 'Divergence ⚠';
+      macDesc = fa ? 'دلار و بازده اوراق هم‌جهت نیستند؛ حرکت‌های طلا ممکن است فیک یا کوتاه‌نفس باشد.' : 'DXY and yields are sending mixed signals; Gold moves may be choppy or short-lived.';
+    }
+  }else if(sym === 'EURUSD'){
+    const eurBull = dxy.changePct < -0.05 || dxy.trend === 'BEAR';
+    const eurBear = dxy.changePct > 0.05 || dxy.trend === 'BULL';
+    if(eurBull && us10y.change <= 0.02){
+      macSt = 'ok'; macTag = fa ? 'حامی خرید ✓' : 'Bullish Macro ✓';
+      macDesc = fa ? 'ضعف شاخص دلار (DXY) و آرامش بازده آمریکا مسیر صعودی یورو/دلار را پشتیبانی می‌کند.' : 'Weaker DXY and contained US yields directly support EURUSD upside.';
+    }else if(eurBear && us10y.change >= -0.02){
+      macSt = 'ok'; macTag = fa ? 'حامی فروش ✓' : 'Bearish Macro ✓';
+      macDesc = fa ? 'قدرت شاخص دلار (DXY) و بازده آمریکا فشار نزولی واضحی روی یورو گذاشته است.' : 'Stronger DXY and firm US yields weigh directly on EURUSD.';
+    }else{
+      macSt = 'warn'; macTag = fa ? 'خنثی ⚠' : 'Mixed ⚠';
+      macDesc = fa ? 'شاخص دلار جهت پرقدرتی ندارد؛ یورو/دلار تمایل به نوسان محدود دارد.' : 'DXY lacks strong directional drive; expect range-bound EURUSD action.';
+    }
+  }else{
+    // US100 / US30
+    const eqBull = vix.value < 19 && us10y.change <= 0.03;
+    const eqBear = vix.value >= 21 || us10y.change > 0.05;
+    if(eqBull){
+      macSt = 'ok'; macTag = fa ? 'ریسک‌پذیر (خرید) ✓' : 'Risk-On ✓';
+      macDesc = fa ? ('شاخص ترس VIX پایین (' + locNum(vix.value) + ') و بازده اوراق تحت کنترل است؛ فضا به نفع خرید شاخص‌هاست.')
+                   : ('Low VIX (' + vix.value + ') and calm yields support Risk-On upside for equities.');
+    }else if(eqBear){
+      macSt = 'ok'; macTag = fa ? 'ریسک‌گریز (فروش) ✓' : 'Risk-Off ✓';
+      macDesc = fa ? ('بالا بودن VIX (' + locNum(vix.value) + ') یا جهش بازده اوراق، فشار فروش روی سهام و شاخص‌ها می‌آورد.')
+                   : ('Elevated VIX (' + vix.value + ') or rising yields pressuring equity indices.');
+    }else{
+      macSt = 'warn'; macTag = fa ? 'بینابینی ⚠' : 'Mixed ⚠';
+      macDesc = fa ? 'تنش متوسط بین VIX و بازده اوراق؛ ترید فقط در سطوح نقدینگی کلیدی توصیه می‌شود.' : 'Mixed VIX and yield signals; stick to key liquidity extremes only.';
+    }
+  }
+
+  // ۴) ساختار تایم‌فریم‌ها + تشخیص پولبک + VWAP
+  const allBull = t.d1 === 'BULL' && t.h4 === 'BULL' && t.h1 === 'BULL';
+  const allBear = t.d1 === 'BEAR' && t.h4 === 'BEAR' && t.h1 === 'BEAR';
+  const htfBullPullback = t.d1 === 'BULL' && (t.h4 === 'BULL' || t.h4 === 'NEUTRAL') && t.h1 !== 'BULL';
+  const htfBearPullback = t.d1 === 'BEAR' && (t.h4 === 'BEAR' || t.h4 === 'NEUTRAL') && t.h1 !== 'BEAR';
+  let techSt = 'warn', techTag = fa ? 'نامنظم ⚠' : 'Choppy ⚠', techDesc = '';
+
+  if(allBull){
+    techSt = 'ok'; techTag = fa ? 'یکدست صعودی ✓' : 'Aligned Bull ✓';
+    techDesc = fa ? ('هر سه تایم‌فریم D1، H4 و H1 صعودی‌اند' + (t.vwap && t.price >= t.vwap ? ' و قیمت بالای VWAP معامله می‌شود.' : ' (قیمت نزدیک/زیر VWAP — موقعیت پولبک خرید).'))
+                  : ('D1, H4, and H1 are all bullish' + (t.vwap && t.price >= t.vwap ? ' with price holding above VWAP.' : ' (price near/below VWAP — pullback buy zone).'));
+  }else if(allBear){
+    techSt = 'ok'; techTag = fa ? 'یکدست نزولی ✓' : 'Aligned Bear ✓';
+    techDesc = fa ? ('هر سه تایم‌فریم D1، H4 و H1 نزولی‌اند' + (t.vwap && t.price <= t.vwap ? ' و قیمت زیر VWAP قرار دارد.' : ' (قیمت بالای VWAP — موقعیت پولبک فروش).'))
+                  : ('D1, H4, and H1 are all bearish' + (t.vwap && t.price <= t.vwap ? ' with price below VWAP.' : ' (price above VWAP — pullback sell zone).'));
+  }else if(htfBullPullback){
+    techSt = 'warn'; techTag = fa ? 'پولبک صعودی 🟡' : 'Bull Pullback 🟡';
+    techDesc = fa ? 'روند روزانه صعودی است اما H1 در حال اصلاح است؛ عجله نکن و منتظر برگشت از VWAP یا کف آسیا باش.'
+                  : 'Daily trend is bullish while H1 is pulling back; wait for bounce confirmation near VWAP or Asia Low.';
+  }else if(htfBearPullback){
+    techSt = 'warn'; techTag = fa ? 'پولبک نزولی 🟡' : 'Bear Pullback 🟡';
+    techDesc = fa ? 'روند روزانه نزولی است اما H1 اصلاح صعودی دارد؛ صبر کن در برخورد به مقاومت VWAP یا سقف آسیا فروش بگیری.'
+                  : 'Daily trend is bearish while H1 bounces; wait for rejection near VWAP or Asia High for shorts.';
+  }else{
+    techDesc = fa ? 'تایم‌فریم‌های D1، H4 و H1 هم‌سو نیستند؛ احتمال نوسان دوطرفه و شکار استاپ بالاست.'
+                  : 'D1, H4, and H1 are misaligned; high probability of two-way chop.';
+  }
+
+  // ۵) بررسی سوخت روزانه (ADR-14) و پول هوشمند (COT)
+  const adrPct = t.adrUsedPct || 0;
+  let adrSt = adrPct >= 85 ? 'bad' : (adrPct >= 70 ? 'warn' : 'ok');
+  let adrTag = adrPct >= 85 ? (fa ? 'سوخت تمام ✕' : 'Exhausted ✕')
+             : (adrPct >= 70 ? (fa ? 'نزدیک سقف رنج ⚠' : 'Late Move ⚠')
+                             : (fa ? 'سوخت کافی ✓' : 'Room Left ✓'));
+  let adrDesc = adrPct >= 85
+    ? (fa ? (locNum(adrPct) + '٪ از رنج ۱۴ روزه امروز مصرف شده؛ ریسک ورود در انتهای حرکت و گیر افتادن در برگشت بالاست.')
+          : (adrPct + '% of 14-day ADR is already spent; high risk of buying highs or selling lows into a reversal.'))
+    : (fa ? ('تا الان ' + locNum(adrPct) + '٪ از میانگین رنج روزانه مصرف شده و هنوز فضای حرکت در سشن باقی است.')
+          : (adrPct + '% of 14-day ADR used so far — healthy room remaining for session continuation.'));
+
+  // حکم نهایی و پیشنهاد ناحیه ورود
+  let heroCls = 'adv-wait', heroTitle = '', heroSummary = '', zoneTxt = '';
+  const vwapS = fmtPrice(t.vwap, dec);
+  const alS = fmtPrice(t.asiaLow, dec), ahS = fmtPrice(t.asiaHigh, dec);
+  const pdlS = fmtPrice(t.pdl, dec), pdhS = fmtPrice(t.pdh, dec);
+
+  if(hardBlockNews){
+    heroCls = 'adv-wait';
+    heroTitle = fa ? '⛔ فعلاً دست نگه دار — ورود ممنوع' : '⛔ STAND ASIDE — NO TRADE NOW';
+    heroSummary = fa
+      ? ('به دلیل ' + (risk.type === 'holiday' ? 'تعطیلی بانکی امروز' : 'نزدیکی خبر قرمز ' + risk.ev.country) + '، الان وقت مناسبی برای باز کردن معامله روی ' + sym + ' نیست. صبر کن نوسان خبر تخلیه شود.')
+      : ('Due to ' + (risk.type === 'holiday' ? 'today’s Bank Holiday' : 'imminent High-impact ' + risk.ev.country + ' news') + ', avoid entering ' + sym + ' right now. Wait for volatility to normalize.');
+  }else if(!isBull && !isBear){
+    heroCls = 'adv-wait';
+    heroTitle = fa ? '⛔ بازار خنثی و دوپهلو — ترید نزن' : '⛔ NEUTRAL / CHOP — STAY FLAT';
+    heroSummary = fa
+      ? ('بین فاندامنتال و تکنیکال ' + sym + ' تضاد وجود دارد (امتیاز ' + fmtSigned(score,0) + '). بهترین تصمیم حفظ سرمایه و صبر تا شفاف شدن جهت است.')
+      : ('Macro and technicals on ' + sym + ' conflict (Score ' + fmtSigned(score,0) + '). Best play is capital preservation until clear alignment returns.');
+  }else if(isBull){
+    if(isStrong && adrPct < 85){
+      heroCls = 'adv-buy';
+      heroTitle = fa ? '🟢 وقت مناسب خرید (فقط BUY)' : '🟢 PRIME BUY CONDITIONS (LONGS ONLY)';
+      heroSummary = fa
+        ? ('تمام لایه‌های کلان، پول هوشمند و روند برای ' + sym + ' صعودی‌اند (امتیاز ' + fmtSigned(score,0) + '). روی چارت ۱ دقیقه یا ۱۵ دقیقه فقط ستاپ‌های خرید را اجرا کن و سیگنال‌های فروش را کامل فیلتر کن.')
+        : ('Macro, COT, and HTF structure align bullish for ' + sym + ' (Score ' + fmtSigned(score,0) + '). Take Long setups only on LTF (1m/15m) and ignore counter-trend shorts.');
+    }else{
+      heroCls = 'adv-caution';
+      heroTitle = fa ? '🟡 خرید محتاطانه (فقط در پولبک)' : '🟡 CAUTIOUS BUY (PULLBACKS ONLY)';
+      heroSummary = fa
+        ? ('جهت کلی ' + sym + ' صعودی است (امتیاز ' + fmtSigned(score,0) + ') اما ' + (adrPct >= 85 ? 'بیشتر سوخت روزانه (ADR) مصرف شده' : 'هم‌جهتی کامل نیست یا H1 در پولبک است') + '. سقف‌خری نکن و فقط با حجم کنترل‌شده روی حمایت‌ها وارد شو.')
+        : ('Bias on ' + sym + ' leans bullish (Score ' + fmtSigned(score,0) + '), but ' + (adrPct >= 85 ? 'most of daily ADR is spent' : 'alignment is partial / H1 pulling back') + '. Avoid chasing highs; wait for support with reduced size.');
+    }
+    zoneTxt = fa
+      ? ('🎯 بهترین نواحی شکار برای خرید: پولبک به VWAP (<b>' + vwapS + '</b>) یا جمع‌آوری نقدینگی کف آسیا (<b>' + alS + '</b>) / کف دیروز PDL (<b>' + pdlS + '</b>).')
+      : ('🎯 Ideal Long Zones: Pullback to VWAP (<b>' + vwapS + '</b>) or liquidity sweep of Asia Low (<b>' + alS + '</b>) / PDL (<b>' + pdlS + '</b>).');
+  }else{
+    if(isStrong && adrPct < 85){
+      heroCls = 'adv-sell';
+      heroTitle = fa ? '🔴 وقت مناسب فروش (فقط SELL)' : '🔴 PRIME SELL CONDITIONS (SHORTS ONLY)';
+      heroSummary = fa
+        ? ('فشار فاندامنتال، پول هوشمند و ساختار تایم‌فریم بالا برای ' + sym + ' نزولی‌اند (امتیاز ' + fmtSigned(score,0) + '). روی تایم‌فریم پایین فقط ستاپ‌های فروش را بگیر و خلاف جهت خرید نزن.')
+        : ('Macro headwinds, COT, and HTF structure align bearish for ' + sym + ' (Score ' + fmtSigned(score,0) + '). Focus strictly on Short setups on LTF and skip counter-trend longs.');
+    }else{
+      heroCls = 'adv-caution';
+      heroTitle = fa ? '🟡 فروش محتاطانه (فقط در پولبک)' : '🟡 CAUTIOUS SELL (PULLBACKS ONLY)';
+      heroSummary = fa
+        ? ('جهت کلی ' + sym + ' نزولی است (امتیاز ' + fmtSigned(score,0) + ') اما ' + (adrPct >= 85 ? 'بیشتر سوخت روزانه (ADR) مصرف شده' : 'هم‌جهتی کامل نیست یا H1 در اصلاح است') + '. کف‌فروشی نکن و فقط در برخورد به مقاومت با حجم کنترل‌شده وارد شو.')
+        : ('Bias on ' + sym + ' leans bearish (Score ' + fmtSigned(score,0) + '), but ' + (adrPct >= 85 ? 'daily ADR is nearly spent' : 'alignment is partial / H1 bouncing') + '. Avoid selling lows; wait for resistance with reduced size.');
+    }
+    zoneTxt = fa
+      ? ('🎯 بهترین نواحی شکار برای فروش: پولبک به VWAP (<b>' + vwapS + '</b>) یا جمع‌آوری نقدینگی سقف آسیا (<b>' + ahS + '</b>) / سقف دیروز PDH (<b>' + pdhS + '</b>).')
+      : ('🎯 Ideal Short Zones: Pullback to VWAP (<b>' + vwapS + '</b>) or liquidity sweep of Asia High (<b>' + ahS + '</b>) / PDH (<b>' + pdhS + '</b>).');
+  }
+
+  const rows = [
+    {st:newsSt, title: fa ? '۱. فیلتر خبر و تعطیلی بانکی' : '1. News & Bank Holiday Filter', desc:newsDesc, tag:newsTag},
+    {st:macSt,  title: fa ? '۲. تایید کلان و بین‌بازاری (' + sym + ')' : '2. Macro & Intermarket (' + sym + ')', desc:macDesc, tag:macTag},
+    {st:techSt, title: fa ? '۳. هم‌جهتی تایم‌فریم‌ها و VWAP' : '3. MTF Alignment & VWAP', desc:techDesc, tag:techTag},
+    {st:adrSt,  title: fa ? '۴. سوخت نوسان روزانه (ADR-14)' : '4. Daily Range Fuel (ADR-14)', desc:adrDesc, tag:adrTag},
+    {st:sessSt, title: fa ? '۵. نقدشوندگی سشن فعلی' : '5. Active Session Liquidity', desc:sessDesc, tag:sessTag}
+  ];
+  const okCnt = rows.filter(r => r.st === 'ok').length;
+  const confTxt = fa ? (locNum(okCnt) + ' از ۵ شرط سبز') : (okCnt + '/5 Checks Green');
+
+  return '<div class="pr-panel">'+
+    '<div class="pr-sec-head" style="margin-top:0"><h3>'+(fa ? 'دستیار هوشمند ورود (الان وقت خرید یا فروش هست؟)' : 'Auto Trade Advisor (Buy / Sell / Wait?)')+'</h3><span>'+esc(sym)+'</span></div>'+
+    '<div class="adv-hero '+heroCls+'">'+
+      '<div class="adv-top"><span class="adv-badge">'+heroTitle+'</span><span class="adv-conf">'+esc(confTxt)+'</span></div>'+
+      '<p class="adv-summary">'+esc(heroSummary)+'</p>'+
+      (zoneTxt ? '<div class="adv-zone">'+zoneTxt+'</div>' : '')+
+    '</div>'+
+    '<div class="adv-rows">'+
+      rows.map(r =>
+        '<div class="adv-row st-'+r.st+'">'+
+          '<div class="adv-rl"><span class="adv-rtitle">'+esc(r.title)+'</span><span class="adv-rdesc">'+esc(r.desc)+'</span></div>'+
+          '<span class="adv-tag">'+esc(r.tag)+'</span>'+
+        '</div>'
+      ).join('')+
+    '</div>'+
+  '</div>';
+}
+
 function renderProRadar(){
   const root = document.getElementById('proRadarView');
   if(!root) return;
@@ -4736,21 +5078,7 @@ function renderProRadar(){
   }
   html += '</div></div>';
 
-  const doneCnt = P.chkItems.filter((_, i) => PR_STATE.checks[PR_STATE.asset + '_' + i]).length;
-  html += '<div class="pr-panel">'+
-    '<div class="pr-sec-head" style="margin-top:0"><h3>'+esc(P.chkTitle)+'</h3><span>'+locNum(doneCnt)+' / '+locNum(P.chkItems.length)+'</span></div>'+
-    '<div class="chk-list">';
-  P.chkItems.forEach((txt, i) => {
-    const ck = !!PR_STATE.checks[PR_STATE.asset + '_' + i];
-    html += '<button class="chk-item" data-chk="'+i+'" aria-checked="'+ck+'">'+
-      '<span class="chk-box">'+(ck ? '✓' : '')+'</span><span>'+esc(txt)+'</span></button>';
-  });
-  html += '</div>'+
-    '<div class="chk-foot">'+
-      '<span style="color:'+(doneCnt===P.chkItems.length?'var(--up)':'var(--text-muted)')+'">'+(doneCnt===P.chkItems.length ? esc(P.chkReady) : (S.lang==='fa'?'قبل از زدن دکمه معامله هر ۵ مورد را بررسی کن':'Verify all 5 items before entering'))+'</span>'+
-      '<button class="chk-reset" id="prChkReset">'+esc(P.chkReset)+'</button>'+
-    '</div>'+
-  '</div>';
+  html += evaluateTradeAdvisor(cur, macro, risk);
 
   root.innerHTML = html;
 }
