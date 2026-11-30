@@ -73,25 +73,15 @@ jobs:
           rm -f raw.txt
           echo "ok=$ok" >> "$GITHUB_OUTPUT"
 
-      - name: Fetch Pro Market Radar (XAUUSD / US100 / US30)
+      - name: Fetch Market Monitor (XAUUSD / EURUSD / US100 / US30)
         id: radar
         continue-on-error: true
         run: |
           if python3 - <<'PY'
-          """
-          Forxnews Pro Market Radar — Institutional & Technical Data Fetcher
-          Fetches free, zero-API-key market & institutional data for GitHub Actions:
-            - Yahoo Finance v8 Chart API: XAUUSD (GC=F), US100 (NQ=F), US30 (YM=F), DXY (DX-Y.NYB), US10Y (^TNX), VIX (^VIX)
-            - FRED Public CSV: DFII10 (10Y Real Yield TIPS), DGS10, DGS2, T10Y2Y, FEDFUNDS
-            - CFTC Public Reporting SODA API: Disaggregated COT (Gold) & TFF COT (Nasdaq-100, DJIA)
-          Outputs: radar.json
-          """
-
           import csv
           import datetime as dt
           import io
           import json
-          import math
           import pathlib
           import sys
           import urllib.parse
@@ -118,7 +108,6 @@ jobs:
 
 
           def fetch_yahoo_chart(symbols, interval="1d", rng="6mo"):
-              """Fetch OHLCV candles from Yahoo Finance v8 API with host & symbol fallbacks."""
               if isinstance(symbols, str):
                   symbols = [symbols]
               hosts = ["query1.finance.yahoo.com", "query2.finance.yahoo.com"]
@@ -149,14 +138,7 @@ jobs:
                               if None in (o, h, l, c):
                                   continue
                               candles.append(
-                                  {
-                                      "t": int(ts[i]),
-                                      "o": float(o),
-                                      "h": float(h),
-                                      "l": float(l),
-                                      "c": float(c),
-                                      "v": float(v or 0),
-                                  }
+                                  {"t": int(ts[i]), "o": float(o), "h": float(h), "l": float(l), "c": float(c), "v": float(v or 0)}
                               )
                           if len(candles) >= 5:
                               return {"symbol": sym, "meta": r0.get("meta") or {}, "candles": candles}
@@ -195,7 +177,6 @@ jobs:
 
 
           def detect_trend(candles):
-              """Determine trend direction from EMA20, EMA50, and close position."""
               if not candles or len(candles) < 15:
                   return "NEUTRAL"
               closes = [c["c"] for c in candles]
@@ -214,7 +195,6 @@ jobs:
 
 
           def resample_4h(candles_1h):
-              """Group 1H candles into 4H candles."""
               if not candles_1h:
                   return []
               buckets = {}
@@ -231,8 +211,7 @@ jobs:
               return [buckets[k] for k in sorted(buckets.keys())]
 
 
-          def calc_intraday_levels(candles_1h):
-              """Compute today's Asia Range (00:00-07:00 UTC) and session VWAP."""
+          def calc_intraday_levels(candles_1h, dec=2):
               if not candles_1h:
                   return {"asiaHigh": None, "asiaLow": None, "vwap": None}
               last_day = dt.datetime.fromtimestamp(candles_1h[-1]["t"], tz=dt.timezone.utc).date()
@@ -248,7 +227,6 @@ jobs:
                   if 0 <= dt.datetime.fromtimestamp(c["t"], tz=dt.timezone.utc).hour < 7
               ]
               if not asia:
-                  # Fallback to previous UTC day's Asian session if before 00:00 or weekend
                   prev_day = last_day - dt.timedelta(days=1)
                   asia = [
                       c for c in candles_1h
@@ -256,28 +234,26 @@ jobs:
                       and 0 <= dt.datetime.fromtimestamp(c["t"], tz=dt.timezone.utc).hour < 7
                   ]
 
-              asia_h = round(max(c["h"] for c in asia), 2) if asia else None
-              asia_l = round(min(c["l"] for c in asia), 2) if asia else None
+              asia_h = round(max(c["h"] for c in asia), dec) if asia else None
+              asia_l = round(min(c["l"] for c in asia), dec) if asia else None
 
-              # Intraday VWAP (uses volume if available, otherwise typical-price average)
               num_v, den_v = 0.0, 0.0
               for c in today_c:
                   tp = (c["h"] + c["l"] + c["c"]) / 3.0
                   w = c["v"] if c["v"] > 0 else 1.0
                   num_v += tp * w
                   den_v += w
-              vwap = round(num_v / den_v, 2) if den_v > 0 else None
+              vwap = round(num_v / den_v, dec) if den_v > 0 else None
               return {"asiaHigh": asia_h, "asiaLow": asia_l, "vwap": vwap}
 
 
           def fetch_fred_series(series_id):
-              """Fetch latest & 5-obs-ago values from FRED public CSV (no API key needed)."""
               url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
               try:
                   txt = http_get(url, timeout=20)
                   rows = []
                   for row in csv.reader(io.StringIO(txt)):
-                      if len(row) < 2 or row[0] == "DATE" or row[0] == "observation_date":
+                      if len(row) < 2 or row[0] in ("DATE", "observation_date"):
                           continue
                       val = row[1].strip()
                       if not val or val == ".":
@@ -302,7 +278,6 @@ jobs:
 
 
           def fetch_cftc_cot():
-              """Fetch latest CFTC Commitments of Traders via official SODA JSON API (no API key)."""
               out = {}
 
               # 1) Gold — Disaggregated Futures Only (Managed Money)
@@ -341,8 +316,9 @@ jobs:
               except Exception as exc:
                   print(f"[warn] CFTC Gold: {exc}", file=sys.stderr)
 
-              # 2) Nasdaq-100 & Dow Jones — Traders in Financial Futures (TFF Futures Only)
+              # 2) EURUSD (Euro FX), US100 (Nasdaq-100), US30 (DJIA) — TFF Futures Only
               tff_targets = [
+                  ("EURUSD", "099741", "EURO FX"),
                   ("US100", "209742", "NASDAQ-100"),
                   ("US30", "124603", "DJIA"),
               ]
@@ -454,18 +430,15 @@ jobs:
 
 
           def score_asset(asset_key, tech, macro, cot):
-              """Compute transparent -10..+10 institutional + technical bias score."""
               factors = []
               score = 0
 
-              # 1) Macro / Intermarket (up to ±3)
               dxy = macro.get("dxy")
               us10y = macro.get("us10y")
               ry = macro.get("realYield10y")
               vix = macro.get("vix")
 
               if asset_key == "XAUUSD":
-                  # Gold loves weaker DXY and falling Real Yields / US10Y
                   if dxy:
                       pts = 1 if dxy["changePct"] < -0.15 or dxy["trend"] == "BEAR" else (-1 if dxy["changePct"] > 0.15 or dxy["trend"] == "BULL" else 0)
                       score += pts
@@ -479,18 +452,34 @@ jobs:
                       score += pts
                       factors.append({"key": "us10y", "pts": pts, "val": f"{us10y['value']}%"})
                   if vix:
-                      # Elevated VIX / geopolitical fear often supports Gold safe-haven demand
                       pts = 1 if vix["value"] >= 20 else 0
                       score += pts
                       factors.append({"key": "vix", "pts": pts, "val": f"{vix['value']} ({vix.get('regime','')})"})
+              elif asset_key == "EURUSD":
+                  # EURUSD is ~57.6% of DXY (strong inverse correlation) + sensitive to US yields
+                  if dxy:
+                      if dxy["changePct"] < -0.20 and dxy["trend"] == "BEAR":
+                          pts = 2
+                      elif dxy["changePct"] < -0.10 or dxy["trend"] == "BEAR":
+                          pts = 1
+                      elif dxy["changePct"] > 0.20 and dxy["trend"] == "BULL":
+                          pts = -2
+                      elif dxy["changePct"] > 0.10 or dxy["trend"] == "BULL":
+                          pts = -1
+                      else:
+                          pts = 0
+                      score += pts
+                      factors.append({"key": "dxy", "pts": pts, "val": f"{dxy['value']} ({dxy['changePct']:+.2f}%)"})
+                  if us10y:
+                      pts = 1 if us10y["change"] < -0.02 else (-1 if us10y["change"] > 0.02 else 0)
+                      score += pts
+                      factors.append({"key": "us10y", "pts": pts, "val": f"{us10y['value']}% ({us10y['change']:+.2f})"})
               else:
-                  # Nasdaq (US100) & Dow Jones (US30) love lower VIX (Risk-On) and contained yields
                   if vix:
                       pts = 1 if vix["value"] < 18 and vix["changePct"] <= 3 else (-1 if vix["value"] >= 22 or vix["changePct"] > 8 else 0)
                       score += pts
                       factors.append({"key": "vix", "pts": pts, "val": f"{vix['value']} ({vix.get('regime','')})"})
                   if us10y:
-                      # Tech/Nasdaq is more rate-sensitive than Dow
                       thresh = 0.02 if asset_key == "US100" else 0.04
                       pts = 1 if us10y["change"] < -thresh else (-1 if us10y["change"] > thresh else 0)
                       score += pts
@@ -500,7 +489,6 @@ jobs:
                       score += pts
                       factors.append({"key": "dxy", "pts": pts, "val": f"{dxy['value']} ({dxy['changePct']:+.2f}%)"})
 
-              # 2) CFTC COT Institutional Positioning (up to ±2)
               if cot:
                   if cot["net"] > 0 and cot["wow"] > 0:
                       pts = 2
@@ -515,14 +503,12 @@ jobs:
                   score += pts
                   factors.append({"key": "cot", "pts": pts, "val": f"Net {cot['net']:+,} (WoW {cot['wow']:+,})"})
 
-              # 3) Multi-Timeframe Technical Alignment (up to ±4: D1=±2, H4=±1, H1=±1)
               d1_pts = 2 if tech["d1"] == "BULL" else (-2 if tech["d1"] == "BEAR" else 0)
               h4_pts = 1 if tech["h4"] == "BULL" else (-1 if tech["h4"] == "BEAR" else 0)
               h1_pts = 1 if tech["h1"] == "BULL" else (-1 if tech["h1"] == "BEAR" else 0)
               score += d1_pts + h4_pts + h1_pts
               factors.append({"key": "mtf", "pts": d1_pts + h4_pts + h1_pts, "val": f"D1:{tech['d1']} · H4:{tech['h4']} · H1:{tech['h1']}"})
 
-              # 4) Intraday VWAP Position (up to ±1)
               if tech.get("vwap") and tech.get("price"):
                   v_pts = 1 if tech["price"] > tech["vwap"] else (-1 if tech["price"] < tech["vwap"] else 0)
                   score += v_pts
@@ -543,7 +529,7 @@ jobs:
               return {"score": score, "verdict": verdict, "factors": factors}
 
 
-          def build_asset(asset_key, symbols, macro, cot_map):
+          def build_asset(asset_key, symbols, macro, cot_map, dec=2):
               daily = fetch_yahoo_chart(symbols, "1d", "6mo")
               hourly = fetch_yahoo_chart(symbols, "1h", "1mo")
               if not daily:
@@ -555,17 +541,16 @@ jobs:
 
               cur = dc[-1]
               prev = dc[-2] if len(dc) >= 2 else cur
-              price = round(hc[-1]["c"] if hc else cur["c"], 2)
-              chg = round(price - prev["c"], 2)
+              price = round(hc[-1]["c"] if hc else cur["c"], dec)
+              chg = round(price - prev["c"], dec)
               chg_pct = round((chg / prev["c"]) * 100.0, 2) if prev["c"] else 0.0
 
-              # 14-day Average Daily Range (ADR-14)
               adr_window = dc[-15:-1] if len(dc) >= 15 else dc[:-1]
-              adr14 = round(sum(c["h"] - c["l"] for c in adr_window) / max(len(adr_window), 1), 2)
-              today_range = round(cur["h"] - cur["l"], 2)
+              adr14 = round(sum(c["h"] - c["l"] for c in adr_window) / max(len(adr_window), 1), dec)
+              today_range = round(cur["h"] - cur["l"], dec)
               adr_used_pct = round((today_range / adr14) * 100.0, 1) if adr14 > 0 else 0.0
 
-              levels = calc_intraday_levels(hc)
+              levels = calc_intraday_levels(hc, dec=dec)
               tech = {
                   "price": price,
                   "change": chg,
@@ -574,11 +559,11 @@ jobs:
                   "h4": detect_trend(c4h) if len(c4h) >= 15 else detect_trend(dc),
                   "h1": detect_trend(hc) if len(hc) >= 15 else detect_trend(dc),
                   "rsi14": calc_rsi([c["c"] for c in (hc if len(hc) >= 20 else dc)], 14),
-                  "pdh": round(prev["h"], 2),
-                  "pdl": round(prev["l"], 2),
-                  "pdc": round(prev["c"], 2),
-                  "todayHigh": round(cur["h"], 2),
-                  "todayLow": round(cur["l"], 2),
+                  "pdh": round(prev["h"], dec),
+                  "pdl": round(prev["l"], dec),
+                  "pdc": round(prev["c"], dec),
+                  "todayHigh": round(cur["h"], dec),
+                  "todayLow": round(cur["l"], dec),
                   "todayRange": today_range,
                   "adr14": adr14,
                   "adrUsedPct": adr_used_pct,
@@ -593,6 +578,7 @@ jobs:
               return {
                   "symbol": asset_key,
                   "feedSymbol": daily["symbol"],
+                  "decimals": dec,
                   "tech": tech,
                   "cot": cot,
                   "bias": bias,
@@ -604,14 +590,15 @@ jobs:
               cot_map = fetch_cftc_cot()
 
               asset_defs = [
-                  ("XAUUSD", ["GC=F", "XAUUSD=X"]),
-                  ("US100", ["NQ=F", "^NDX"]),
-                  ("US30", ["YM=F", "^DJI"]),
+                  ("XAUUSD", ["GC=F", "XAUUSD=X"], 2),
+                  ("EURUSD", ["EURUSD=X"], 4),
+                  ("US100", ["NQ=F", "^NDX"], 2),
+                  ("US30", ["YM=F", "^DJI"], 2),
               ]
 
               assets = {}
-              for key, syms in asset_defs:
-                  res = build_asset(key, syms, macro, cot_map)
+              for key, syms, dec in asset_defs:
+                  res = build_asset(key, syms, macro, cot_map, dec=dec)
                   if res:
                       assets[key] = res
 
@@ -625,9 +612,10 @@ jobs:
                   "assets": assets,
               }
 
-              out_path = pathlib.Path("radar.json")
-              out_path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-              print(f"radar.json written successfully ({len(assets)} assets, updated {payload['updated']})")
+              pathlib.Path("radar.json").write_text(
+                  json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+              )
+              print(f"radar.json written ({len(assets)} assets, updated {payload['updated']})")
 
 
           if __name__ == "__main__":
@@ -660,6 +648,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "تغییری نبود."
           else
-            git commit -m "update: calendar & market radar $(date -u '+%Y-%m-%d %H:%M UTC')"
+            git commit -m "update: calendar & market monitor $(date -u '+%Y-%m-%d %H:%M UTC')"
             git push
           fi
