@@ -2720,8 +2720,8 @@ tr.det .body{margin:0;padding:0;border:0}
 
   <div id="list"><div class="state">در حال گرفتن تقویم هفته…</div></div>
   </div>
-  <p class="note"><span id="noteBase">داده از فید هفتگی Forex Factory · توضیح‌ها آموزشی‌اند، نه سیگنال</span><span id="upd"></span></p>
-  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۴.۲</span></p>
+  <p class="note"><span id="noteBase"></span><span id="upd"></span></p>
+  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۴.۳</span></p>
 </div>
 
 <div class="alert-toast" id="alertToast" hidden>
@@ -3070,10 +3070,10 @@ const UI = {
     thAct: 'واقعی',
     emptyTitle: 'خبری با این فیلترها نیست',
     emptyDesc: 'فیلتر اهمیت، ارز یا بازه زمانی را بازتر کن.',
-    noteBase: 'داده از فید هفتگی Forex Factory · توضیح‌ها آموزشی‌اند، نه سیگنال',
+    noteBase: '',
     creditLbl: 'طراحی و توسعه:',
     creditName: 'علی نظری',
-    verTag: 'نسخه ۴.۲',
+    verTag: 'نسخه ۴.۳',
     alertTitle: 'هشدار خبر مهم (High)',
     alertOn: 'فعال',
     alertOff: 'خاموش',
@@ -3163,10 +3163,10 @@ const UI = {
     thAct: 'Actual',
     emptyTitle: 'No events match these filters',
     emptyDesc: 'Try broadening your impact, currency, or time scope filters.',
-    noteBase: 'Data from weekly Forex Factory feed · Educational insights, not financial advice',
+    noteBase: '',
     creditLbl: 'Designed & Developed by',
     creditName: 'Ali Nazari',
-    verTag: 'v4.2',
+    verTag: 'v4.3',
     alertTitle: 'High-Impact News Alert',
     alertOn: 'Active',
     alertOff: 'Off',
@@ -4323,29 +4323,29 @@ function showSource(){
   const el = document.getElementById('upd');
   if(!el) return;
   if(S.src === 'live'){
-    el.textContent = S.lang === 'fa' ? ' · مستقیم از فارکس‌فکتوری' : ' · Live from Forex Factory';
+    el.textContent = S.lang === 'fa' ? 'آخرین به‌روزرسانی: زنده' : 'Last updated: Live';
     return;
   }
   if(S.src === 'cache'){
-    el.textContent = S.lang === 'fa' ? ' · آفلاین: آخرین نسخه‌ی ذخیره‌شده' : ' · Offline cached copy';
+    el.textContent = S.lang === 'fa' ? 'آفلاین: آخرین نسخه‌ی ذخیره‌شده' : 'Offline cached copy';
     return;
   }
   if(S.src === 'fallback'){
-    el.textContent = S.lang === 'fa' ? ' · داده تقویم هفته جاری' : ' · Current week snapshot';
+    el.textContent = S.lang === 'fa' ? 'داده تقویم هفته جاری' : 'Current week snapshot';
     return;
   }
   if(S.src === 'repo'){
-    el.textContent = S.lang === 'fa' ? ' · به‌روزرسانی خودکار هر ساعت' : ' · Auto-updated hourly';
+    el.textContent = S.lang === 'fa' ? 'به‌روزرسانی خودکار هر ساعت' : 'Auto-updated hourly';
     fetch('./updated.json?t=' + Math.floor(Date.now()/6e5), {cache:'no-store'})
       .then(r => r.ok ? r.json() : null)
       .then(o => {
         if(!o || !o.updated) return;
         const m = Math.round((Date.now() - new Date(o.updated))/6e4);
         if(S.lang === 'fa'){
-          el.textContent = ' · آخرین به‌روزرسانی: ' +
+          el.textContent = 'آخرین به‌روزرسانی: ' +
             (m < 60 ? toFaNum(m) + ' دقیقه پیش' : toFaNum(Math.round(m/60)) + ' ساعت پیش');
         }else{
-          el.textContent = ' · Last updated: ' +
+          el.textContent = 'Last updated: ' +
             (m < 60 ? m + 'm ago' : Math.round(m/60) + 'h ago');
         }
       }).catch(() => {});
@@ -4910,7 +4910,9 @@ function evaluateTradeAdvisor(cur, macro, risk){
     {st:sessSt, title: fa ? '۵. نقدشوندگی سشن فعلی' : '5. Active Session Liquidity', desc:sessDesc, tag:sessTag}
   ];
   const okCnt = rows.filter(r => r.st === 'ok').length;
-  const confTxt = fa ? (locNum(okCnt) + ' از ۵ شرط سبز') : (okCnt + '/5 Checks Green');
+  const confTxt = heroCls === 'adv-wait'
+    ? (hardBlockNews ? (fa ? 'قفل ایمنی خبر' : 'News Lock') : (fa ? 'عدم هم‌جهتی' : 'No Alignment'))
+    : (fa ? (locNum(okCnt) + ' از ۵ شرط سبز') : (okCnt + '/5 Checks Green'));
 
   return '<div class="pr-panel">'+
     '<div class="pr-sec-head" style="margin-top:0"><h3>'+(fa ? 'دستیار هوشمند ورود (الان وقت خرید یا فروش هست؟)' : 'Auto Trade Advisor (Buy / Sell / Wait?)')+'</h3><span>'+esc(sym)+'</span></div>'+
@@ -4966,7 +4968,7 @@ function renderProRadar(){
 
   const dxy = macro.dxy || {value:0, changePct:0};
   const us10y = macro.us10y || {value:0, change:0};
-  const ry = macro.realYield10y || {value:0, change5d:0};
+  const ry = macro.realYield10y || null;
   const vix = macro.vix || {value:0, changePct:0, regime:'NORMAL'};
 
   html += '<div class="pr-sec-head"><h3>'+esc(P.macroTitle)+'</h3><span>'+esc(updTxt)+'</span></div>';
@@ -4980,9 +4982,9 @@ function renderProRadar(){
       '<div class="macro-sub '+(us10y.change>0?'up':us10y.change<0?'down':'flat')+'">'+fmtSigned(us10y.change,2)+'</div>'+
       '<div class="macro-hint">'+esc(P.macroHints.us10y(us10y.change))+'</div></div>'+
     '<div class="macro-card"><div class="macro-top"><span class="macro-lbl">REAL 10Y</span></div>'+
-      '<div class="macro-val">'+locNum(ry.value)+'%</div>'+
-      '<div class="macro-sub '+(ry.change5d>0?'up':ry.change5d<0?'down':'flat')+'">'+fmtSigned(ry.change5d,2)+' (5D)</div>'+
-      '<div class="macro-hint">'+esc(P.macroHints.ry(ry.change5d))+'</div></div>'+
+      '<div class="macro-val">'+(ry ? (locNum(ry.value)+'%') : '—')+'</div>'+
+      '<div class="macro-sub '+(ry ? (ry.change5d>0?'up':ry.change5d<0?'down':'flat') : 'flat')+'">'+(ry ? (fmtSigned(ry.change5d,2)+' (5D)') : '—')+'</div>'+
+      '<div class="macro-hint">'+esc(ry ? P.macroHints.ry(ry.change5d) : (S.lang==='fa'?'در انتظار داده FRED':'Awaiting FRED data'))+'</div></div>'+
     '<div class="macro-card"><div class="macro-top"><span class="macro-lbl">VIX</span></div>'+
       '<div class="macro-val">'+locNum(vix.value)+'</div>'+
       '<div class="macro-sub '+(vix.changePct>0?'down':vix.changePct<0?'up':'flat')+'">'+fmtSigned(vix.changePct,2)+'%</div>'+
