@@ -2,8 +2,7 @@ name: Update calendar
 
 on:
   schedule:
-    - cron: "*/5 * * * 1-5"    # هر ۵ دقیقه در روزهای بازار برای مانیتور زنده
-    - cron: "17 * * * 0,6"     # هر ساعت در آخر هفته
+    - cron: "17 * * * *"       # هر ساعت (۷ روز هفته بدون رد شدن تقویم)
   workflow_dispatch:
   push:
     paths:
@@ -26,12 +25,6 @@ jobs:
       - name: Fetch calendar
         id: fetch
         run: |
-          MIN=$(date -u +%M)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ -f calendar.json ] && [ "$((10#$MIN))" -ge 10 ]; then
-            echo "تقویم در همین ساعت آپدیت شده؛ فقط مانیتور بازار را سریع آپدیت می‌کنیم."
-            echo "ok=0" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
           FEED="https://nfs.faireconomy.media/ff_calendar_thisweek.json"
           # چند مسیر مستقل؛ اگر یکی ۴۲۹ داد، بعدی از IP دیگری می‌خواند
           URLS="
