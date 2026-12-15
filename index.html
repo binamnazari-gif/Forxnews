@@ -2699,6 +2699,411 @@ tr.det .body{margin:0;padding:0;border:0}
   .cot-stats{grid-template-columns:1fr}
 }
 
+
+/* ========== تم حرفه‌ای ترمینال (الهام از TradingView / Koyfin / Bloomberg) ========== */
+:root{
+  --bg:#0B0E11;
+  --bg-deep:#080A0D;
+  --bg-glow:#131722;
+  --surface:#131722;
+  --surface-2:#1C202B;
+  --surface-3:#262B38;
+  --border:#2A2E39;
+  --border-soft:#20242F;
+  --border-strong:#3B4152;
+
+  --text:#F0F3FA;
+  --text-sec:#C5C9D3;
+  --text-muted:#868993;
+  --body-text:#D8DCE6;
+
+  --hi:#F23645;
+  --hi-bg:rgba(242,54,69,.09);
+  --hi-bg-hover:rgba(242,54,69,.15);
+  --hi-border:rgba(242,54,69,.42);
+  --hi-ring:rgba(242,54,69,.22);
+
+  --md:#FF9800;
+  --md-bg:rgba(255,152,0,.08);
+  --md-bg-hover:rgba(255,152,0,.14);
+  --md-border:rgba(255,152,0,.38);
+
+  --lo:#787B86;
+  --lo-bg:rgba(120,123,134,.12);
+
+  --up:#089981;
+  --up-bg:rgba(8,153,129,.15);
+  --down:#F23645;
+  --down-bg:rgba(242,54,69,.14);
+
+  --accent:#2962FF;
+  --accent-soft:rgba(41,98,255,.16);
+  --accent-border:rgba(41,98,255,.48);
+
+  --past-bg:#0F121A;
+  --past-text:#787B86;
+  --next-row-bg:rgba(41,98,255,.12);
+  --next-row-border:#2962FF;
+
+  --header-bg:rgba(11,14,17,.92);
+  --det-bg:#0D1017;
+  --shadow:0 4px 14px -4px rgba(0,0,0,.55);
+  --bull-off:#363A45;
+}
+
+:root[data-theme="light"]{
+  --bg:#F4F5F7;
+  --bg-deep:#EBEDF0;
+  --bg-glow:#FFFFFF;
+  --surface:#FFFFFF;
+  --surface-2:#F5F7FA;
+  --surface-3:#E6E9F0;
+  --border:#DCE0E8;
+  --border-soft:#ECEFF4;
+  --border-strong:#B8C0CC;
+
+  --text:#131722;
+  --text-sec:#363A45;
+  --text-muted:#6A6D78;
+  --body-text:#2A2E39;
+
+  --hi:#D92D20;
+  --hi-bg:rgba(217,45,32,.05);
+  --hi-bg-hover:rgba(217,45,32,.09);
+  --hi-border:rgba(217,45,32,.34);
+  --hi-ring:rgba(217,45,32,.14);
+
+  --md:#D97706;
+  --md-bg:rgba(217,119,6,.06);
+  --md-bg-hover:rgba(217,119,6,.10);
+  --md-border:rgba(217,119,6,.34);
+
+  --lo:#787B86;
+  --lo-bg:rgba(120,123,134,.10);
+
+  --up:#089981;
+  --up-bg:rgba(8,153,129,.11);
+  --down:#D92D20;
+  --down-bg:rgba(217,45,32,.10);
+
+  --accent:#2962FF;
+  --accent-soft:rgba(41,98,255,.10);
+  --accent-border:rgba(41,98,255,.36);
+
+  --past-bg:#F7F8FA;
+  --past-text:#787B86;
+  --next-row-bg:rgba(41,98,255,.07);
+  --next-row-border:#2962FF;
+
+  --header-bg:rgba(255,255,255,.94);
+  --det-bg:#F8F9FB;
+  --shadow:0 2px 8px -2px rgba(19,23,34,.07);
+  --bull-off:#D1D4DC;
+}
+
+/* فشرده‌سازی حرفه‌ای فاصله باکس‌ها (Compact Terminal Rhythm) */
+body{background-image:none !important;padding-bottom:34px}
+.wrap{padding:0 10px}
+.head-row{padding:8px 0}
+.brand-logo{width:33px;height:33px;border-radius:9px}
+.brand-txt b{font-size:16px}
+.brand-txt span{font-size:11px}
+.iconbtn{height:32px;border-radius:8px;padding:0 8px;font-size:11.5px}
+.iconbtn.icon-only{width:32px}
+
+.mode-switch-wrap{margin:7px 0 6px}
+.mode-switch{padding:3.5px;border-radius:11px;gap:4px}
+.mode-btn{padding:7px 8px;border-radius:8px;font-size:12.5px}
+.mode-btn[aria-selected="true"]{
+  background:var(--accent);
+  color:#FFFFFF;
+  border-color:var(--accent);
+  box-shadow:0 2px 6px rgba(41,98,255,.3);
+}
+.mode-btn[aria-selected="true"] .pro-pill{
+  background:rgba(255,255,255,.2);
+  color:#FFFFFF;
+  border-color:rgba(255,255,255,.35);
+}
+
+.next{
+  margin:6px 0 7px;
+  padding:11px 13px;
+  border-radius:11px;
+  gap:10px;
+}
+.next.hi{
+  background:var(--surface);
+  border-color:var(--hi-border);
+}
+.next.md{
+  background:var(--surface);
+  border-color:var(--md-border);
+}
+.next-title{font-size:15px}
+.next .bull{width:34px;height:25px}
+.cd-seg{min-width:42px;padding:4px 6px 3px;border-radius:8px}
+.cd-val{font-size:17.5px}
+
+.mradar-wrap{margin-bottom:7px}
+.mradar-toggle-row{padding:5px 6px;border-radius:11px}
+.mradar-tabs{gap:5px}
+.mtab{padding:6px 5px;border-radius:8px;font-size:11px}
+.mradar-body{margin-top:6px;padding:11px 12px;border-radius:11px}
+
+.filter-panel{
+  padding:7px 8px;
+  margin-bottom:7px;
+  border-radius:11px;
+  gap:6px;
+}
+.seg-group{padding:2.5px;border-radius:8px}
+.seg-btn{padding:4px 10px;font-size:11.5px;border-radius:6px}
+.chip{padding:4px 9px;border-radius:7px;font-size:11px}
+.chip[aria-pressed="true"]{
+  background:var(--accent);
+  color:#FFFFFF;
+  border-color:var(--accent);
+}
+
+.day{top:50px;padding:7px 11px;margin:8px 0 6px;border-radius:9px}
+.ev{padding:10px 12px;margin-bottom:6px;border-radius:11px}
+.ev.hi,.ev.md{background:var(--surface)}
+.ev.hi:hover,.ev.md:hover{background:var(--surface-2)}
+
+/* جدول حرفه‌ای بدون پس‌زمینه صورتی کم‌کنتراست + تفکیک شفاف گذشته و خبر بعدی */
+.calhead{padding:8px 12px;border-radius:11px 11px 0 0}
+.tablewrap{border-radius:0 0 11px 11px}
+table.cal th{padding:7px 4px;font-size:11px}
+table.cal td{padding:7.5px 4px}
+table.cal tr.hi td, table.cal tr.md td{background:var(--surface)}
+table.cal tr.hi:hover td, table.cal tr.md:hover td{background:var(--surface-2)}
+
+/* رویدادهای گذشته: کاملاً خوانا ولی با ظاهر مشخصِ «پایان‌یافته» */
+table.cal tr.past td{
+  opacity:1 !important;
+  background:var(--past-bg) !important;
+  color:var(--past-text) !important;
+}
+table.cal tr.past td.evt,
+table.cal tr.past td.ttd,
+table.cal tr.past td.curtd,
+table.cal tr.past td.numtd{
+  color:var(--past-text) !important;
+  font-weight:600;
+}
+table.cal tr.past .bull.on{
+  fill:var(--text-muted) !important;
+  filter:none !important;
+  opacity:.55;
+}
+.ev.past{
+  opacity:1 !important;
+  background:var(--past-bg) !important;
+  border-color:var(--border-soft) !important;
+}
+.ev.past .fa,.ev.past .t,.ev.past .why{color:var(--past-text) !important}
+.ev.past .bull.on{fill:var(--text-muted) !important;filter:none !important;opacity:.55}
+.past-chk{
+  display:inline-block;
+  font-size:10px;
+  color:var(--up);
+  margin-inline-end:2px;
+  font-weight:800;
+}
+
+/* خط زنده «اکنون» داخل جدول */
+tr.nowrow td{
+  padding:4px 10px !important;
+  background:var(--surface) !important;
+  border-bottom:1px solid var(--border-soft) !important;
+}
+.nowrow-in{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.nowrow-in b{
+  font-family:var(--num-font);
+  font-size:10.5px;
+  font-weight:800;
+  color:#FFFFFF;
+  background:var(--accent);
+  padding:1.5px 8px;
+  border-radius:99px;
+  white-space:nowrap;
+}
+.nowrow-in i{
+  flex:1;
+  height:1.5px;
+  background:linear-gradient(to left,var(--accent),transparent);
+}
+html[lang="en"] .nowrow-in i{
+  background:linear-gradient(to right,var(--accent),transparent);
+}
+
+/* هایلایت خبر بعدی داخل جدول و کارت */
+table.cal tr.is-next td{
+  background:var(--next-row-bg) !important;
+  border-top:1px solid var(--accent-border);
+  border-bottom:1px solid var(--accent-border);
+}
+html[dir="rtl"] table.cal tr.is-next td:first-child{
+  box-shadow:inset -4px 0 0 var(--accent) !important;
+}
+html[dir="ltr"] table.cal tr.is-next td:first-child{
+  box-shadow:inset 4px 0 0 var(--accent) !important;
+}
+.ev.is-next{
+  border-color:var(--accent) !important;
+  background:var(--next-row-bg) !important;
+  box-shadow:0 0 0 1.5px var(--accent-border) !important;
+}
+.ev.is-next::before{background:var(--accent) !important;width:4.5px}
+.next-row-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  font-size:9.5px;
+  font-weight:800;
+  color:#FFFFFF;
+  background:var(--accent);
+  padding:1px 6px;
+  border-radius:5px;
+  margin-inline-end:5px;
+  vertical-align:1px;
+}
+.next-row-tag::before{
+  content:"";
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#FFFFFF;
+}
+
+/* فشرده‌سازی پنل‌های مانیتور بازار */
+#proRadarView{padding-top:2px}
+.pr-sec-head{margin:8px 0 5px}
+.macro-grid{gap:6px;margin-bottom:8px}
+.macro-card{padding:8px 9px;border-radius:10px}
+.asset-tabs{gap:6px;margin-bottom:8px}
+.asset-card{padding:9px 10px;border-radius:11px}
+.pr-panel{padding:11px 12px;margin-bottom:8px;border-radius:12px}
+.mtf-row,.lvl-grid,.cot-stats{gap:6px}
+.adr-box{padding:8px 10px;margin-bottom:8px}
+.note{padding:12px 8px 2px}
+.credit{padding:2px 8px 14px}
+
+
+/* ========== v5.6 Ultra-Compact Terminal Density ========== */
+.wrap{padding:6px 8px 18px}
+header{padding:6px 8px;gap:5px}
+.mode-switch{padding:3px;gap:4px;margin:0 0 7px;border-radius:10px}
+.mode-btn{padding:6px 8px;font-size:12px;border-radius:8px;gap:5px}
+
+.pr-banner{padding:6px 9px;margin-bottom:6px;border-radius:8px;font-size:11px;line-height:1.45;gap:6px}
+.pr-sec-head{margin:8px 0 5px;gap:6px}
+.pr-sec-head h3{font-size:12px}
+.pr-sec-head span{font-size:10.5px}
+.live-pill{font-size:10px;padding:2px 7px;gap:4px}
+
+.macro-grid{gap:5px;margin-bottom:7px}
+.macro-card{padding:6px 8px;border-radius:8px;gap:1px;box-shadow:none}
+.macro-lbl{font-size:10px}
+.macro-val{font-size:13.5px;line-height:1.2}
+.macro-sub{font-size:10px;line-height:1.2}
+.macro-hint{font-size:9.5px;line-height:1.25;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.asset-tabs{gap:5px;margin-bottom:7px}
+.asset-card{padding:6px 8px;border-radius:9px;gap:2px;box-shadow:none}
+.ac-sym{font-size:12px}
+.ac-name{font-size:10px}
+.ac-mid{margin-top:1px;gap:4px}
+.ac-prc{font-size:13.5px;line-height:1.2}
+.ac-chg{font-size:10.5px}
+.bias-pill{font-size:10.5px;padding:2.5px 6px;border-radius:6px;margin-top:2px}
+
+.pr-panel{padding:9px 10px;border-radius:10px;margin-bottom:7px;box-shadow:none}
+.verdict-top{margin-bottom:6px;gap:6px}
+.verdict-title{font-size:13.5px;gap:5px}
+.verdict-score{font-size:11.5px;padding:3px 8px;border-radius:7px}
+.gauge-track{height:7px;margin:5px 0 3px}
+.gauge-thumb{width:13px;height:13px;border-width:2px}
+.gauge-labels{font-size:9.5px;margin-bottom:6px}
+.verdict-rule{padding:6px 9px;border-radius:8px;font-size:11.5px;line-height:1.55}
+
+.mtf-row{grid-template-columns:repeat(4,1fr) !important;gap:4px;margin-bottom:7px}
+.mtf-box{padding:5px 3px;border-radius:7px}
+.mtf-tf{font-size:9.5px;letter-spacing:.2px}
+.mtf-dir{font-size:11px;margin-top:2px}
+.mtf-flip{font-family:var(--num-font);font-size:9px;font-weight:700;color:var(--text-muted);margin-top:2px;direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.adr-box{padding:6px 8px;border-radius:8px;margin-bottom:7px}
+.adr-head{font-size:11px;margin-bottom:4px}
+.adr-bar{height:6px}
+.adr-sub{font-size:10px;margin-top:4px;gap:4px}
+
+.lvl-grid{grid-template-columns:repeat(3,1fr) !important;gap:4px}
+.lvl-card{padding:5px 6px;border-radius:7px}
+.lvl-lbl{font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvl-val{font-size:11.5px;margin-top:1px}
+
+.cot-split{height:7px;margin:5px 0 4px}
+.cot-stats{grid-template-columns:repeat(3,1fr) !important;gap:4px;margin-top:5px}
+.cot-stat{padding:5px 4px;border-radius:7px}
+.cot-stat small{font-size:9.5px}
+.cot-stat b{font-size:11px;margin-top:1px}
+
+.fac-list{gap:4px}
+.fac-row{padding:5px 8px;border-radius:7px;gap:6px}
+.fac-name{font-size:11px}
+.fac-val{font-size:10px}
+.fac-pts{font-size:11px;min-width:26px;padding:2px 5px;border-radius:6px}
+
+.adv-hero{padding:8px 10px;border-radius:9px;margin-bottom:6px}
+.adv-top{margin-bottom:4px;gap:5px}
+.adv-badge{font-size:12px}
+.adv-conf{font-size:10px;padding:2px 7px}
+.adv-summary{font-size:11.5px;line-height:1.5}
+.adv-zone{margin-top:6px;padding:5px 8px;font-size:11px;line-height:1.45;border-radius:7px}
+.adv-rows{gap:4px}
+.adv-row{padding:6px 8px;border-radius:8px;gap:6px}
+.adv-rtitle{font-size:11.5px}
+.adv-rdesc{font-size:10.5px;line-height:1.4}
+.adv-tag{font-size:10px;padding:2px 6px;border-radius:6px}
+
+.hero{padding:9px 11px;margin-bottom:7px;border-radius:10px}
+.tabs{padding:3px;gap:4px;margin-bottom:7px;border-radius:10px}
+.filters{padding:6px 8px;margin-bottom:7px;border-radius:10px;gap:5px}
+.cal-wrap{border-radius:10px}
+
+
+/* ========== v5.6 Accordion & EMA 21/50 Pill ========== */
+.mtf-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ema-pill{font-family:var(--mono);font-size:9.5px;font-weight:800;padding:1.5px 6px;border-radius:5px;direction:ltr;white-space:nowrap}
+.ema-pill.pr-bull{background:var(--up-bg);color:var(--up);border:1px solid rgba(8,153,129,.35)}
+.ema-pill.pr-bear{background:var(--down-bg);color:var(--down);border:1px solid rgba(242,54,69,.35)}
+.ema-pill.pr-neut{background:var(--md-bg);color:var(--md);border:1px solid var(--md-border)}
+
+details.pr-details{padding:0 !important;overflow:hidden}
+details.pr-details > summary{
+  list-style:none;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:8px 10px;
+  user-select:none;
+}
+details.pr-details > summary::-webkit-details-marker{display:none}
+details.pr-details > summary .det-ttl{font-size:12px;font-weight:800;color:var(--text)}
+details.pr-details > summary .det-right{display:flex;align-items:center;gap:6px;font-family:var(--num-font);font-size:11px;font-weight:800;color:var(--text-sec)}
+details.pr-details > summary .det-chev{display:inline-block;transition:transform .18s ease;color:var(--text-muted);font-size:11px}
+details.pr-details[open] > summary .det-chev{transform:rotate(180deg)}
+details.pr-details[open] > summary{border-bottom:1px solid var(--border-soft)}
+details.pr-details .factor-list{padding:7px 10px 9px}
+
 </style>
 </head>
 <body>
@@ -2823,7 +3228,7 @@ tr.det .body{margin:0;padding:0;border:0}
   <div id="list"><div class="state">در حال گرفتن تقویم هفته…</div></div>
   </div>
   <p class="note"><span id="noteBase"></span><span id="upd"></span></p>
-  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۵.۳</span></p>
+  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۵.۶</span></p>
 </div>
 
 <div class="alert-toast" id="alertToast" hidden>
@@ -3096,7 +3501,7 @@ const FALLBACK_EVENTS = [
 /* ===================== state ===================== */
 const S = {events:[], imp:'med', scope:'week', curs:new Set(), tz:'device', view:'cards',
            theme:'auto', lang:'fa', open:new Set(), last:0, src:'',
-           mtab:'', strMode:'mm', corrPair:'EUR/USD', alertOn:false, alertMin:10, alerted:new Set(),
+           mtab:'', strMode:'mm', corrPair:'XAU/USD', alertOn:false, alertMin:10, alerted:new Set(),
            fx:{
              strength:{GBP:74, USD:68, EUR:58, JPY:52, CHF:46, CAD:41, AUD:34, NZD:29},
              perf:{GBP:0.18, CAD:0.14, EUR:0.06, JPY:0.02, USD:0.00, NZD:-0.09, CHF:-0.15, AUD:-0.26},
@@ -3175,7 +3580,7 @@ const UI = {
     noteBase: '',
     creditLbl: 'طراحی و توسعه:',
     creditName: 'علی نظری',
-    verTag: 'نسخه ۵.۳',
+    verTag: 'نسخه ۵.۶',
     alertTitle: 'هشدار خبر مهم (High)',
     alertOn: 'فعال',
     alertOff: 'خاموش',
@@ -3208,7 +3613,7 @@ const UI = {
     strModeMM: 'امتیاز قدرت (۰ تا ۱۰۰)',
     strModeFv: 'تغییر روزانه (Finviz %)',
     strLiveTag: 'به‌روزرسانی زنده نرخ‌ها',
-    corrTitle: 'جدول همبستگی جفت‌ارزها و طلا (بازه روزانه/ساعتی)',
+    corrTitle: 'ماتریس همبستگی طلا، نزدک، داوجونز و فارکس',
     corrPosMove: 'هم‌جهت قوی (حرکت مشابه)',
     corrNegMove: 'خلاف‌جهت قوی (حرکت معکوس)',
     corrModPos: 'هم‌جهت متوسط',
@@ -3268,7 +3673,7 @@ const UI = {
     noteBase: '',
     creditLbl: 'Designed & Developed by',
     creditName: 'Ali Nazari',
-    verTag: 'v5.3',
+    verTag: 'v5.6',
     alertTitle: 'High-Impact News Alert',
     alertOn: 'Active',
     alertOff: 'Off',
@@ -3301,7 +3706,7 @@ const UI = {
     strModeMM: 'Strength Score (0-100)',
     strModeFv: '1D Perf (Finviz %)',
     strLiveTag: 'Live FX Feed',
-    corrTitle: 'Pair & Gold Correlation Calculator (Investing Style)',
+    corrTitle: 'Gold, Nasdaq, Dow & FX Correlation Matrix',
     corrPosMove: 'Strong Positive (Moves Together)',
     corrNegMove: 'Strong Inverse (Moves Opposite)',
     corrModPos: 'Moderate Positive',
@@ -3680,33 +4085,41 @@ const SESSIONS = [
 ];
 
 const CORR_DATA = {
+  'XAU/USD': [
+    {p:'DXY', c:-0.86}, {p:'US10Y', c:-0.74}, {p:'EUR/USD', c:0.74},
+    {p:'USD/JPY', c:-0.82}, {p:'US100', c:0.42}, {p:'US30', c:0.35}
+  ],
+  'US100': [
+    {p:'US30', c:0.88}, {p:'VIX', c:-0.84}, {p:'US10Y', c:-0.64},
+    {p:'DXY', c:-0.58}, {p:'XAU/USD', c:0.42}, {p:'EUR/USD', c:0.51}
+  ],
+  'US30': [
+    {p:'US100', c:0.88}, {p:'VIX', c:-0.81}, {p:'DXY', c:-0.52},
+    {p:'US10Y', c:-0.49}, {p:'XAU/USD', c:0.35}, {p:'EUR/USD', c:0.46}
+  ],
   'EUR/USD': [
-    {p:'GBP/USD', c:0.89}, {p:'AUD/USD', c:0.78}, {p:'XAU/USD', c:0.74},
-    {p:'USD/CHF', c:-0.93}, {p:'USD/CAD', c:-0.76}, {p:'USD/JPY', c:-0.68}
+    {p:'DXY', c:-0.96}, {p:'GBP/USD', c:0.89}, {p:'XAU/USD', c:0.74},
+    {p:'USD/CHF', c:-0.93}, {p:'US100', c:0.51}, {p:'USD/JPY', c:-0.68}
   ],
   'GBP/USD': [
     {p:'EUR/USD', c:0.89}, {p:'AUD/USD', c:0.76}, {p:'XAU/USD', c:0.69},
-    {p:'USD/CHF', c:-0.85}, {p:'USD/CAD', c:-0.72}, {p:'EUR/GBP', c:-0.64}
+    {p:'USD/CHF', c:-0.85}, {p:'US100', c:0.48}, {p:'USD/CAD', c:-0.72}
   ],
   'USD/JPY': [
-    {p:'USD/CHF', c:0.74}, {p:'USD/CAD', c:0.62}, {p:'EUR/JPY', c:0.58},
+    {p:'USD/CHF', c:0.74}, {p:'US10Y', c:0.79}, {p:'USD/CAD', c:0.62},
     {p:'XAU/USD', c:-0.82}, {p:'EUR/USD', c:-0.68}, {p:'GBP/USD', c:-0.61}
   ],
-  'XAU/USD': [
-    {p:'EUR/USD', c:0.74}, {p:'GBP/USD', c:0.69}, {p:'AUD/USD', c:0.71},
-    {p:'USD/JPY', c:-0.82}, {p:'USD/CHF', c:-0.77}, {p:'USD/CAD', c:-0.65}
-  ],
   'USD/CHF': [
-    {p:'USD/JPY', c:0.74}, {p:'USD/CAD', c:0.71}, {p:'EUR/GBP', c:0.52},
+    {p:'USD/JPY', c:0.74}, {p:'USD/CAD', c:0.71}, {p:'DXY', c:0.91},
     {p:'EUR/USD', c:-0.93}, {p:'GBP/USD', c:-0.85}, {p:'XAU/USD', c:-0.77}
   ],
   'USD/CAD': [
-    {p:'USD/CHF', c:0.71}, {p:'USD/JPY', c:0.62}, {p:'EUR/GBP', c:0.44},
+    {p:'USD/CHF', c:0.71}, {p:'USD/JPY', c:0.62}, {p:'DXY', c:0.76},
     {p:'AUD/USD', c:-0.81}, {p:'EUR/USD', c:-0.76}, {p:'XAU/USD', c:-0.65}
   ],
   'AUD/USD': [
     {p:'NZD/USD', c:0.91}, {p:'EUR/USD', c:0.78}, {p:'XAU/USD', c:0.71},
-    {p:'USD/CAD', c:-0.81}, {p:'USD/CHF', c:-0.74}, {p:'USD/JPY', c:-0.59}
+    {p:'US100', c:0.63}, {p:'USD/CAD', c:-0.81}, {p:'USD/CHF', c:-0.74}
   ]
 };
 
@@ -4117,6 +4530,8 @@ function renderCards(){
     return;
   }
   const now = Date.now(), today = dayKey(new Date());
+  const nextEvC = evs.find(e => new Date(e.date).getTime() > now);
+  const nextKeyC = nextEvC ? key(nextEvC) : '';
   let html = '', cur = '', nowIns = false;
   for(const e of evs){
     const d = new Date(e.date), dk = dayKey(d);
@@ -4140,7 +4555,8 @@ function renderCards(){
     const showEnSub = S.lang === 'fa' && info;
     const whyTxt = S.lang === 'fa' && info ? '<div class="why">'+esc(toFaNum(info.why))+'</div>' : '';
 
-    html += '<button class="ev '+impClass(e.impact)+soon+(diff < -36e5 ? ' past':'')+'" data-k="'+esc(k)+'" aria-expanded="'+open+'">'+
+    const isNextC = k === nextKeyC;
+    html += '<button class="ev '+impClass(e.impact)+soon+(diff < -60000 ? ' past':'')+(isNextC ? ' is-next':'')+'" data-k="'+esc(k)+'" aria-expanded="'+open+'">'+
       '<span class="chev">▾</span>'+
       '<div class="tcol"><span class="t">'+fmtTime(d)+'</span><span class="rel" data-cd="'+d.getTime()+'">'+relTime(diff)+'</span></div>'+
       '<div><div class="ev-head">'+
@@ -4148,7 +4564,7 @@ function renderCards(){
         bullsHTML(e.impact, true)+
         (showEnSub ? '<span class="en">'+esc(e.title)+'</span>' : '')+
       '</div>'+
-      '<div class="fa">'+esc(titleMain)+'</div>'+
+      '<div class="fa">'+(isNextC ? '<span class="next-row-tag">'+(S.lang==='fa'?'خبر بعدی':'NEXT')+'</span>' : '')+esc(titleMain)+'</div>'+
       whyTxt+
       valsHTML(e)+'</div>'+
       (open ? '<div class="body">'+bodyHTML(e, info)+'</div>' : '')+'</button>';
@@ -4163,11 +4579,13 @@ function renderTable(){
     list.innerHTML = '<div class="state"><b>'+L.emptyTitle+'</b>'+L.emptyDesc+'</div>';
     return;
   }
-  const now = Date.now();
+  const now = Date.now(), today = dayKey(new Date());
   const hasActual = evs.some(e => e.actual);
   const cols = hasActual ? 7 : 6;
+  const nextEv = evs.find(e => new Date(e.date).getTime() > now);
+  const nextKey = nextEv ? key(nextEv) : '';
 
-  let rows = '', cur = '';
+  let rows = '', cur = '', nowIns = false;
   for(const e of evs){
     const d = new Date(e.date), dk = dayKey(d);
     if(dk !== cur){
@@ -4180,7 +4598,14 @@ function renderTable(){
         '<div>'+relHtml+'<span>'+mainDate+'</span></div>'+
         '<span class="day-sub">'+subDate+'</span></div></td></tr>';
     }
-    const k = key(e), info = lookup(e.title, e.country, e.impact), diff = d.getTime()-now;
+    const diff = d.getTime() - now;
+    if(!nowIns && dk === today && diff > 0){
+      rows += '<tr class="nowrow"><td colspan="'+cols+'"><div class="nowrow-in"><b data-now>'+L.now+' · '+fmtTime(new Date())+'</b><i></i></div></td></tr>';
+      nowIns = true;
+    }
+    const k = key(e), info = lookup(e.title, e.country, e.impact);
+    const isPast = diff < -60*1000;
+    const isNext = k === nextKey;
     let actTd = '';
     if(hasActual){
       let cls = '';
@@ -4192,14 +4617,16 @@ function renderTable(){
     }
     const titleMain = S.lang === 'fa' ? (info ? toFaNum(info.fa) : e.title) : eventTitleEn(e);
     const subEn = (S.lang === 'fa' && info) ? '<small>'+esc(e.title)+'</small>' : '';
+    const nextPill = isNext ? '<span class="next-row-tag">'+(S.lang==='fa'?'بعدی':'NEXT')+'</span>' : '';
+    const pastMark = isPast ? '<span class="past-chk">✓</span>' : '';
 
     rows += '<tr class="row '+impClass(e.impact)+
       (rank(e.impact) === 3 && diff > 0 && diff < 60*60*1000 ? ' soon' : '')+
-      (diff < -36e5 ? ' past':'')+'" data-k="'+esc(k)+'" data-open="'+(S.open.has(k)?'1':'0')+'">'+
-      '<td class="ttd">'+fmtTime(d)+'</td>'+
+      (isPast ? ' past' : '')+(isNext ? ' is-next' : '')+'" data-k="'+esc(k)+'" data-open="'+(S.open.has(k)?'1':'0')+'">'+
+      '<td class="ttd">'+pastMark+fmtTime(d)+'</td>'+
       '<td class="curtd"><i>'+(FLAG[e.country] || '')+'</i>'+esc(e.country)+'</td>'+
       '<td>'+bullsHTML(e.impact, true)+'</td>'+
-      '<td class="evt">'+esc(titleMain)+'<span class="chev-t">▾</span>'+subEn+'</td>'+
+      '<td class="evt">'+nextPill+esc(titleMain)+'<span class="chev-t">▾</span>'+subEn+'</td>'+
       '<td class="numtd">'+esc(e.previous ? locNum(e.previous) : '–')+'</td>'+
       '<td class="numtd">'+esc(e.forecast ? locNum(e.forecast) : '–')+'</td>'+
       actTd + '</tr>';
@@ -4476,7 +4903,7 @@ function applyTheme(){
   const resolved = S.theme === 'auto' ? (LIGHT && LIGHT.matches ? 'light' : 'dark') : S.theme;
   document.documentElement.dataset.theme = resolved;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if(meta) meta.setAttribute('content', resolved === 'light' ? '#F1F5F9' : '#0F172A');
+  if(meta) meta.setAttribute('content', resolved === 'light' ? '#FFFFFF' : '#0B0E11');
   const mapTxt = {light:L.themeLight, dark:L.themeDark, auto:L.themeAuto};
   document.getElementById('themeTxt').textContent = mapTxt[S.theme];
   const icon = document.getElementById('themeIcon');
@@ -4566,7 +4993,7 @@ const FALLBACK_RADAR = {
   assets: {
     XAUUSD: {
       symbol: "XAUUSD", feedSymbol: "GC=F", decimals: 2,
-      tech: {price: 3912.40, change: 24.80, changePct: 0.64, d1: "BULL", h4: "BULL", h1: "BULL", rsi14: 58.6,
+      tech: {price: 3912.40, change: 24.80, changePct: 0.64, h1: "BULL", m15: "BULL", m5: "BULL", emaStack: "BULL", rsi14: 58.6,
              pdh: 3901.50, pdl: 3864.20, pdc: 3887.60, todayHigh: 3918.90, todayLow: 3884.10, todayRange: 34.80,
              adr14: 54.20, adrUsedPct: 64.2, asiaHigh: 3899.40, asiaLow: 3884.10, vwap: 3903.75},
       cot: {group: "Managed Money", date: "Sample", long: 218400, short: 42150, net: 176250, wow: 8420, netPctOi: 34.8, bias: "BULL"},
@@ -4575,13 +5002,13 @@ const FALLBACK_RADAR = {
         {key:"realYield", pts:1, val:"1.84% (-0.06)"},
         {key:"vix", pts:0, val:"16.4 (NORMAL)"},
         {key:"cot", pts:2, val:"Net +176,250 (WoW +8,420)"},
-        {key:"mtf", pts:4, val:"D1:BULL · H4:BULL · H1:BULL"},
+        {key:"mtf", pts:4, val:"1H:BULL · 15M:BULL · 5M:BULL"},
         {key:"vwap", pts:1, val:"3903.75"}
       ]}
     },
     EURUSD: {
       symbol: "EURUSD", feedSymbol: "EURUSD=X", decimals: 4,
-      tech: {price: 1.1064, change: 0.0038, changePct: 0.34, d1: "BULL", h4: "BULL", h1: "BULL", rsi14: 56.4,
+      tech: {price: 1.1064, change: 0.0038, changePct: 0.34, h1: "BULL", m15: "BULL", m5: "BULL", emaStack: "BULL", rsi14: 56.4,
              pdh: 1.1048, pdl: 1.0992, pdc: 1.1026, todayHigh: 1.1072, todayLow: 1.1018, todayRange: 0.0054,
              adr14: 0.0078, adrUsedPct: 69.2, asiaHigh: 1.1041, asiaLow: 1.1018, vwap: 1.1046},
       cot: {group: "Funds & Asset Mgrs", date: "Sample", long: 192400, short: 158100, net: 34300, wow: 4120, netPctOi: 8.9, bias: "BULL"},
@@ -4589,13 +5016,13 @@ const FALLBACK_RADAR = {
         {key:"dxy", pts:2, val:"100.42 (-0.28%)"},
         {key:"us10y", pts:1, val:"4.18% (-0.04)"},
         {key:"cot", pts:2, val:"Net +34,300 (WoW +4,120)"},
-        {key:"mtf", pts:4, val:"D1:BULL · H4:BULL · H1:BULL"},
+        {key:"mtf", pts:4, val:"1H:BULL · 15M:BULL · 5M:BULL"},
         {key:"vwap", pts:1, val:"1.1046"}
       ]}
     },
     US100: {
       symbol: "US100", feedSymbol: "NQ=F", decimals: 2,
-      tech: {price: 21485.50, change: 142.25, changePct: 0.67, d1: "BULL", h4: "BULL", h1: "NEUTRAL", rsi14: 55.1,
+      tech: {price: 21485.50, change: 142.25, changePct: 0.67, h1: "BULL", m15: "BULL", m5: "NEUTRAL", emaStack: "BULL", rsi14: 55.1,
              pdh: 21410.00, pdl: 21180.50, pdc: 21343.25, todayHigh: 21520.00, todayLow: 21325.00, todayRange: 195.00,
              adr14: 310.50, adrUsedPct: 62.8, asiaHigh: 21398.00, asiaLow: 21325.00, vwap: 21432.40},
       cot: {group: "Funds & Asset Mgrs", date: "Sample", long: 164200, short: 118900, net: 45300, wow: 3250, netPctOi: 16.2, bias: "BULL"},
@@ -4604,13 +5031,13 @@ const FALLBACK_RADAR = {
         {key:"us10y", pts:1, val:"4.18% (-0.04)"},
         {key:"dxy", pts:1, val:"100.42 (-0.28%)"},
         {key:"cot", pts:2, val:"Net +45,300 (WoW +3,250)"},
-        {key:"mtf", pts:3, val:"D1:BULL · H4:BULL · H1:NEUTRAL"},
+        {key:"mtf", pts:3, val:"1H:BULL · 15M:BULL · 5M:NEUTRAL"},
         {key:"vwap", pts:1, val:"21432.40"}
       ]}
     },
     US30: {
       symbol: "US30", feedSymbol: "YM=F", decimals: 2,
-      tech: {price: 44120.00, change: 95.00, changePct: 0.22, d1: "BULL", h4: "NEUTRAL", h1: "BEAR", rsi14: 47.8,
+      tech: {price: 44120.00, change: 95.00, changePct: 0.22, h1: "BULL", m15: "NEUTRAL", m5: "BEAR", emaStack: "BEAR", rsi14: 47.8,
              pdh: 44245.00, pdl: 43910.00, pdc: 44025.00, todayHigh: 44190.00, todayLow: 43980.00, todayRange: 210.00,
              adr14: 385.00, adrUsedPct: 54.5, asiaHigh: 44110.00, asiaLow: 43980.00, vwap: 44135.00},
       cot: {group: "Funds & Asset Mgrs", date: "Sample", long: 54800, short: 49200, net: 5600, wow: -1150, netPctOi: 6.4, bias: "BULL"},
@@ -4619,7 +5046,7 @@ const FALLBACK_RADAR = {
         {key:"us10y", pts:0, val:"4.18% (-0.04)"},
         {key:"dxy", pts:1, val:"100.42 (-0.28%)"},
         {key:"cot", pts:1, val:"Net +5,600 (WoW -1,150)"},
-        {key:"mtf", pts:1, val:"D1:BULL · H4:NEUTRAL · H1:BEAR"},
+        {key:"mtf", pts:1, val:"1H:BULL · 15M:NEUTRAL · 5M:BEAR"},
         {key:"vwap", pts:-1, val:"44135.00"}
       ]}
     }
@@ -4683,7 +5110,7 @@ const PR_UI = {
       us10y:'بازده اوراق ۱۰ ساله (US10Y)',
       vix:'شاخص ترس بازار (VIX)',
       cot:'گزارش پول هوشمند (CFTC COT)',
-      mtf:'هم‌جهتی تایم‌فریم‌ها (D1 / H4 / H1)',
+      mtf:'ساختار تایم‌فریم‌ها (1H / 15M / 5M · Sniper)',
       vwap:'موقعیت قیمت نسبت به VWAP'
     },
     macroHints: {
@@ -4742,7 +5169,7 @@ const PR_UI = {
       us10y:'10Y Treasury Yield (US10Y)',
       vix:'CBOE Volatility Index (VIX)',
       cot:'Smart Money (CFTC COT)',
-      mtf:'MTF Alignment (D1 / H4 / H1)',
+      mtf:'MTF Structure (1H / 15M / 5M · Sniper)',
       vwap:'Price vs Intraday VWAP'
     },
     macroHints: {
@@ -4847,6 +5274,54 @@ function jsTrend(cs){
   if(last < e20 && last < e50) return 'BEAR';
   return 'NEUTRAL';
 }
+
+/* ===== Sniper 2L Pro + M9 Non-Repainting Fractal Structure (len=5) ===== */
+function jsResampleSec(cs, sec){
+  if(!cs || !cs.length) return [];
+  const map = new Map();
+  for(const c of cs){
+    const b = Math.floor(c.t / sec) * sec;
+    if(!map.has(b)) map.set(b, {t:b, o:c.o, h:c.h, l:c.l, c:c.c, v:c.v});
+    else{
+      const x = map.get(b);
+      x.h = Math.max(x.h, c.h);
+      x.l = Math.min(x.l, c.l);
+      x.c = c.c;
+      x.v += c.v;
+    }
+  }
+  return [...map.keys()].sort((a,b) => a - b).map(k => map.get(k));
+}
+function jsSniperStruct(cs, len){
+  len = len || 5;
+  if(!cs || cs.length < len * 2 + 3) return {dir:'NEUTRAL', flip:null, sh:null, sl:null};
+  let dir = 0, sh = null, sl = null, shBrk = false, slBrk = false;
+  // Exact non-repainting [1] confirmed bar semantics from Sniper_2L_Pro_M9.pine
+  const lastIdx = cs.length - 2;
+  for(let i = 0; i <= lastIdx; i++){
+    if(i >= len * 2){
+      const p = i - len;
+      const pH = cs[p].h, pL = cs[p].l;
+      let isPH = true, isPL = true;
+      for(let k = 1; k <= len; k++){
+        if(cs[p - k].h > pH || cs[p + k].h >= pH) isPH = false;
+        if(cs[p - k].l < pL || cs[p + k].l <= pL) isPL = false;
+        if(!isPH && !isPL) break;
+      }
+      if(isPH){ sh = pH; shBrk = false; }
+      if(isPL){ sl = pL; slBrk = false; }
+    }
+    const cl = cs[i].c;
+    if(sh !== null && !shBrk && cl > sh){ shBrk = true; dir = 1; }
+    if(sl !== null && !slBrk && cl < sl){ slBrk = true; dir = -1; }
+  }
+  const flip = (dir === -1 && !shBrk) ? sh : ((dir === 1 && !slBrk) ? sl : null);
+  return {
+    dir: dir === 1 ? 'BULL' : (dir === -1 ? 'BEAR' : 'NEUTRAL'),
+    flip, sh, sl
+  };
+}
+
 function jsResample4h(cs1h){
   if(!cs1h || !cs1h.length) return [];
   const map = new Map();
@@ -4965,11 +5440,14 @@ function jsScoreAsset(assetKey, tech, macro, cot){
     factors.push({key:'cot', pts, val:'Net ' + (cot.net>=0?'+':'') + cot.net.toLocaleString('en-US') + ' (WoW ' + (cot.wow>=0?'+':'') + cot.wow.toLocaleString('en-US') + ')'});
   }
 
-  const d1p = tech.d1 === 'BULL' ? 2 : (tech.d1 === 'BEAR' ? -2 : 0);
-  const h4p = tech.h4 === 'BULL' ? 1 : (tech.h4 === 'BEAR' ? -1 : 0);
-  const h1p = tech.h1 === 'BULL' ? 1 : (tech.h1 === 'BEAR' ? -1 : 0);
-  score += d1p + h4p + h1p;
-  factors.push({key:'mtf', pts: d1p+h4p+h1p, val:'D1:' + tech.d1 + ' · H4:' + tech.h4 + ' · H1:' + tech.h1});
+  const s1h = tech.h1 || 'NEUTRAL';
+  const s15 = tech.m15 || tech.h4 || 'NEUTRAL';
+  const s5  = tech.m5  || tech.h1 || 'NEUTRAL';
+  const p1h = s1h === 'BULL' ? 2 : (s1h === 'BEAR' ? -2 : 0);
+  const p15 = s15 === 'BULL' ? 1 : (s15 === 'BEAR' ? -1 : 0);
+  const p5  = s5  === 'BULL' ? 1 : (s5  === 'BEAR' ? -1 : 0);
+  score += p1h + p15 + p5;
+  factors.push({key:'mtf', pts: p1h+p15+p5, val:'1H:' + s1h + ' · 15M:' + s15 + ' · 5M:' + s5});
 
   if(tech.vwap && tech.price){
     const vp = tech.price > tech.vwap ? 1 : (tech.price < tech.vwap ? -1 : 0);
@@ -4998,16 +5476,20 @@ async function refreshRadarLive(forceAsset){
     const prevAssets = base.assets || {};
     const prevMacro = base.macro || {};
 
-    // با Cloudflare Worker اختصاصی، هر ۴ شاخص کلان + هر ۴ نماد اصلی زیر ۱ ثانیه موازی آپدیت می‌شوند
-    const [dxyC, tnxC, vixC, tipC, xauM, eurM, nqM, ymM] = await Promise.all([
+    // با Cloudflare Worker اختصاصی، شاخص‌های کلان + کندل‌های زنده 1H و 5M (و 15M) برای ساختار Sniper 2L زیر ۱ ثانیه آپدیت می‌شوند
+    const [dxyC, tnxC, vixC, tipC, xau5, eur5, nq5, ym5, xau1h, eur1h, nq1h, ym1h] = await Promise.all([
       fetchYahooLive('DX-Y.NYB', '1d', '1mo'),
       fetchYahooLive('^TNX', '1d', '1mo'),
       fetchYahooLive('^VIX', '1d', '1mo'),
       fetchYahooLive('TIP', '1d', '1mo'),
-      fetchYahooLive('GC=F', '15m', '5d'),
-      fetchYahooLive('EURUSD=X', '15m', '5d'),
-      fetchYahooLive('NQ=F', '15m', '5d'),
-      fetchYahooLive('YM=F', '15m', '5d')
+      fetchYahooLive('GC=F', '5m', '5d'),
+      fetchYahooLive('EURUSD=X', '5m', '5d'),
+      fetchYahooLive('NQ=F', '5m', '5d'),
+      fetchYahooLive('YM=F', '5m', '5d'),
+      fetchYahooLive('GC=F', '1h', '1mo'),
+      fetchYahooLive('EURUSD=X', '1h', '1mo'),
+      fetchYahooLive('NQ=F', '1h', '1mo'),
+      fetchYahooLive('YM=F', '1h', '1mo')
     ]);
 
     const macro = Object.assign({}, prevMacro);
@@ -5021,24 +5503,31 @@ async function refreshRadarLive(forceAsset){
     }
 
     const pairs = [
-      ['XAUUSD', 'GC=F', 2, xauM],
-      ['EURUSD', 'EURUSD=X', 4, eurM],
-      ['US100', 'NQ=F', 2, nqM],
-      ['US30', 'YM=F', 2, ymM]
+      ['XAUUSD', 'GC=F', 2, xau5, xau1h],
+      ['EURUSD', 'EURUSD=X', 4, eur5, eur1h],
+      ['US100', 'NQ=F', 2, nq5, nq1h],
+      ['US30', 'YM=F', 2, ym5, ym1h]
     ];
     const newAssets = Object.assign({}, prevAssets);
     let okCount = 0;
 
-    for(const [key, sym, dec, m15] of pairs){
+    for(const [key, sym, dec, c5, c1h] of pairs){
       const curObj = prevAssets[key];
-      if(!m15 || !m15.candles || m15.candles.length < 4 || !curObj) continue;
-      const cs = m15.candles;
-      const lastC = cs[cs.length - 1];
+      if(!c5 || !c5.candles || c5.candles.length < 15 || !curObj) continue;
+      const cs5 = c5.candles;
+      const cs15 = jsResampleSec(cs5, 900);
+      const cs1h = (c1h && c1h.candles && c1h.candles.length >= 15) ? c1h.candles : jsResampleSec(cs5, 3600);
+
+      const st1h = jsSniperStruct(cs1h, 5);
+      const st15 = jsSniperStruct(cs15, 5);
+      const st5  = jsSniperStruct(cs5, 5);
+
+      const lastC = cs5[cs5.length - 1];
       const lastDt = new Date(lastC.t * 1000);
       const dKey = d => d.getUTCFullYear() + '-' + d.getUTCMonth() + '-' + d.getUTCDate();
       const todayKey = dKey(lastDt);
-      const todayCs = cs.filter(c => dKey(new Date(c.t * 1000)) === todayKey);
-      const activeCs = todayCs.length ? todayCs : cs.slice(-16);
+      const todayCs = cs5.filter(c => dKey(new Date(c.t * 1000)) === todayKey);
+      const activeCs = todayCs.length ? todayCs : cs5.slice(-48);
 
       const price = jsRound(lastC.c, dec);
       const pdc = curObj.tech.pdc || price;
@@ -5049,11 +5538,28 @@ async function refreshRadarLive(forceAsset){
       const todayRange = jsRound(todayHigh - todayLow, dec);
       const adr14 = curObj.tech.adr14 || todayRange || 1;
       const adrUsedPct = adr14 > 0 ? jsRound((todayRange / adr14) * 100, 1) : 0;
-      const lvls = jsIntradayLevels(cs, dec);
+      const lvls = jsIntradayLevels(cs15.length ? cs15 : cs5, dec);
+      const rsiLive = cs15.length >= 16 ? jsRsi(cs15.map(x => x.c), 14) : curObj.tech.rsi14;
+      const cl5 = cs5.map(x => x.c);
+      let emaStack = 'NEUTRAL';
+      if(cl5.length >= 50){
+        const e21 = jsEma(cl5, 21).slice(-1)[0];
+        const e50 = jsEma(cl5, 50).slice(-1)[0];
+        emaStack = e21 > e50 ? 'BULL' : (e21 < e50 ? 'BEAR' : 'NEUTRAL');
+      }
 
       const tech = Object.assign({}, curObj.tech, {
         price, change: chg, changePct: chgPct,
         todayHigh, todayLow, todayRange, adrUsedPct,
+        rsi14: rsiLive,
+        h1: st1h.dir,
+        m15: st15.dir,
+        m5: st5.dir,
+        h1Flip: st1h.flip !== null ? jsRound(st1h.flip, dec) : null,
+        m15Flip: st15.flip !== null ? jsRound(st15.flip, dec) : null,
+        m5Flip: st5.flip !== null ? jsRound(st5.flip, dec) : null,
+        emaStack,
+        structEngine: 'Sniper 2L (Piv5)',
         asiaHigh: lvls.asiaHigh !== null ? lvls.asiaHigh : curObj.tech.asiaHigh,
         asiaLow: lvls.asiaLow !== null ? lvls.asiaLow : curObj.tech.asiaLow,
         vwap: lvls.vwap !== null ? lvls.vwap : curObj.tech.vwap
@@ -5245,31 +5751,32 @@ function evaluateTradeAdvisor(cur, macro, risk){
   }
 
   // ۴) ساختار تایم‌فریم‌ها + تشخیص پولبک + VWAP
-  const allBull = t.d1 === 'BULL' && t.h4 === 'BULL' && t.h1 === 'BULL';
-  const allBear = t.d1 === 'BEAR' && t.h4 === 'BEAR' && t.h1 === 'BEAR';
-  const htfBullPullback = t.d1 === 'BULL' && (t.h4 === 'BULL' || t.h4 === 'NEUTRAL') && t.h1 !== 'BULL';
-  const htfBearPullback = t.d1 === 'BEAR' && (t.h4 === 'BEAR' || t.h4 === 'NEUTRAL') && t.h1 !== 'BEAR';
+  const d1h = t.h1 || 'NEUTRAL', d15 = t.m15 || t.h4 || 'NEUTRAL', d5 = t.m5 || t.h1 || 'NEUTRAL';
+  const allBull = d1h === 'BULL' && d15 === 'BULL' && d5 === 'BULL';
+  const allBear = d1h === 'BEAR' && d15 === 'BEAR' && d5 === 'BEAR';
+  const htfBullPullback = d1h === 'BULL' && (d15 === 'BULL' || d15 === 'NEUTRAL') && d5 !== 'BULL';
+  const htfBearPullback = d1h === 'BEAR' && (d15 === 'BEAR' || d15 === 'NEUTRAL') && d5 !== 'BEAR';
   let techSt = 'warn', techTag = fa ? 'نامنظم ⚠' : 'Choppy ⚠', techDesc = '';
 
   if(allBull){
     techSt = 'ok'; techTag = fa ? 'یکدست صعودی ✓' : 'Aligned Bull ✓';
-    techDesc = fa ? ('هر سه تایم‌فریم D1، H4 و H1 صعودی‌اند' + (t.vwap && t.price >= t.vwap ? ' و قیمت بالای VWAP معامله می‌شود.' : ' (قیمت نزدیک/زیر VWAP — موقعیت پولبک خرید).'))
-                  : ('D1, H4, and H1 are all bullish' + (t.vwap && t.price >= t.vwap ? ' with price holding above VWAP.' : ' (price near/below VWAP — pullback buy zone).'));
+    techDesc = fa ? ('هر سه ساختار 1H، 15M و 5M صعودی‌اند' + (t.vwap && t.price >= t.vwap ? ' و قیمت بالای VWAP معامله می‌شود.' : ' (قیمت زیر VWAP — موقعیت پولبک خرید).'))
+                  : ('1H, 15M, and 5M Sniper structure are all bullish' + (t.vwap && t.price >= t.vwap ? ' with price holding above VWAP.' : ' (price below VWAP — pullback buy zone).'));
   }else if(allBear){
     techSt = 'ok'; techTag = fa ? 'یکدست نزولی ✓' : 'Aligned Bear ✓';
-    techDesc = fa ? ('هر سه تایم‌فریم D1، H4 و H1 نزولی‌اند' + (t.vwap && t.price <= t.vwap ? ' و قیمت زیر VWAP قرار دارد.' : ' (قیمت بالای VWAP — موقعیت پولبک فروش).'))
-                  : ('D1, H4, and H1 are all bearish' + (t.vwap && t.price <= t.vwap ? ' with price below VWAP.' : ' (price above VWAP — pullback sell zone).'));
+    techDesc = fa ? ('هر سه ساختار 1H، 15M و 5M نزولی‌اند' + (t.vwap && t.price <= t.vwap ? ' و قیمت زیر VWAP قرار دارد.' : ' (قیمت بالای VWAP — موقعیت پولبک فروش).'))
+                  : ('1H, 15M, and 5M Sniper structure are all bearish' + (t.vwap && t.price <= t.vwap ? ' with price below VWAP.' : ' (price above VWAP — pullback sell zone).'));
   }else if(htfBullPullback){
-    techSt = 'warn'; techTag = fa ? 'پولبک صعودی 🟡' : 'Bull Pullback 🟡';
-    techDesc = fa ? 'روند روزانه صعودی است اما H1 در حال اصلاح است؛ عجله نکن و منتظر برگشت از VWAP یا کف آسیا باش.'
-                  : 'Daily trend is bullish while H1 is pulling back; wait for bounce confirmation near VWAP or Asia Low.';
+    techSt = 'warn'; techTag = fa ? 'پولبک 5M صعودی 🟡' : '5M Bull Pullback 🟡';
+    techDesc = fa ? 'ساختار 1H/15M صعودی است اما 5M در حال اصلاح است؛ منتظر برگشت 5M یا واکنش به VWAP باش.'
+                  : '1H/15M structure is bullish while 5M is pulling back; wait for 5M flip or VWAP bounce.';
   }else if(htfBearPullback){
-    techSt = 'warn'; techTag = fa ? 'پولبک نزولی 🟡' : 'Bear Pullback 🟡';
-    techDesc = fa ? 'روند روزانه نزولی است اما H1 اصلاح صعودی دارد؛ صبر کن در برخورد به مقاومت VWAP یا سقف آسیا فروش بگیری.'
-                  : 'Daily trend is bearish while H1 bounces; wait for rejection near VWAP or Asia High for shorts.';
+    techSt = 'warn'; techTag = fa ? 'پولبک 5M نزولی 🟡' : '5M Bear Pullback 🟡';
+    techDesc = fa ? 'ساختار 1H/15M نزولی است اما 5M اصلاح صعودی دارد؛ منتظر برگشت 5M یا واکنش به VWAP باش.'
+                  : '1H/15M structure is bearish while 5M bounces; wait for 5M flip or VWAP rejection.';
   }else{
-    techDesc = fa ? 'تایم‌فریم‌های D1، H4 و H1 هم‌سو نیستند؛ احتمال نوسان دوطرفه و شکار استاپ بالاست.'
-                  : 'D1, H4, and H1 are misaligned; high probability of two-way chop.';
+    techDesc = fa ? 'ساختار 1H، 15M و 5M هم‌سو نیستند؛ احتمال نوسان دوطرفه و شکار استاپ بالاست.'
+                  : '1H, 15M, and 5M structure are misaligned; high probability of chop and stop hunts.';
   }
 
   // ۵) بررسی سوخت روزانه (ADR-14) و پول هوشمند (COT)
@@ -5475,13 +5982,19 @@ function renderProRadar(){
   const adrCol = adrPct >= 85 ? 'var(--hi)' : (adrPct >= 65 ? 'var(--md)' : 'var(--up)');
 
   html += '<div class="pr-panel">'+
-    '<div class="pr-sec-head" style="margin-top:0"><h3>'+esc(P.mtfTitle)+'</h3><span>RSI(14): '+locNum(t.rsi14)+'</span></div>'+
-    '<div class="mtf-row">'+
-      '<div class="mtf-box"><div class="mtf-tf">D1</div><div class="mtf-dir '+dirCls(t.d1)+'">'+esc(P.dirTxt[t.d1]||t.d1)+'</div></div>'+
-      '<div class="mtf-box"><div class="mtf-tf">H4</div><div class="mtf-dir '+dirCls(t.h4)+'">'+esc(P.dirTxt[t.h4]||t.h4)+'</div></div>'+
-      '<div class="mtf-box"><div class="mtf-tf">H1</div><div class="mtf-dir '+dirCls(t.h1)+'">'+esc(P.dirTxt[t.h1]||t.h1)+'</div></div>'+
-      '<div class="mtf-box"><div class="mtf-tf">VWAP</div><div class="mtf-dir '+(t.vwap && t.price>=t.vwap?'pr-bull':'pr-bear')+'">'+(t.vwap ? (t.price>=t.vwap ? (S.lang==='fa'?'بالای VWAP ▲':'Above ▲') : (S.lang==='fa'?'زیر VWAP ▼':'Below ▼')) : '–')+'</div></div>'+
-    '</div>'+
+    '<div class="pr-sec-head" style="margin-top:0"><h3>'+esc(P.mtfTitle)+'</h3><div class="mtf-meta">'+(t.emaStack ? '<span class="ema-pill '+dirCls(t.emaStack)+'">'+(t.emaStack==='BULL'?'EMA 21&gt;50 ▲':(t.emaStack==='BEAR'?'EMA 21&lt;50 ▼':'EMA 21=50'))+'</span>' : '')+'<span>RSI(14): '+locNum(t.rsi14)+'</span></div></div>'+
+    (function(){
+      const d1h = t.h1 || 'NEUTRAL';
+      const d15 = t.m15 || t.h4 || 'NEUTRAL';
+      const d5  = t.m5  || t.h1 || 'NEUTRAL';
+      const flp = v => v ? '<div class="mtf-flip">⇄ '+fmtPrice(v, dec)+'</div>' : '';
+      return '<div class="mtf-row">'+
+        '<div class="mtf-box"><div class="mtf-tf">1H</div><div class="mtf-dir '+dirCls(d1h)+'">'+esc(P.dirTxt[d1h]||d1h)+'</div>'+flp(t.h1Flip)+'</div>'+
+        '<div class="mtf-box"><div class="mtf-tf">15M</div><div class="mtf-dir '+dirCls(d15)+'">'+esc(P.dirTxt[d15]||d15)+'</div>'+flp(t.m15Flip)+'</div>'+
+        '<div class="mtf-box"><div class="mtf-tf">5M</div><div class="mtf-dir '+dirCls(d5)+'">'+esc(P.dirTxt[d5]||d5)+'</div>'+flp(t.m5Flip)+'</div>'+
+        '<div class="mtf-box"><div class="mtf-tf">VWAP</div><div class="mtf-dir '+(t.vwap && t.price>=t.vwap?'pr-bull':'pr-bear')+'">'+(t.vwap ? (t.price>=t.vwap ? (S.lang==='fa'?'بالا ▲':'Above ▲') : (S.lang==='fa'?'پایین ▼':'Below ▼')) : '–')+'</div>'+(t.vwap ? '<div class="mtf-flip">'+fmtPrice(t.vwap, dec)+'</div>' : '')+'</div>'+
+      '</div>';
+    })()+
     '<div class="adr-box">'+
       '<div class="adr-head"><span>'+esc(P.adrFuel)+'</span><span style="font-family:var(--num-font);color:'+adrCol+'">'+locNum(t.adrUsedPct)+'%</span></div>'+
       '<div class="adr-bar"><div class="adr-fill" style="width:'+adrPct+'%;background:'+adrCol+'"></div></div>'+
@@ -5518,8 +6031,8 @@ function renderProRadar(){
     '</div>';
   }
 
-  html += '<div class="pr-panel">'+
-    '<div class="pr-sec-head" style="margin-top:0"><h3>'+esc(P.factorsTitle)+'</h3><span>'+fmtSigned(b.score,0)+'</span></div>'+
+  html += '<details class="pr-panel pr-details">'+
+    '<summary><span class="det-ttl">'+esc(P.factorsTitle)+'</span><span class="det-right"><span>'+fmtSigned(b.score,0)+'</span><span class="det-chev">▾</span></span></summary>'+
     '<div class="factor-list">';
   for(const f of (b.factors || [])){
     const fCls = f.pts > 0 ? 'pos' : (f.pts < 0 ? 'neg' : 'zero');
@@ -5528,7 +6041,7 @@ function renderProRadar(){
       '<span class="factor-pts '+fCls+'">'+fmtSigned(f.pts,0)+'</span>'+
     '</div>';
   }
-  html += '</div></div>';
+  html += '</div></details>';
 
   html += evaluateTradeAdvisor(cur, macro, risk);
 
