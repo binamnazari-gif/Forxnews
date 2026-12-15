@@ -194,12 +194,12 @@ jobs:
               return "NEUTRAL"
 
 
-          def resample_4h(candles_1h):
-              if not candles_1h:
+          def resample_sec(candles, sec):
+              if not candles:
                   return []
               buckets = {}
-              for c in candles_1h:
-                  b = (c["t"] // 14400) * 14400
+              for c in candles:
+                  b = (c["t"] // sec) * sec
                   if b not in buckets:
                       buckets[b] = {"t": b, "o": c["o"], "h": c["h"], "l": c["l"], "c": c["c"], "v": c["v"]}
                   else:
@@ -209,6 +209,49 @@ jobs:
                       x["c"] = c["c"]
                       x["v"] += c["v"]
               return [buckets[k] for k in sorted(buckets.keys())]
+
+
+          def sniper_struct(candles, length=5):
+              if not candles or len(candles) < length * 2 + 3:
+                  return {"dir": "NEUTRAL", "flip": None}
+              direction = 0
+              sh = None
+              sl = None
+              sh_brk = False
+              sl_brk = False
+              last_idx = len(candles) - 2
+              for i in range(last_idx + 1):
+                  if i >= length * 2:
+                      p = i - length
+                      ph = candles[p]["h"]
+                      pl = candles[p]["l"]
+                      is_ph = True
+                      is_pl = True
+                      for k in range(1, length + 1):
+                          if candles[p - k]["h"] > ph or candles[p + k]["h"] >= ph:
+                              is_ph = False
+                          if candles[p - k]["l"] < pl or candles[p + k]["l"] <= pl:
+                              is_pl = False
+                          if not is_ph and not is_pl:
+                              break
+                      if is_ph:
+                          sh = ph
+                          sh_brk = False
+                      if is_pl:
+                          sl = pl
+                          sl_brk = False
+                  cl = candles[i]["c"]
+                  if sh is not None and not sh_brk and cl > sh:
+                      sh_brk = True
+                      direction = 1
+                  if sl is not None and not sl_brk and cl < sl:
+                      sl_brk = True
+                      direction = -1
+              flip = sh if (direction == -1 and not sh_brk) else (sl if (direction == 1 and not sl_brk) else None)
+              return {
+                  "dir": "BULL" if direction == 1 else ("BEAR" if direction == -1 else "NEUTRAL"),
+                  "flip": flip,
+              }
 
 
           def calc_intraday_levels(candles_1h, dec=2):
@@ -512,11 +555,14 @@ jobs:
                   score += pts
                   factors.append({"key": "cot", "pts": pts, "val": f"Net {cot['net']:+,} (WoW {cot['wow']:+,})"})
 
-              d1_pts = 2 if tech["d1"] == "BULL" else (-2 if tech["d1"] == "BEAR" else 0)
-              h4_pts = 1 if tech["h4"] == "BULL" else (-1 if tech["h4"] == "BEAR" else 0)
-              h1_pts = 1 if tech["h1"] == "BULL" else (-1 if tech["h1"] == "BEAR" else 0)
-              score += d1_pts + h4_pts + h1_pts
-              factors.append({"key": "mtf", "pts": d1_pts + h4_pts + h1_pts, "val": f"D1:{tech['d1']} · H4:{tech['h4']} · H1:{tech['h1']}"})
+              s1h = tech.get("h1", "NEUTRAL")
+              s15 = tech.get("m15", "NEUTRAL")
+              s5 = tech.get("m5", "NEUTRAL")
+              p1h = 2 if s1h == "BULL" else (-2 if s1h == "BEAR" else 0)
+              p15 = 1 if s15 == "BULL" else (-1 if s15 == "BEAR" else 0)
+              p5 = 1 if s5 == "BULL" else (-1 if s5 == "BEAR" else 0)
+              score += p1h + p15 + p5
+              factors.append({"key": "mtf", "pts": p1h + p15 + p5, "val": f"1H:{s1h} · 15M:{s15} · 5M:{s5}"})
 
               if tech.get("vwap") and tech.get("price"):
                   v_pts = 1 if tech["price"] > tech["vwap"] else (-1 if tech["price"] < tech["vwap"] else 0)
@@ -541,18 +587,29 @@ jobs:
           def build_asset(asset_key, symbols, macro, cot_map, dec=2):
               daily = fetch_yahoo_chart(symbols, "1d", "6mo")
               hourly = fetch_yahoo_chart(symbols, "1h", "1mo")
-              m15 = fetch_yahoo_chart(symbols, "15m", "5d")
+              m5_ch = fetch_yahoo_chart(symbols, "5m", "5d")
               if not daily:
                   return None
 
               dc = daily["candles"]
-              hc = hourly["candles"] if hourly else []
-              mc = m15["candles"] if m15 else hc
-              c4h = resample_4h(hc)
+              c5 = m5_ch["candles"] if m5_ch else []
+              c15 = resample_sec(c5, 900) if c5 else []
+              hc = hourly["candles"] if hourly else resample_sec(c5, 3600)
+              mc = c15 if c15 else (c5 if c5 else hc)
+
+              st1h = sniper_struct(hc, 5)
+              st15 = sniper_struct(c15, 5)
+              st5 = sniper_struct(c5, 5)
+              cl5 = [c["c"] for c in c5]
+              ema_stack = "NEUTRAL"
+              if len(cl5) >= 50:
+                  e21 = calc_ema(cl5, 21)[-1]
+                  e50 = calc_ema(cl5, 50)[-1]
+                  ema_stack = "BULL" if e21 > e50 else ("BEAR" if e21 < e50 else "NEUTRAL")
 
               cur = dc[-1]
               prev = dc[-2] if len(dc) >= 2 else cur
-              price = round(mc[-1]["c"] if mc else cur["c"], dec)
+              price = round(c5[-1]["c"] if c5 else (mc[-1]["c"] if mc else cur["c"]), dec)
               chg = round(price - prev["c"], dec)
               chg_pct = round((chg / prev["c"]) * 100.0, 2) if prev["c"] else 0.0
 
@@ -566,10 +623,15 @@ jobs:
                   "price": price,
                   "change": chg,
                   "changePct": chg_pct,
-                  "d1": detect_trend(dc),
-                  "h4": detect_trend(c4h) if len(c4h) >= 15 else detect_trend(dc),
-                  "h1": detect_trend(hc) if len(hc) >= 15 else detect_trend(dc),
-                  "rsi14": calc_rsi([c["c"] for c in (hc if len(hc) >= 20 else dc)], 14),
+                  "h1": st1h["dir"],
+                  "m15": st15["dir"],
+                  "m5": st5["dir"],
+                  "h1Flip": round(st1h["flip"], dec) if st1h["flip"] is not None else None,
+                  "m15Flip": round(st15["flip"], dec) if st15["flip"] is not None else None,
+                  "m5Flip": round(st5["flip"], dec) if st5["flip"] is not None else None,
+                  "emaStack": ema_stack,
+                  "structEngine": "Sniper 2L (Piv5)",
+                  "rsi14": calc_rsi([c["c"] for c in (c15 if len(c15) >= 20 else (hc if len(hc) >= 20 else dc))], 14),
                   "pdh": round(prev["h"], dec),
                   "pdl": round(prev["l"], dec),
                   "pdc": round(prev["c"], dec),
