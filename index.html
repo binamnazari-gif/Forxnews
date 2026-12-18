@@ -2995,7 +2995,7 @@ html[dir="ltr"] table.cal tr.is-next td:first-child{
 .credit{padding:2px 8px 14px}
 
 
-/* ========== v5.6 Ultra-Compact Terminal Density ========== */
+/* ========== v5.8 Ultra-Compact Terminal Density ========== */
 .wrap{padding:6px 8px 18px}
 header{padding:6px 8px;gap:5px}
 .mode-switch{padding:3px;gap:4px;margin:0 0 7px;border-radius:10px}
@@ -3078,7 +3078,7 @@ header{padding:6px 8px;gap:5px}
 .cal-wrap{border-radius:10px}
 
 
-/* ========== v5.6 Accordion & EMA 21/50 Pill ========== */
+/* ========== v5.8 Accordion & EMA 21/50 Pill ========== */
 .mtf-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .ema-pill{font-family:var(--mono);font-size:9.5px;font-weight:800;padding:1.5px 6px;border-radius:5px;direction:ltr;white-space:nowrap}
 .ema-pill.pr-bull{background:var(--up-bg);color:var(--up);border:1px solid rgba(8,153,129,.35)}
@@ -3103,6 +3103,35 @@ details.pr-details > summary .det-chev{display:inline-block;transition:transform
 details.pr-details[open] > summary .det-chev{transform:rotate(180deg)}
 details.pr-details[open] > summary{border-bottom:1px solid var(--border-soft)}
 details.pr-details .factor-list{padding:7px 10px 9px}
+
+
+/* ========== v5.8 Live Actual & Price Reaction Badges ========== */
+.rx-strip{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:3px}
+.rx-pill{
+  display:inline-flex;align-items:center;gap:3px;
+  font-family:var(--num-font);font-size:10px;font-weight:800;
+  padding:1px 5px;border-radius:4px;direction:ltr;white-space:nowrap;
+  background:var(--surface-2);border:1px solid var(--border-soft);color:var(--text-sec);
+}
+.rx-pill.up{background:var(--up-bg);color:var(--up);border-color:rgba(8,153,129,.35)}
+.rx-pill.down{background:var(--down-bg);color:var(--down);border-color:rgba(242,54,69,.35)}
+.rx-lbl{font-family:inherit;font-size:9.5px;font-weight:700;color:var(--text-muted);margin-inline-end:2px}
+.rx-box{
+  margin-top:8px;padding:7px 9px;border-radius:8px;
+  background:var(--surface-2);border:1px solid var(--border);
+}
+.rx-box-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;font-size:11px;font-weight:800;color:var(--text)}
+.rx-box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:5px}
+.rx-item{padding:5px 7px;border-radius:6px;background:var(--surface);border:1px solid var(--border-soft);display:flex;flex-direction:column;gap:2px}
+.rx-item-top{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:10.5px;font-weight:800;direction:ltr}
+.rx-item-sub{font-family:var(--num-font);font-size:9.5px;color:var(--text-muted);direction:ltr;text-align:start}
+.numtd.up{color:var(--up) !important;font-weight:800}
+.numtd.down{color:var(--down) !important;font-weight:800}
+
+
+/* ========== v5.8 Bearish Confirmation Red Accent ========== */
+.adv-row.st-bear{border-inline-start:3.5px solid var(--down)}
+.adv-row.st-bear .adv-tag{background:var(--down-bg);color:var(--down)}
 
 </style>
 </head>
@@ -3228,7 +3257,7 @@ details.pr-details .factor-list{padding:7px 10px 9px}
   <div id="list"><div class="state">در حال گرفتن تقویم هفته…</div></div>
   </div>
   <p class="note"><span id="noteBase"></span><span id="upd"></span></p>
-  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۵.۶</span></p>
+  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۵.۸</span></p>
 </div>
 
 <div class="alert-toast" id="alertToast" hidden>
@@ -3580,7 +3609,7 @@ const UI = {
     noteBase: '',
     creditLbl: 'طراحی و توسعه:',
     creditName: 'علی نظری',
-    verTag: 'نسخه ۵.۶',
+    verTag: 'نسخه ۵.۸',
     alertTitle: 'هشدار خبر مهم (High)',
     alertOn: 'فعال',
     alertOff: 'خاموش',
@@ -3673,7 +3702,7 @@ const UI = {
     noteBase: '',
     creditLbl: 'Designed & Developed by',
     creditName: 'Ali Nazari',
-    verTag: 'v5.6',
+    verTag: 'v5.8',
     alertTitle: 'High-Impact News Alert',
     alertOn: 'Active',
     alertOff: 'Off',
@@ -3860,7 +3889,7 @@ function valsHTML(e){
   const out = [], L = UI[S.lang];
   if(e.actual){
     const f = num(e.forecast), a = num(e.actual);
-    const cls = (!isNaN(f) && !isNaN(a)) ? (a > f ? ' up' : a < f ? ' down' : '') : '';
+    const inv = typeof isInverseMetric === 'function' && isInverseMetric(e.title); const cls = (!isNaN(f) && !isNaN(a) && a !== f) ? ((inv ? a < f : a > f) ? ' up' : ' down') : '';
     out.push('<span class="val-pill'+cls+'">'+L.actual+' <b>'+esc(locNum(e.actual))+'</b></span>');
   }
   if(e.forecast) out.push('<span class="val-pill">'+L.forecast+' <b>'+esc(locNum(e.forecast))+'</b></span>');
@@ -4566,7 +4595,7 @@ function renderCards(){
       '</div>'+
       '<div class="fa">'+(isNextC ? '<span class="next-row-tag">'+(S.lang==='fa'?'خبر بعدی':'NEXT')+'</span>' : '')+esc(titleMain)+'</div>'+
       whyTxt+
-      valsHTML(e)+'</div>'+
+      valsHTML(e)+(diff < -60000 ? reactionStripHTML(e) : '')+'</div>'+
       (open ? '<div class="body">'+bodyHTML(e, info)+'</div>' : '')+'</button>';
   }
   list.innerHTML = html;
@@ -4611,7 +4640,7 @@ function renderTable(){
       let cls = '';
       if(e.actual){
         const f = num(e.forecast), a = num(e.actual);
-        if(!isNaN(f) && !isNaN(a)) cls = a > f ? ' up' : a < f ? ' down' : '';
+        if(!isNaN(f) && !isNaN(a) && a !== f){ const inv = isInverseMetric(e.title); cls = (inv ? a < f : a > f) ? ' up' : ' down'; }
       }
       actTd = '<td class="numtd'+cls+'">'+esc(e.actual ? locNum(e.actual) : '–')+'</td>';
     }
@@ -4626,7 +4655,7 @@ function renderTable(){
       '<td class="ttd">'+pastMark+fmtTime(d)+'</td>'+
       '<td class="curtd"><i>'+(FLAG[e.country] || '')+'</i>'+esc(e.country)+'</td>'+
       '<td>'+bullsHTML(e.impact, true)+'</td>'+
-      '<td class="evt">'+nextPill+esc(titleMain)+'<span class="chev-t">▾</span>'+subEn+'</td>'+
+      '<td class="evt">'+nextPill+esc(titleMain)+'<span class="chev-t">▾</span>'+subEn+(isPast ? reactionStripHTML(e) : '')+'</td>'+
       '<td class="numtd">'+esc(e.previous ? locNum(e.previous) : '–')+'</td>'+
       '<td class="numtd">'+esc(e.forecast ? locNum(e.forecast) : '–')+'</td>'+
       actTd + '</tr>';
@@ -5244,6 +5273,7 @@ function jsEma(vals, period){
   if(!vals.length) return [];
   const k = 2 / (period + 1), out = [vals[0]];
   for(let i = 1; i < vals.length; i++) out.push(vals[i] * k + out[i - 1] * (1 - k));
+  out += reactionDetailHTML(e);
   return out;
 }
 function jsRsi(closes, period){
@@ -5515,6 +5545,7 @@ async function refreshRadarLive(forceAsset){
       const curObj = prevAssets[key];
       if(!c5 || !c5.candles || c5.candles.length < 15 || !curObj) continue;
       const cs5 = c5.candles;
+      PR_LIVE_CANDLES[key] = cs5;
       const cs15 = jsResampleSec(cs5, 900);
       const cs1h = (c1h && c1h.candles && c1h.candles.length >= 15) ? c1h.candles : jsResampleSec(cs5, 3600);
 
@@ -5713,7 +5744,7 @@ function evaluateTradeAdvisor(cur, macro, risk){
       macSt = 'ok'; macTag = fa ? 'حامی خرید ✓' : 'Bullish Macro ✓';
       macDesc = fa ? 'تضعیف دلار (DXY) همراه با افت بازده واقعی ۱۰ ساله، باد موافق اصلی صعود طلاست.' : 'Softer DXY alongside falling 10Y Real Yields creates a strong tailwind for Gold.';
     }else if(goldMacroBear){
-      macSt = 'ok'; macTag = fa ? 'حامی فروش ✓' : 'Bearish Macro ✓';
+      macSt = 'bear'; macTag = fa ? 'حامی فروش ✓' : 'Bearish Macro ✓';
       macDesc = fa ? 'تقویت دلار (DXY) و رشد بازده اوراق، فشار فاندامنتال مستقیم روی طلا وارد می‌کند.' : 'Firmer DXY and rising yields create direct fundamental headwinds for Gold.';
     }else{
       macSt = 'warn'; macTag = fa ? 'تضاد بین‌بازاری ⚠' : 'Divergence ⚠';
@@ -5726,7 +5757,7 @@ function evaluateTradeAdvisor(cur, macro, risk){
       macSt = 'ok'; macTag = fa ? 'حامی خرید ✓' : 'Bullish Macro ✓';
       macDesc = fa ? 'ضعف شاخص دلار (DXY) و آرامش بازده آمریکا مسیر صعودی یورو/دلار را پشتیبانی می‌کند.' : 'Weaker DXY and contained US yields directly support EURUSD upside.';
     }else if(eurBear && us10y.change >= -0.02){
-      macSt = 'ok'; macTag = fa ? 'حامی فروش ✓' : 'Bearish Macro ✓';
+      macSt = 'bear'; macTag = fa ? 'حامی فروش ✓' : 'Bearish Macro ✓';
       macDesc = fa ? 'قدرت شاخص دلار (DXY) و بازده آمریکا فشار نزولی واضحی روی یورو گذاشته است.' : 'Stronger DXY and firm US yields weigh directly on EURUSD.';
     }else{
       macSt = 'warn'; macTag = fa ? 'خنثی ⚠' : 'Mixed ⚠';
@@ -5741,7 +5772,7 @@ function evaluateTradeAdvisor(cur, macro, risk){
       macDesc = fa ? ('شاخص ترس VIX پایین (' + locNum(vix.value) + ') و بازده اوراق تحت کنترل است؛ فضا به نفع خرید شاخص‌هاست.')
                    : ('Low VIX (' + vix.value + ') and calm yields support Risk-On upside for equities.');
     }else if(eqBear){
-      macSt = 'ok'; macTag = fa ? 'ریسک‌گریز (فروش) ✓' : 'Risk-Off ✓';
+      macSt = 'bear'; macTag = fa ? 'ریسک‌گریز (فروش) ✓' : 'Risk-Off ✓';
       macDesc = fa ? ('بالا بودن VIX (' + locNum(vix.value) + ') یا جهش بازده اوراق، فشار فروش روی سهام و شاخص‌ها می‌آورد.')
                    : ('Elevated VIX (' + vix.value + ') or rising yields pressuring equity indices.');
     }else{
@@ -5763,7 +5794,7 @@ function evaluateTradeAdvisor(cur, macro, risk){
     techDesc = fa ? ('هر سه ساختار 1H، 15M و 5M صعودی‌اند' + (t.vwap && t.price >= t.vwap ? ' و قیمت بالای VWAP معامله می‌شود.' : ' (قیمت زیر VWAP — موقعیت پولبک خرید).'))
                   : ('1H, 15M, and 5M Sniper structure are all bullish' + (t.vwap && t.price >= t.vwap ? ' with price holding above VWAP.' : ' (price below VWAP — pullback buy zone).'));
   }else if(allBear){
-    techSt = 'ok'; techTag = fa ? 'یکدست نزولی ✓' : 'Aligned Bear ✓';
+    techSt = 'bear'; techTag = fa ? 'یکدست نزولی ✓' : 'Aligned Bear ✓';
     techDesc = fa ? ('هر سه ساختار 1H، 15M و 5M نزولی‌اند' + (t.vwap && t.price <= t.vwap ? ' و قیمت زیر VWAP قرار دارد.' : ' (قیمت بالای VWAP — موقعیت پولبک فروش).'))
                   : ('1H, 15M, and 5M Sniper structure are all bearish' + (t.vwap && t.price <= t.vwap ? ' with price below VWAP.' : ' (price above VWAP — pullback sell zone).'));
   }else if(htfBullPullback){
@@ -5852,10 +5883,10 @@ function evaluateTradeAdvisor(cur, macro, risk){
     {st:adrSt,  title: fa ? '۴. سوخت نوسان روزانه (ADR-14)' : '4. Daily Range Fuel (ADR-14)', desc:adrDesc, tag:adrTag},
     {st:sessSt, title: fa ? '۵. نقدشوندگی سشن فعلی' : '5. Active Session Liquidity', desc:sessDesc, tag:sessTag}
   ];
-  const okCnt = rows.filter(r => r.st === 'ok').length;
+  const okCnt = rows.filter(r => r.st === 'ok' || r.st === 'bear').length;
   const confTxt = heroCls === 'adv-wait'
     ? (hardBlockNews ? (fa ? 'قفل ایمنی خبر' : 'News Lock') : (fa ? 'عدم هم‌جهتی' : 'No Alignment'))
-    : (fa ? (locNum(okCnt) + ' از ۵ شرط سبز') : (okCnt + '/5 Checks Green'));
+    : (fa ? (locNum(okCnt) + ' از ۵ شرط تایید') : (okCnt + '/5 Confirmed'));
 
   return '<div class="pr-panel">'+
     '<div class="pr-sec-head" style="margin-top:0"><h3>'+(fa ? 'دستیار هوشمند ورود' : 'Auto Trade Advisor')+'</h3><span>'+esc(sym)+'</span></div>'+
@@ -6088,6 +6119,238 @@ applyLang = function(){
   if(mr) mr.textContent = P.modeRadar;
   if(PR_STATE.mode === 'radar') renderProRadar();
 };
+
+/* ===================== v5.8 عدد واقعی زنده (Actual) + واکنش قیمت ===================== */
+const PR_LIVE_CANDLES = {};
+let _tvActualBusy = false;
+let _tvActualAt = 0;
+let _rxCandleBusy = false;
+
+function tvNormTokens(str){
+  if(!str) return [];
+  let s = String(str).toLowerCase()
+    .replace(/m\/m/g, ' mom ').replace(/y\/y/g, ' yoy ').replace(/q\/q/g, ' qoq ')
+    .replace(/non-farm|nonfarm/g, ' non farm ').replace(/unemployment/g, ' unemp ')
+    .replace(/preliminary|prelim/g, ' prelim ').replace(/flash/g, ' flash ')
+    .replace(/final/g, ' final ').replace(/revised/g, ' rev ')
+    .replace(/[^a-z0-9]+/g, ' ').trim();
+  const stop = new Set(['the','of','and','for','in','to','rate','index','change','data','us','eu','uk','de','fr','jp','ca','au','nz','ch']);
+  return s.split(/\s+/).filter(w => w.length >= 2 && !stop.has(w));
+}
+
+function tvFormatActual(tv, refStr){
+  if(tv.actual === null || tv.actual === undefined || tv.actual === '') return '';
+  const raw = Number(tv.actual);
+  if(isNaN(raw)) return String(tv.actual);
+  const unit = (tv.unit || '').trim();
+  const scale = (tv.scale || '').trim();
+  const ref = String(refStr || '').trim();
+  let suffix = '';
+  if(unit === '%' || ref.endsWith('%')) suffix = '%';
+  else if(scale && ['K','M','B','T'].includes(scale.toUpperCase())) suffix = scale.toUpperCase();
+  else if(/[KMBT]$/.test(ref)) suffix = ref.slice(-1);
+
+  let val = raw;
+  // TradingView sometimes returns raw counts (e.g. 215000) when scale is K or ref is 215K
+  if(suffix === 'K' && Math.abs(val) >= 1000) val = val / 1000;
+  else if(suffix === 'M' && Math.abs(val) >= 1e6) val = val / 1e6;
+  else if(suffix === 'B' && Math.abs(val) >= 1e9) val = val / 1e9;
+
+  // Match decimal precision of forecast/previous if available
+  const decMatch = ref.match(/\.(\d+)/);
+  const dec = decMatch ? Math.min(3, decMatch[1].length) : (Math.abs(val) < 10 && val % 1 !== 0 ? 1 : 0);
+  const formatted = Number.isInteger(val) && dec === 0 ? String(val) : val.toFixed(dec).replace(/\.0+$/, dec > 0 ? '.0' : '');
+  return formatted + suffix;
+}
+
+function matchTvEventsToCalendar(ffEvents, tvList){
+  if(!Array.isArray(ffEvents) || !Array.isArray(tvList) || !tvList.length) return 0;
+  const tvValid = tvList.filter(x => x && x.actual !== null && x.actual !== undefined && x.date);
+  if(!tvValid.length) return 0;
+
+  let matched = 0;
+  const usedIds = new Set();
+
+  for(const e of ffEvents){
+    const eMs = new Date(e.date).getTime();
+    if(isNaN(eMs) || eMs > Date.now() + 60000) continue;
+    const cur = (e.country || '').toUpperCase();
+    const cands = tvValid.filter(tv => {
+      if(tv.id && usedIds.has(tv.id)) return false;
+      const tvCur = (tv.currency || '').toUpperCase();
+      if(tvCur && cur && tvCur !== cur) return false;
+      const tvMs = new Date(tv.date).getTime();
+      return !isNaN(tvMs) && Math.abs(tvMs - eMs) <= 5 * 60 * 1000;
+    });
+    if(!cands.length) continue;
+
+    const eToks = tvNormTokens(e.title);
+    const eIsCore = /\bcore\b/i.test(e.title);
+    const eIsMom = /m\/m|mom/i.test(e.title);
+    const eIsYoy = /y\/y|yoy/i.test(e.title);
+
+    let best = null, bestScore = -1;
+    for(const tv of cands){
+      const tvTitle = tv.title || tv.indicator || '';
+      const tvToks = tvNormTokens(tvTitle);
+      let sc = 0;
+      for(const t of eToks){
+        if(tvToks.includes(t)) sc += 3;
+        else if(tvToks.some(x => x.startsWith(t) || t.startsWith(x))) sc += 1.5;
+      }
+      const tvIsCore = /\bcore\b/i.test(tvTitle);
+      if(eIsCore === tvIsCore) sc += 2; else sc -= 4;
+      if(eIsMom && /m\/m|mom/i.test(tvTitle)) sc += 2;
+      if(eIsYoy && /y\/y|yoy/i.test(tvTitle)) sc += 2;
+      if(cands.length === 1 && sc >= 0) sc += 1;
+      if(sc > bestScore){ bestScore = sc; best = tv; }
+    }
+    if(best && (bestScore >= 2 || cands.length === 1)){
+      const formatted = tvFormatActual(best, e.forecast || e.previous || '');
+      if(formatted){
+        e.actual = formatted;
+        if(best.id) usedIds.add(best.id);
+        matched++;
+      }
+    }
+  }
+  return matched;
+}
+
+async function refreshCalendarActuals(force){
+  if(_tvActualBusy) return;
+  if(!force && Date.now() - _tvActualAt < 20000) return;
+  const wUrl = getWorkerUrl();
+  if(!wUrl || !S.events || !S.events.length) return;
+
+  const times = S.events.map(e => new Date(e.date).getTime()).filter(t => !isNaN(t));
+  if(!times.length) return;
+  const fromIso = new Date(Math.min(...times) - 12 * 3600 * 1000).toISOString();
+  const toIso = new Date(Math.max(...times) + 12 * 3600 * 1000).toISOString();
+
+  _tvActualBusy = true;
+  try{
+    const url = wUrl + '/?type=calendar&from=' + encodeURIComponent(fromIso) + '&to=' + encodeURIComponent(toIso) + '&_=' + Math.floor(Date.now()/20000);
+    const ctl = new AbortController();
+    const tid = setTimeout(() => ctl.abort(), 7000);
+    const r = await fetch(url, {cache:'no-store', signal: ctl.signal});
+    clearTimeout(tid);
+    if(r.ok){
+      const raw = await r.json();
+      const list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.result) ? raw.result : []);
+      const cnt = matchTvEventsToCalendar(S.events, list);
+      _tvActualAt = Date.now();
+      if(cnt > 0 && PR_STATE.mode === 'calendar') render();
+    }
+  }catch(e){}
+  _tvActualBusy = false;
+}
+
+async function ensureReactionCandles(){
+  if(_rxCandleBusy) return;
+  if(PR_LIVE_CANDLES.XAUUSD && PR_LIVE_CANDLES.EURUSD && PR_LIVE_CANDLES.US100) return;
+  const wUrl = getWorkerUrl();
+  if(!wUrl) return;
+  _rxCandleBusy = true;
+  try{
+    const [xau, eur, nq] = await Promise.all([
+      PR_LIVE_CANDLES.XAUUSD ? null : fetchYahooLive('GC=F', '5m', '5d'),
+      PR_LIVE_CANDLES.EURUSD ? null : fetchYahooLive('EURUSD=X', '5m', '5d'),
+      PR_LIVE_CANDLES.US100  ? null : fetchYahooLive('NQ=F', '5m', '5d')
+    ]);
+    let got = false;
+    if(xau && xau.candles){ PR_LIVE_CANDLES.XAUUSD = xau.candles; got = true; }
+    if(eur && eur.candles){ PR_LIVE_CANDLES.EURUSD = eur.candles; got = true; }
+    if(nq && nq.candles){ PR_LIVE_CANDLES.US100 = nq.candles; got = true; }
+    if(got && PR_STATE.mode === 'calendar') render();
+  }catch(e){}
+  _rxCandleBusy = false;
+}
+
+function computeNewsReaction(ev){
+  if(!ev || ev.impact === 'Holiday') return null;
+  const evSec = Math.floor(new Date(ev.date).getTime() / 1000);
+  const nowSec = Math.floor(Date.now() / 1000);
+  if(isNaN(evSec) || nowSec - evSec < 120 || nowSec - evSec > 5 * 86400) return null;
+
+  const cur = (ev.country || '').toUpperCase();
+  let targets = [];
+  if(cur === 'USD') targets = [
+    {key:'XAUUSD', lbl: S.lang==='fa'?'طلا':'XAU', unit:'$', dec:1, mult:1},
+    {key:'US100',  lbl: S.lang==='fa'?'نزدک':'US100', unit:'', dec:0, mult:1}
+  ];
+  else if(cur === 'EUR') targets = [
+    {key:'EURUSD', lbl: 'EURUSD', unit:'p', dec:0, mult:10000}
+  ];
+  else return null;
+
+  const out = [];
+  for(const t of targets){
+    const cs = PR_LIVE_CANDLES[t.key];
+    if(!cs || cs.length < 4) continue;
+    // Find exact 5m candle containing evSec (t <= evSec < t+300), or nearest within 5m
+    let i0 = -1, bestDist = 9999;
+    for(let i = 0; i < cs.length; i++){
+      if(cs[i].t <= evSec && evSec < cs[i].t + 300){ i0 = i; break; }
+      const d = Math.abs(cs[i].t - evSec);
+      if(d <= 300 && d < bestDist){ bestDist = d; i0 = i; }
+    }
+    if(i0 === -1) continue;
+    const endIdx = Math.min(cs.length - 1, i0 + 2); // 3 candles = 15m window
+    const open0 = cs[i0].o;
+    const close15 = cs[endIdx].c;
+    if(!open0 || !close15) continue;
+
+    let hi = open0, lo = open0;
+    for(let j = i0; j <= endIdx; j++){
+      if(cs[j].h > hi) hi = cs[j].h;
+      if(cs[j].l < lo) lo = cs[j].l;
+    }
+    const diffRaw = close15 - open0;
+    const moveVal = diffRaw * t.mult;
+    const pct = (diffRaw / open0) * 100;
+    const upEx = (hi - open0) * t.mult;
+    const dnEx = (open0 - lo) * t.mult;
+    const spike = Math.max(upEx, dnEx);
+    const sign = moveVal > 0 ? '+' : '';
+    const moveStr = sign + moveVal.toFixed(t.dec) + (t.unit === 'p' ? 'p' : t.unit);
+    const spikeStr = spike.toFixed(t.dec) + (t.unit === 'p' ? 'p' : t.unit);
+    out.push({
+      key: t.key, lbl: t.lbl, moveVal, moveStr, pct, spikeStr,
+      cls: moveVal > 0 ? 'up' : (moveVal < 0 ? 'down' : ''),
+      arrow: moveVal > 0 ? '▲' : (moveVal < 0 ? '▼' : '•')
+    });
+  }
+  return out.length ? out : null;
+}
+
+function reactionStripHTML(ev){
+  const rx = computeNewsReaction(ev);
+  if(!rx) return '';
+  const lbl = S.lang === 'fa' ? 'واکنش ۱۵د:' : '15m Move:';
+  return '<div class="rx-strip"><span class="rx-lbl">'+lbl+'</span>'+
+    rx.map(x => '<span class="rx-pill '+x.cls+'">'+esc(x.lbl)+' '+esc(x.moveStr)+' '+x.arrow+'</span>').join('')+
+  '</div>';
+}
+
+function reactionDetailHTML(ev){
+  const rx = computeNewsReaction(ev);
+  if(!rx && !ev.actual) return '';
+  const fa = S.lang === 'fa';
+  let h = '<div class="rx-box"><div class="rx-box-head"><span>'+(fa ? '⚡ نتیجه و واکنش واقعی بازار (۱۵ دقیقه اول)' : '⚡ Released Result & Real Market Reaction (15m)')+'</span>'+
+    (ev.actual ? '<span class="rx-pill">'+(fa?'واقعی: ':'Actual: ')+esc(locNum(ev.actual))+'</span>' : '')+
+  '</div>';
+  if(rx){
+    h += '<div class="rx-box-grid">'+rx.map(x =>
+      '<div class="rx-item">'+
+        '<div class="rx-item-top"><span>'+esc(x.key)+'</span><span style="color:'+(x.cls==='up'?'var(--up)':(x.cls==='down'?'var(--down)':'var(--text-muted)'))+'">'+esc(x.moveStr)+' '+x.arrow+'</span></div>'+
+        '<div class="rx-item-sub">'+(fa ? 'درصد: ' : 'Chg: ')+(x.pct>=0?'+':'')+x.pct.toFixed(2)+'% · '+(fa ? 'اوج نوسان: ' : 'Max Spike: ')+esc(x.spikeStr)+'</div>'+
+      '</div>'
+    ).join('')+'</div>';
+  }
+  return h + '</div>';
+}
+
 const _origBoot = boot;
 boot = async function(manual){
   if(manual && PR_STATE.mode === 'radar'){
@@ -6095,9 +6358,16 @@ boot = async function(manual){
   }
   await _origBoot(manual);
   loadRadar();
+  refreshCalendarActuals(!!manual);
+  ensureReactionCandles();
 };
 setInterval(() => {
-  if(!document.hidden && PR_STATE.mode === 'radar') refreshRadarLive();
+  if(document.hidden) return;
+  if(PR_STATE.mode === 'radar') refreshRadarLive();
+  else {
+    refreshCalendarActuals(false);
+    ensureReactionCandles();
+  }
 }, 30*1000);
 
 try{
