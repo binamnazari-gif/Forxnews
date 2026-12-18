@@ -2589,7 +2589,7 @@ tr.det .body{margin:0;padding:0;border:0}
 .adv-row.st-bad .adv-tag{background:var(--hi-bg);color:var(--hi)}
 
 
-.live-pill{
+.live-pill{cursor:pointer;
   display:inline-flex;
   align-items:center;
   gap:5px;
@@ -2995,7 +2995,7 @@ html[dir="ltr"] table.cal tr.is-next td:first-child{
 .credit{padding:2px 8px 14px}
 
 
-/* ========== v6.1 Ultra-Compact Terminal Density ========== */
+/* ========== v6.2 Ultra-Compact Terminal Density ========== */
 .wrap{padding:6px 8px 18px}
 header{padding:6px 8px;gap:5px}
 .mode-switch{padding:3px;gap:4px;margin:0 0 7px;border-radius:10px}
@@ -3078,7 +3078,7 @@ header{padding:6px 8px;gap:5px}
 .cal-wrap{border-radius:10px}
 
 
-/* ========== v6.1 Accordion & EMA 21/50 Pill ========== */
+/* ========== v6.2 Accordion & EMA 21/50 Pill ========== */
 .mtf-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .ema-pill{font-family:var(--mono);font-size:9.5px;font-weight:600;padding:1.5px 6px;border-radius:5px;direction:ltr;white-space:nowrap}
 .ema-pill.pr-bull{background:var(--up-bg);color:var(--up);border:1px solid rgba(8,153,129,.35)}
@@ -3105,7 +3105,7 @@ details.pr-details[open] > summary{border-bottom:1px solid var(--border-soft)}
 details.pr-details .factor-list{padding:7px 10px 9px}
 
 
-/* ========== v6.1 Live Actual & Price Reaction Badges ========== */
+/* ========== v6.2 Live Actual & Price Reaction Badges ========== */
 .rx-strip{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:3px}
 .rx-pill{
   display:inline-flex;align-items:center;gap:3px;
@@ -3129,13 +3129,13 @@ details.pr-details .factor-list{padding:7px 10px 9px}
 .numtd.down{color:var(--down) !important;font-weight:600}
 
 
-/* ========== v6.1 Bearish Confirmation Red Accent ========== */
+/* ========== v6.2 Bearish Confirmation Red Accent ========== */
 .adv-row.st-bear{border-inline-start:3.5px solid var(--down)}
 .adv-row.st-bear .adv-tag{background:var(--down-bg);color:var(--down)}
 
 
 /* ============================================================================
-   v6.1 — my-fonts (IRANSansX + Plus Jakarta Sans) & Unslop Craft Pass
+   v6.2 — my-fonts (IRANSansX + Plus Jakarta Sans) & Unslop Craft Pass
    Direction: Instrument-grade matte graphite trading desk, 4px rhythm,
    zero hue gradients/glows, disciplined 400/500/600 weights, zero RTL tracking
 ============================================================================ */
@@ -3508,7 +3508,7 @@ details.pr-details .factor-list{padding:8px 12px 12px !important}
   <div id="list"><div class="state">در حال گرفتن تقویم هفته…</div></div>
   </div>
   <p class="note"><span id="noteBase"></span><span id="upd"></span></p>
-  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۶.۱</span></p>
+  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۶.۲</span></p>
 </div>
 
 <div class="alert-toast" id="alertToast" hidden>
@@ -3860,7 +3860,7 @@ const UI = {
     noteBase: '',
     creditLbl: 'طراحی و توسعه:',
     creditName: 'علی نظری',
-    verTag: 'نسخه ۶.۱',
+    verTag: 'نسخه ۶.۲',
     alertTitle: 'هشدار خبر مهم (High)',
     alertOn: 'فعال',
     alertOff: 'خاموش',
@@ -3953,7 +3953,7 @@ const UI = {
     noteBase: '',
     creditLbl: 'Designed & Developed by',
     creditName: 'Ali Nazari',
-    verTag: 'v6.1',
+    verTag: 'v6.2',
     alertTitle: 'High-Impact News Alert',
     alertOn: 'Active',
     alertOff: 'Off',
@@ -4583,26 +4583,59 @@ function renderBabyPipsChart(){
 
 async function fetchLiveFX(){
   try{
-    const r = await fetch('https://open.er-api.com/v6/latest/USD', {cache:'no-store'});
-    if(!r.ok) return;
-    const j = await r.json();
-    if(!j || !j.rates) return;
-    const rt = j.rates;
-    const eur = rt.EUR ? (1/rt.EUR) : 1.1057;
-    const gbp = rt.GBP ? (1/rt.GBP) : 1.3246;
-    const jpy = rt.JPY || 159.82;
-    const cad = rt.CAD || 1.4232;
-    const chf = rt.CHF || 0.8365;
-    const aud = rt.AUD ? (1/rt.AUD) : 0.6790;
-    const nzd = rt.NZD ? (1/rt.NZD) : 0.5542;
-    S.fx.quotes = [
-      {sym:'EUR/USD', prc:eur.toFixed(4), chg:(S.fx.perf.EUR>=0?'+':'')+S.fx.perf.EUR.toFixed(2)+'%', up:S.fx.perf.EUR>=0},
-      {sym:'GBP/USD', prc:gbp.toFixed(4), chg:(S.fx.perf.GBP>=0?'+':'')+S.fx.perf.GBP.toFixed(2)+'%', up:S.fx.perf.GBP>=0},
-      {sym:'USD/JPY', prc:jpy.toFixed(2), chg:(S.fx.perf.JPY>=0?'-':'+')+Math.abs(S.fx.perf.JPY).toFixed(2)+'%', up:S.fx.perf.JPY<=0},
-      {sym:'USD/CAD', prc:cad.toFixed(4), chg:(S.fx.perf.CAD>=0?'-':'+')+Math.abs(S.fx.perf.CAD).toFixed(2)+'%', up:S.fx.perf.CAD<=0}
+    const specs = [
+      {cur:'EUR', sym:'EURUSD=X', direct:true,  dec:4, label:'EUR/USD'},
+      {cur:'GBP', sym:'GBPUSD=X', direct:true,  dec:4, label:'GBP/USD'},
+      {cur:'JPY', sym:'USDJPY=X', direct:false, dec:2, label:'USD/JPY'},
+      {cur:'CHF', sym:'USDCHF=X', direct:false, dec:4, label:'USD/CHF'},
+      {cur:'CAD', sym:'USDCAD=X', direct:false, dec:4, label:'USD/CAD'},
+      {cur:'AUD', sym:'AUDUSD=X', direct:true,  dec:4, label:'AUD/USD'},
+      {cur:'NZD', sym:'NZDUSD=X', direct:true,  dec:4, label:'NZD/USD'}
     ];
-    S.fx.live = true;
-    if(S.mtab === 'strength') renderMradar();
+    const charts = await Promise.all(specs.map(sp => fetchYahooLive(sp.sym, '1d', '5d')));
+    const vsUsd = {};
+    const pairInfo = {};
+    let ok = 0;
+    for(let i = 0; i < specs.length; i++){
+      const sp = specs[i], ch = charts[i];
+      if(!ch || !ch.candles || ch.candles.length < 2) continue;
+      const cs = ch.candles;
+      const last = cs[cs.length - 1].c;
+      const prev = cs[cs.length - 2].c;
+      if(!last || !prev) continue;
+      const pct = ((last - prev) / prev) * 100;
+      vsUsd[sp.cur] = sp.direct ? pct : -pct;
+      pairInfo[sp.cur] = {prc: last.toFixed(sp.dec), pct};
+      ok++;
+    }
+    if(ok >= 4){
+      const vals = Object.values(vsUsd);
+      const avgVsUsd = vals.reduce((a,b) => a + b, 0) / vals.length;
+      const usdNet = -avgVsUsd;
+      const allNet = {USD: usdNet};
+      for(const c of Object.keys(vsUsd)) allNet[c] = vsUsd[c] + usdNet;
+
+      for(const c of ['USD','EUR','GBP','JPY','CHF','CAD','AUD','NZD']){
+        if(allNet[c] === undefined) continue;
+        const p = Math.round(allNet[c] * 100) / 100;
+        S.fx.perf[c] = p;
+        S.fx.strength[c] = Math.max(5, Math.min(95, Math.round(50 + p * 38)));
+      }
+      const mkQ = (cur, sym) => {
+        const pi = pairInfo[cur];
+        if(!pi) return null;
+        return {
+          sym,
+          prc: pi.prc,
+          chg: (pi.pct >= 0 ? '+' : '') + pi.pct.toFixed(2) + '%',
+          up: pi.pct >= 0
+        };
+      };
+      const qs = [mkQ('EUR','EUR/USD'), mkQ('GBP','GBP/USD'), mkQ('JPY','USD/JPY'), mkQ('CAD','USD/CAD')].filter(Boolean);
+      if(qs.length) S.fx.quotes = qs;
+      S.fx.live = true;
+      if(S.mtab === 'strength') renderMradar();
+    }
   }catch(e){}
 }
 
@@ -5254,8 +5287,7 @@ if('serviceWorker' in navigator){
   addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 }
 
-loadPrefs(); applyLang(); boot(false); fetchLiveFX();
-setInterval(() => { if(!document.hidden) boot(false); }, 15*60*1000);
+// startup moved to bottom after all declarations
 
 /* ===================== مانیتور بازار (XAUUSD / EURUSD / US100 / US30) ===================== */
 const FALLBACK_RADAR = {
@@ -5497,7 +5529,7 @@ async function fetchYahooLive(sym, interval, range){
     '&range=' + encodeURIComponent(range) +
     '&_=' + Math.floor(Date.now()/15000);
   const ctl = new AbortController();
-  const tid = setTimeout(() => ctl.abort(), 7000);
+  const tid = setTimeout(() => ctl.abort(), 15000);
   try{
     const r = await fetch(url, {cache:'no-store', signal: ctl.signal});
     clearTimeout(tid);
@@ -5872,26 +5904,31 @@ async function refreshRadarLive(forceAsset){
 }
 
 async function loadRadar(){
+  let loaded = false;
   try{
     const r = await fetch('./radar.json?t=' + Math.floor(Date.now()/3e5), {cache:'no-store'});
-    if(!r.ok) throw new Error('HTTP ' + r.status);
-    const d = await r.json();
-    if(d && d.assets && (d.assets.XAUUSD || d.assets.EURUSD || d.assets.US100 || d.assets.US30)){
-      PR_STATE.data = d;
-      PR_STATE.live = true;
-      try{ localStorage.setItem('ffradar', JSON.stringify(d)); }catch(e){}
-      if(PR_STATE.mode === 'radar') renderProRadar();
-      return;
+    if(r.ok){
+      const d = await r.json();
+      if(d && d.assets && (d.assets.XAUUSD || d.assets.EURUSD || d.assets.US100 || d.assets.US30)){
+        PR_STATE.data = d;
+        PR_STATE.live = true;
+        loaded = true;
+        try{ localStorage.setItem('ffradar', JSON.stringify(d)); }catch(e){}
+      }
     }
   }catch(e){}
-  try{
-    const cached = JSON.parse(localStorage.getItem('ffradar') || 'null');
-    if(cached && cached.assets){
-      PR_STATE.data = cached;
-      PR_STATE.live = true;
-    }
-  }catch(e){}
+  if(!loaded){
+    try{
+      const cached = JSON.parse(localStorage.getItem('ffradar') || 'null');
+      if(cached && cached.assets){
+        PR_STATE.data = cached;
+        PR_STATE.live = true;
+      }
+    }catch(e){}
+  }
   if(PR_STATE.mode === 'radar') renderProRadar();
+  // همیشه بلافاصله بعد از بارگذاری اولیه، آپدیت زنده از Cloudflare Worker را اجرا کن
+  refreshRadarLive();
 }
 
 function getAssetNewsRisk(assetKey){
@@ -6346,6 +6383,7 @@ document.getElementById('proRadarView').addEventListener('click', ev => {
     if(val) refreshRadarLive();
     return;
   }
+  if(ev.target.closest('.live-pill')){ _liveBusy = false; refreshRadarLive(); return; }
   if(ac){ PR_STATE.asset = ac.dataset.asset; renderProRadar(); return; }
   const chk = ev.target.closest('.chk-item');
   if(chk){
@@ -6371,7 +6409,7 @@ applyLang = function(){
   if(PR_STATE.mode === 'radar') renderProRadar();
 };
 
-/* ===================== v6.1 عدد واقعی زنده (Actual) + واکنش قیمت ===================== */
+/* ===================== v6.2 عدد واقعی زنده (Actual) + واکنش قیمت ===================== */
 var PR_LIVE_CANDLES = window.PR_LIVE_CANDLES || {};
 window.PR_LIVE_CANDLES = PR_LIVE_CANDLES;
 var _tvActualBusy = false;
@@ -6605,8 +6643,10 @@ function reactionDetailHTML(ev){
 
 const _origBoot = boot;
 boot = async function(manual){
-  if(manual && PR_STATE.mode === 'radar'){
+  if(manual){
+    _liveBusy = false;
     refreshRadarLive();
+    fetchLiveFX();
   }
   await _origBoot(manual);
   loadRadar();
@@ -6619,6 +6659,7 @@ setInterval(() => {
   else {
     refreshCalendarActuals(false);
     ensureReactionCandles();
+    if(S.mtab === 'strength') fetchLiveFX();
   }
 }, 30*1000);
 
@@ -6626,9 +6667,11 @@ try{
   const savedMode = localStorage.getItem('ffmode');
   if(savedMode === 'radar') setAppMode('radar');
 }catch(e){}
+loadPrefs();
 applyLang();
-loadRadar();
-setTimeout(() => { refreshCalendarActuals(true); ensureReactionCandles(); }, 400);
+boot(false);
+fetchLiveFX();
+setInterval(() => { if(!document.hidden) boot(false); }, 15*60*1000);
 
 </script>
 </body>
