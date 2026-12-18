@@ -2995,7 +2995,7 @@ html[dir="ltr"] table.cal tr.is-next td:first-child{
 .credit{padding:2px 8px 14px}
 
 
-/* ========== v6.0 Ultra-Compact Terminal Density ========== */
+/* ========== v6.1 Ultra-Compact Terminal Density ========== */
 .wrap{padding:6px 8px 18px}
 header{padding:6px 8px;gap:5px}
 .mode-switch{padding:3px;gap:4px;margin:0 0 7px;border-radius:10px}
@@ -3078,7 +3078,7 @@ header{padding:6px 8px;gap:5px}
 .cal-wrap{border-radius:10px}
 
 
-/* ========== v6.0 Accordion & EMA 21/50 Pill ========== */
+/* ========== v6.1 Accordion & EMA 21/50 Pill ========== */
 .mtf-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .ema-pill{font-family:var(--mono);font-size:9.5px;font-weight:600;padding:1.5px 6px;border-radius:5px;direction:ltr;white-space:nowrap}
 .ema-pill.pr-bull{background:var(--up-bg);color:var(--up);border:1px solid rgba(8,153,129,.35)}
@@ -3105,7 +3105,7 @@ details.pr-details[open] > summary{border-bottom:1px solid var(--border-soft)}
 details.pr-details .factor-list{padding:7px 10px 9px}
 
 
-/* ========== v6.0 Live Actual & Price Reaction Badges ========== */
+/* ========== v6.1 Live Actual & Price Reaction Badges ========== */
 .rx-strip{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:3px}
 .rx-pill{
   display:inline-flex;align-items:center;gap:3px;
@@ -3129,13 +3129,13 @@ details.pr-details .factor-list{padding:7px 10px 9px}
 .numtd.down{color:var(--down) !important;font-weight:600}
 
 
-/* ========== v6.0 Bearish Confirmation Red Accent ========== */
+/* ========== v6.1 Bearish Confirmation Red Accent ========== */
 .adv-row.st-bear{border-inline-start:3.5px solid var(--down)}
 .adv-row.st-bear .adv-tag{background:var(--down-bg);color:var(--down)}
 
 
 /* ============================================================================
-   v6.0 — my-fonts (IRANSansX + Plus Jakarta Sans) & Unslop Craft Pass
+   v6.1 — my-fonts (IRANSansX + Plus Jakarta Sans) & Unslop Craft Pass
    Direction: Instrument-grade matte graphite trading desk, 4px rhythm,
    zero hue gradients/glows, disciplined 400/500/600 weights, zero RTL tracking
 ============================================================================ */
@@ -3508,7 +3508,7 @@ details.pr-details .factor-list{padding:8px 12px 12px !important}
   <div id="list"><div class="state">در حال گرفتن تقویم هفته…</div></div>
   </div>
   <p class="note"><span id="noteBase"></span><span id="upd"></span></p>
-  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۶.۰</span></p>
+  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۶.۱</span></p>
 </div>
 
 <div class="alert-toast" id="alertToast" hidden>
@@ -3860,7 +3860,7 @@ const UI = {
     noteBase: '',
     creditLbl: 'طراحی و توسعه:',
     creditName: 'علی نظری',
-    verTag: 'نسخه ۶.۰',
+    verTag: 'نسخه ۶.۱',
     alertTitle: 'هشدار خبر مهم (High)',
     alertOn: 'فعال',
     alertOff: 'خاموش',
@@ -3953,7 +3953,7 @@ const UI = {
     noteBase: '',
     creditLbl: 'Designed & Developed by',
     creditName: 'Ali Nazari',
-    verTag: 'v6.0',
+    verTag: 'v6.1',
     alertTitle: 'High-Impact News Alert',
     alertOn: 'Active',
     alertOff: 'Off',
@@ -5796,7 +5796,7 @@ async function refreshRadarLive(forceAsset){
       const curObj = prevAssets[key];
       if(!c5 || !c5.candles || c5.candles.length < 15 || !curObj) continue;
       const cs5 = c5.candles;
-      PR_LIVE_CANDLES[key] = cs5;
+      if(typeof PR_LIVE_CANDLES !== 'undefined' && PR_LIVE_CANDLES) PR_LIVE_CANDLES[key] = cs5;
       const cs15 = jsResampleSec(cs5, 900);
       const cs1h = (c1h && c1h.candles && c1h.candles.length >= 15) ? c1h.candles : jsResampleSec(cs5, 3600);
 
@@ -6371,11 +6371,12 @@ applyLang = function(){
   if(PR_STATE.mode === 'radar') renderProRadar();
 };
 
-/* ===================== v6.0 عدد واقعی زنده (Actual) + واکنش قیمت ===================== */
-const PR_LIVE_CANDLES = {};
-let _tvActualBusy = false;
-let _tvActualAt = 0;
-let _rxCandleBusy = false;
+/* ===================== v6.1 عدد واقعی زنده (Actual) + واکنش قیمت ===================== */
+var PR_LIVE_CANDLES = window.PR_LIVE_CANDLES || {};
+window.PR_LIVE_CANDLES = PR_LIVE_CANDLES;
+var _tvActualBusy = false;
+var _tvActualAt = 0;
+var _rxCandleBusy = false;
 
 function tvNormTokens(str){
   if(!str) return [];
@@ -6537,7 +6538,7 @@ function computeNewsReaction(ev){
 
   const out = [];
   for(const t of targets){
-    const cs = PR_LIVE_CANDLES[t.key];
+    const cs = (typeof PR_LIVE_CANDLES !== 'undefined' && PR_LIVE_CANDLES) ? PR_LIVE_CANDLES[t.key] : null;
     if(!cs || cs.length < 4) continue;
     // Find exact 5m candle containing evSec (t <= evSec < t+300), or nearest within 5m
     let i0 = -1, bestDist = 9999;
@@ -6627,6 +6628,7 @@ try{
 }catch(e){}
 applyLang();
 loadRadar();
+setTimeout(() => { refreshCalendarActuals(true); ensureReactionCandles(); }, 400);
 
 </script>
 </body>
