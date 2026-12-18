@@ -1,5 +1,5 @@
 /* مانیتور بازار و تقویم فارکس — سرویس‌ورکر */
-const V = 'radar-v37';
+const V = 'radar-v38';
 const SHELL = ['./', './index.html', './manifest.webmanifest',
                './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 

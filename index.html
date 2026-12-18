@@ -2995,7 +2995,7 @@ html[dir="ltr"] table.cal tr.is-next td:first-child{
 .credit{padding:2px 8px 14px}
 
 
-/* ========== v6.2 Ultra-Compact Terminal Density ========== */
+/* ========== v6.3 Ultra-Compact Terminal Density ========== */
 .wrap{padding:6px 8px 18px}
 header{padding:6px 8px;gap:5px}
 .mode-switch{padding:3px;gap:4px;margin:0 0 7px;border-radius:10px}
@@ -3078,7 +3078,7 @@ header{padding:6px 8px;gap:5px}
 .cal-wrap{border-radius:10px}
 
 
-/* ========== v6.2 Accordion & EMA 21/50 Pill ========== */
+/* ========== v6.3 Accordion & EMA 21/50 Pill ========== */
 .mtf-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .ema-pill{font-family:var(--mono);font-size:9.5px;font-weight:600;padding:1.5px 6px;border-radius:5px;direction:ltr;white-space:nowrap}
 .ema-pill.pr-bull{background:var(--up-bg);color:var(--up);border:1px solid rgba(8,153,129,.35)}
@@ -3105,7 +3105,7 @@ details.pr-details[open] > summary{border-bottom:1px solid var(--border-soft)}
 details.pr-details .factor-list{padding:7px 10px 9px}
 
 
-/* ========== v6.2 Live Actual & Price Reaction Badges ========== */
+/* ========== v6.3 Live Actual & Price Reaction Badges ========== */
 .rx-strip{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:3px}
 .rx-pill{
   display:inline-flex;align-items:center;gap:3px;
@@ -3129,13 +3129,13 @@ details.pr-details .factor-list{padding:7px 10px 9px}
 .numtd.down{color:var(--down) !important;font-weight:600}
 
 
-/* ========== v6.2 Bearish Confirmation Red Accent ========== */
+/* ========== v6.3 Bearish Confirmation Red Accent ========== */
 .adv-row.st-bear{border-inline-start:3.5px solid var(--down)}
 .adv-row.st-bear .adv-tag{background:var(--down-bg);color:var(--down)}
 
 
 /* ============================================================================
-   v6.2 — my-fonts (IRANSansX + Plus Jakarta Sans) & Unslop Craft Pass
+   v6.3 — my-fonts (IRANSansX + Plus Jakarta Sans) & Unslop Craft Pass
    Direction: Instrument-grade matte graphite trading desk, 4px rhythm,
    zero hue gradients/glows, disciplined 400/500/600 weights, zero RTL tracking
 ============================================================================ */
@@ -3508,7 +3508,7 @@ details.pr-details .factor-list{padding:8px 12px 12px !important}
   <div id="list"><div class="state">در حال گرفتن تقویم هفته…</div></div>
   </div>
   <p class="note"><span id="noteBase"></span><span id="upd"></span></p>
-  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۶.۲</span></p>
+  <p class="credit"><span class="credit-main"><span id="creditLbl">طراحی و توسعه:</span> <b id="creditName">علی نظری</b></span><span class="ver" id="verTag">نسخه ۶.۳</span></p>
 </div>
 
 <div class="alert-toast" id="alertToast" hidden>
@@ -3860,7 +3860,7 @@ const UI = {
     noteBase: '',
     creditLbl: 'طراحی و توسعه:',
     creditName: 'علی نظری',
-    verTag: 'نسخه ۶.۲',
+    verTag: 'نسخه ۶.۳',
     alertTitle: 'هشدار خبر مهم (High)',
     alertOn: 'فعال',
     alertOff: 'خاموش',
@@ -3953,7 +3953,7 @@ const UI = {
     noteBase: '',
     creditLbl: 'Designed & Developed by',
     creditName: 'Ali Nazari',
-    verTag: 'v6.2',
+    verTag: 'v6.3',
     alertTitle: 'High-Impact News Alert',
     alertOn: 'Active',
     alertOff: 'Off',
@@ -5516,7 +5516,7 @@ const DEFAULT_WORKER_URL = 'https://red-mud-07de.atilanazari.workers.dev';
 function getWorkerUrl(){
   try{
     const saved = (localStorage.getItem('ffworker') || '').trim();
-    if(saved) return saved.replace(/\/+$/, '');
+    if(saved && /^https:\/\//i.test(saved)) return saved.replace(/\/+$/, '');
   }catch(e){}
   return DEFAULT_WORKER_URL.replace(/\/+$/, '');
 }
@@ -5556,7 +5556,6 @@ function jsEma(vals, period){
   if(!vals.length) return [];
   const k = 2 / (period + 1), out = [vals[0]];
   for(let i = 1; i < vals.length; i++) out.push(vals[i] * k + out[i - 1] * (1 - k));
-  out += reactionDetailHTML(e);
   return out;
 }
 function jsRsi(closes, period){
@@ -5897,7 +5896,7 @@ async function refreshRadarLive(forceAsset){
       try{ localStorage.setItem('ffradar', JSON.stringify(merged)); }catch(e){}
       showSource();
     }
-  }catch(e){}
+  }catch(e){ console.warn('refreshRadarLive error:', e); }
   _liveBusy = false;
   PR_STATE.fetchingLive = false;
   if(PR_STATE.mode === 'radar') renderProRadar();
@@ -6409,7 +6408,7 @@ applyLang = function(){
   if(PR_STATE.mode === 'radar') renderProRadar();
 };
 
-/* ===================== v6.2 عدد واقعی زنده (Actual) + واکنش قیمت ===================== */
+/* ===================== v6.3 عدد واقعی زنده (Actual) + واکنش قیمت ===================== */
 var PR_LIVE_CANDLES = window.PR_LIVE_CANDLES || {};
 window.PR_LIVE_CANDLES = PR_LIVE_CANDLES;
 var _tvActualBusy = false;
